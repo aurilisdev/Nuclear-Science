@@ -1,5 +1,6 @@
 package nuclearscience.client;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
@@ -14,12 +15,14 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.guidebook.ModuleNuclearScience;
 import nuclearscience.client.particle.smoke.ParticleSmoke;
 import nuclearscience.client.render.entity.RenderParticle;
+import nuclearscience.client.render.tile.CherenkovCoolant;
 import nuclearscience.client.render.tile.RenderAtomicAssembler;
 import nuclearscience.client.render.tile.RenderChemicalExtractor;
 import nuclearscience.client.render.tile.RenderCloudChamber;
@@ -107,6 +110,11 @@ public class NuclearScienceClientRegister {
     }
 
     @SubscribeEvent
+    public static void registerShaders(RegisterShadersEvent event) throws IOException {
+	CherenkovCoolant.register(event);
+    }
+
+    @SubscribeEvent
     public static void onModelEvent(ModelEvent.RegisterAdditional event) {
 	event.register(MODEL_GASCENTRIFUGECENTER);
 	event.register(MODEL_TURBINECASING);
@@ -180,7 +188,6 @@ public class NuclearScienceClientRegister {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-
 	NuclearScienceFluids.FLUIDS.getEntries().forEach(fluid -> {
 	    event.registerFluidType(new SWBFClientExtensions((SimpleWaterBasedFluidType) fluid.get().getFluidType()),
 		    fluid.get().getFluidType());

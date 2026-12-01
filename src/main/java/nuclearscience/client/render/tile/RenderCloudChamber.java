@@ -25,7 +25,7 @@ public class RenderCloudChamber extends AbstractTileRenderer<TileCloudChamber> {
     public void render(TileCloudChamber tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn) {
 	ClientLevel level = level();
-	if ((level == null) || !tile.active.getValue())
+	if (level == null || !tile.active.getValue())
 	    return;
 
 	double countPerc = Math.min(1.0, tile.sources.getValue().size() / MAX_COUNT);

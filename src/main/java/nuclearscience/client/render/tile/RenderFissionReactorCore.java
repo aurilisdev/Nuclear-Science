@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import nuclearscience.client.NuclearScienceClientRegister;
@@ -50,21 +51,13 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
     @Override
     public void render(TileFissionReactorCore tile, float partialTicks, PoseStack matrix, MultiBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn) {
-
 	matrix.pushPose();
-
 	ComponentInventory inv = tile.requireComponent(IComponentType.Inventory);
-
 	if (!inv.areInputsEmpty()) {
-
 	    List<ItemStack> inputs = inv.getInputContents();
-
 	    ItemStack stack;
-
 	    for (int i = 0; i < 4; i++) {
-
 		stack = inputs.get(i);
-
 		if (!stack.isEmpty()) {
 		    renderFuelCell(i, stack, matrix, bufferIn, combinedLightIn, combinedOverlayIn);
 		}
@@ -76,40 +69,46 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 	    } else if (!inv.getOutputContents().get(0).isEmpty()) {
 		renderDeuteriumCell(TRITIUM, matrix, bufferIn, combinedLightIn, combinedOverlayIn);
 	    }
-
+	    if (tile.fuelCount.getValue() > 0 && tile.getBlockState().getFluidState().is(FluidTags.WATER)) {
+		double heat = tile.temperature.getValue() - TileFissionReactorCore.AIR_TEMPERATURE;
+		double range = TileFissionReactorCore.MELTDOWN_TEMPERATURE_ACTUAL
+			- TileFissionReactorCore.AIR_TEMPERATURE;
+		// Keep the glow visible during warm-up, but reserve full intensity for meltdown
+		// temperature.
+		int alpha = (int) Math.round(180 * Math.sqrt(Math.clamp(heat / range, 0.0, 1.0)));
+		if (alpha > 0) {
+		    CherenkovCoolant.render(matrix, bufferIn, alpha);
+		}
+	    }
 	}
-
 	matrix.popPose();
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(TileFissionReactorCore tile) {
+	return new AABB(tile.getBlockPos()).inflate(CherenkovCoolant.RADIUS - 0.5F);
     }
 
     private static void renderDeuteriumCell(Color color, PoseStack matrix, MultiBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn) {
-
 	matrix.pushPose();
 
 	TextureAtlasSprite texture = NuclearScienceClientRegister
 		.getSprite(NuclearScienceClientRegister.TEXTURE_FUELCELL);
-
 	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.SOLID), TRITIUM_CELL,
 		color.rFloat(), color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(),
 		texture.getU1(), texture.getV1(), combinedLightIn, FACES);
 
 	matrix.popPose();
-
     }
 
     private static void renderFuelCell(int cellSlot, ItemStack stack, PoseStack matrix, MultiBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn) {
-
 	TextureAtlasSprite texture = NuclearScienceClientRegister
 		.getSprite(NuclearScienceClientRegister.TEXTURE_FUELCELL);
-
 	matrix.pushPose();
-
 	Color color = getColorFromFuel(stack);
-
 	AABB box = new AABB(0, 0, 0, 1, 1, 1);
-
 	switch (cellSlot) {
 	case 0:
 	    box = FUEL_ROD_1;
@@ -126,7 +125,6 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 	default:
 	    break;
 	}
-
 	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.SOLID), box, color.rFloat(),
 		color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(),
 		texture.getV1(), combinedLightIn, FACES);

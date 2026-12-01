@@ -55,7 +55,7 @@ public class AtomicAssemblerBlacklistProvider implements DataProvider {
 	addItem(NuclearScienceItems.ITEM_CELLANTIMATTERSMALL.get(), json);
 	addItem(NuclearScienceItems.ITEM_CELLANTIMATTERLARGE.get(), json);
 	addItem(NuclearScienceItems.ITEM_CELLANTIMATTERVERYLARGE.get(), json);
-	
+
 	object.add(AtomicAssemblerBlacklistRegister.KEY, json);
     }
 
