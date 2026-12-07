@@ -50,6 +50,7 @@ import voltaic.registers.VoltaicDamageTypes;
 
 public class TileFissionReactorCore extends GenericTile {
 
+    public static final float CHERENKOV_RADIUS = 4.5F;
     public static final int FUEL_ROD_COUNT = 4;
 
     public static final int DUETERIUM_SLOT = 4;
@@ -89,6 +90,11 @@ public class TileFissionReactorCore extends GenericTile {
 	addComponent(new ComponentContainerProvider("reactorcore", this)
 		.createMenu((id, player) -> new ContainerFissionReactorCore(id, player,
 			getComponent(IComponentType.Inventory), getCoordsArray())));
+    }
+
+    @Override
+    public AABB getRenderBoundingBox() {
+	return new AABB(getBlockPos()).inflate(CHERENKOV_RADIUS - 0.5F);
     }
 
     protected void tickServer(ComponentTickable tickable) {

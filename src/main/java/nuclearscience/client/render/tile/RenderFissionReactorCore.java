@@ -8,6 +8,8 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import nuclearscience.client.NuclearScienceClientRegister;
@@ -75,6 +77,16 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 		renderDeuteriumCell(DEUTERIUM, matrix, bufferIn, combinedLightIn, combinedOverlayIn);
 	    } else if (!inv.getOutputContents().get(0).isEmpty()) {
 		renderDeuteriumCell(TRITIUM, matrix, bufferIn, combinedLightIn, combinedOverlayIn);
+	    }
+
+	    if (tile.fuelCount.getValue() > 0 && tile.getBlockState().getFluidState().is(FluidTags.WATER)) {
+		double heat = tile.temperature.getValue() - TileFissionReactorCore.AIR_TEMPERATURE;
+		double range = TileFissionReactorCore.MELTDOWN_TEMPERATURE_ACTUAL
+			- TileFissionReactorCore.AIR_TEMPERATURE;
+		int alpha = (int) Math.round(180 * Math.sqrt(Mth.clamp(heat / range, 0.0, 1.0)));
+		if (alpha > 0) {
+		    CherenkovCoolant.render(matrix, bufferIn, alpha);
+		}
 	    }
 
 	}

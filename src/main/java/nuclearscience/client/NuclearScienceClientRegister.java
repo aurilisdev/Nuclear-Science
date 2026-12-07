@@ -1,5 +1,6 @@
 package nuclearscience.client;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
@@ -12,6 +13,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
@@ -20,6 +22,7 @@ import nuclearscience.NuclearScience;
 import nuclearscience.client.guidebook.ModuleNuclearScience;
 import nuclearscience.client.particle.smoke.ParticleSmoke;
 import nuclearscience.client.render.entity.RenderParticle;
+import nuclearscience.client.render.tile.CherenkovCoolant;
 import nuclearscience.client.render.tile.RenderAtomicAssembler;
 import nuclearscience.client.render.tile.RenderChemicalExtractor;
 import nuclearscience.client.render.tile.RenderCloudChamber;
@@ -118,6 +121,11 @@ public class NuclearScienceClientRegister {
 		ScreenElectromagneticGateway::new);
 
 	ScreenGuidebook.addGuidebookModule(new ModuleNuclearScience());
+    }
+
+    @SubscribeEvent
+    public static void registerShaders(RegisterShadersEvent event) throws IOException {
+	CherenkovCoolant.register(event);
     }
 
     @SubscribeEvent
