@@ -6,6 +6,7 @@
     128
   ],
   "textures": {
+    "all": "nuclearscience:block/model/freezeplug",
     "0": "nuclearscience:block/model/freezeplug",
     "particle": "voltaic:block/steelcasing"
   },

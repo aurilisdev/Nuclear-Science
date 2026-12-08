@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/ultimate"
-    },
-    "D": {
-      "tag": "c:cells/dark_matter"
-    },
-    "P": {
-      "tag": "c:plates/hslasteel"
-    }
+    "C": "#c:circuits/ultimate",
+    "D": "#c:cells/dark_matter",
+    "P": "#c:plates/hslasteel"
   },
   "pattern": [
     "PCP",

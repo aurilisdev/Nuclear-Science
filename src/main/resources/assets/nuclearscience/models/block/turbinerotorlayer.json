@@ -2,6 +2,7 @@
   "credit": "aurilisdev",
   "parent": "block/cube_all",
   "textures": {
+    "all": "nuclearscience:block/model/turbine",
     "0": "nuclearscience:block/model/turbine",
     "particle": "voltaic:block/steelcasing"
   },

@@ -35,6 +35,11 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// MIGRATION DIAGNOSTIC: raise javac error cap so the full error list is visible (default stops at 100).
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xmaxerrs', '10000', '-Xmaxwarns', '10000'])
+}
+
 
 minecraft.accessTransformers.file rootProject.file('src/main/resources/META-INF/accesstransformer.cfg')
 
@@ -68,14 +73,35 @@ runs {
 
     }
 
-    data {
+    // MC 1.21.4 split data generation in two. The old 'data' run type no longer exists;
+    // it is replaced by clientData and serverData. NeoGradle infers the run type from the
+    // run name, so this exposes `gradlew runClientData`.
+    //
+    // Per the NeoForge 21.4 release notes, split datagen is supported but discouraged:
+    // it needs two runs and writes two output folders. The recommended setup is to
+    // generate BOTH client assets and server data from a single clientData run, which is
+    // what Nuclear Science does - DataGenerators registers every provider on
+    // GatherDataEvent.Client (same approach as the already-ported Voltaic and
+    // Electrodynamics).
+    //
+    // The program arguments are NOT optional. DatagenModLoader.begin() only fires
+    // GatherDataEvent for mod ids present in its own mod set, so without '--mod' the
+    // event never fires for nuclearscience and the run silently produces zero providers
+    // ("Initializing Data Gatherer for mods []" / "All providers took: 0 ms").
+    // '--all' alongside '--mod' keeps the historical behaviour of generating for every
+    // loaded mod, and '--existing' lets providers see resources already in the project.
+    //
+    // MC 1.21.4 dropped '--existing-mod': net.minecraft.client.data.Main only accepts
+    // help/client/all/output/existing/gameDir/mod/flat/assetIndex/assetsDir/validate, so
+    // passing it aborts the run with joptsimple's "existing-mod is not a recognized option"
+    // before any provider executes. Electrodynamics omits it for the same reason.
+    clientData {
 
         arguments.addAll(
                 '--mod', project.mod_id,
                 '--all',
                 '--output', file('src/generated/resources/').getAbsolutePath(),
-                '--existing', file('src/main/resources/').getAbsolutePath(),
-                '--existing-mod', 'electrodynamics'
+                '--existing', file('src/main/resources/').getAbsolutePath()
         )
 
     }
@@ -88,12 +114,14 @@ configurations {
 }
 
 dependencies {
-    implementation "voltaic:Voltaic:1.21.1-1.1.0"
-    implementation "electrodynamics:Electrodynamics:1.21.1-1.1.0"
+    implementation "voltaic:Voltaic:1.21.4-1.2.4"
+    implementation "electrodynamics:Electrodynamics:1.21.4-1.1.1"
 
     implementation libs.neo.neoforge
     compileOnly libs.bundles.jeiApi
     localRuntime libs.jei
+    // PARKED: Mekanism - no 1.21.4+ build available. Will be restored when Mekanism ports.
+    // compileOnly libs.mekanism
 }
 
 tasks.register('sourcesJar', Jar).configure {
@@ -153,6 +181,11 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Populate the IDE's NeoForge sources archive alongside normal build outputs.
+tasks.named('build') {
+    dependsOn "selectSourceArtifactNg_dummy_ng.net.neoforged_neoforge_${neo_version}"
 }
 
 idea {

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/ultimate"
-    },
-    "G": {
-      "item": "electrodynamics:glassaluminum"
-    },
-    "L": {
-      "item": "nuclearscience:logisticscablebase"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "R": {
-      "item": "nuclearscience:fissioncontrolrod"
-    }
+    "C": "#c:circuits/ultimate",
+    "G": "electrodynamics:glassaluminum",
+    "L": "nuclearscience:logisticscablebase",
+    "M": "electrodynamics:motor",
+    "R": "nuclearscience:fissioncontrolrod"
   },
   "pattern": [
     "GCG",

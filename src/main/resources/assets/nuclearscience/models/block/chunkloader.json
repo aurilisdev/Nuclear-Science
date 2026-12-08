@@ -6,6 +6,7 @@
 		128
 	],
 	"textures": {
+		"all": "nuclearscience:block/model/chunkloader",
 		"0": "nuclearscience:block/model/chunkloader",
 		"particle": "voltaic:block/steelcasing"
 	},

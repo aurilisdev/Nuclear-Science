@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/vanadiumsteel"
-    },
-    "T": {
-      "item": "electrodynamics:tanksteel"
-    }
+    "B": "minecraft:iron_bars",
+    "C": "#c:circuits/advanced",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/vanadiumsteel",
+    "T": "electrodynamics:tanksteel"
   },
   "pattern": [
     "PPP",

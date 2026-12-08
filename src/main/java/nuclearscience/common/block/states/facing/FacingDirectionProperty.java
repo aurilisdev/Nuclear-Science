@@ -9,21 +9,23 @@ import com.google.common.collect.Lists;
 
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
-public class FacingDirectionProperty extends EnumProperty<FacingDirection> {
+// 1.21.4: EnumProperty became final with a private constructor, so it can no longer be
+// extended. These factories now delegate to EnumProperty.create(...) and hand back the
+// vanilla property type directly.
+public final class FacingDirectionProperty {
 
-    protected FacingDirectionProperty(String name, Collection<FacingDirection> values) {
-	super(name, FacingDirection.class, values);
+    private FacingDirectionProperty() {
     }
 
-    public static FacingDirectionProperty create(String name, Predicate<FacingDirection> filter) {
+    public static EnumProperty<FacingDirection> create(String name, Predicate<FacingDirection> filter) {
 	return create(name, Arrays.stream(FacingDirection.values()).filter(filter).collect(Collectors.toList()));
     }
 
-    public static FacingDirectionProperty create(String name, FacingDirection... directions) {
+    public static EnumProperty<FacingDirection> create(String name, FacingDirection... directions) {
 	return create(name, Lists.newArrayList(directions));
     }
 
-    public static FacingDirectionProperty create(String name, Collection<FacingDirection> values) {
-	return new FacingDirectionProperty(name, values);
+    public static EnumProperty<FacingDirection> create(String name, Collection<FacingDirection> values) {
+	return EnumProperty.create(name, FacingDirection.class, Lists.newArrayList(values));
     }
 }

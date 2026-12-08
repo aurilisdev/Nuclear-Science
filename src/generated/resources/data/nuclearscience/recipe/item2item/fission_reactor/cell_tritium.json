@@ -4,9 +4,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:cells/deuterium"
-      }
+      "ingredient": "#c:cells/deuterium"
     }
   ],
   "output": {

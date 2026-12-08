@@ -26,7 +26,9 @@ public class RenderFissionControlRod extends AbstractTileRenderer<TileControlRod
 	stack.translate(0.5, 0.5, 0.5);
 	double insertion = tileEntityIn.insertion.getValue() / (double) TileControlRod.MAX_EXTENSION;
 	stack.translate(0, START_Y + MAX_Y * insertion, 0);
-	RenderingUtils.renderModel(getModel(NuclearScienceClientRegister.MODEL_FISSIONCONTROLROD_ROD),
+	RenderingUtils.renderModel(
+		minecraft().getModelManager()
+			.getStandaloneModel(NuclearScienceClientRegister.MODEL_FISSIONCONTROLROD_ROD),
 		RenderType.solid(), stack, bufferIn, combinedLightIn, combinedOverlayIn);
 	stack.popPose();
     }

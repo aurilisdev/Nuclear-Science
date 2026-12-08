@@ -13,9 +13,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:fuel_rods/spent"
-      }
+      "ingredient": "#c:fuel_rods/spent"
     }
   ],
   "output": {

@@ -3,6 +3,7 @@
   "parent": "block/cube_all",
   "render_type": "minecraft:translucent",
   "textures": {
+    "all": "nuclearscience:block/electromagneticbooster",
     "particle": "nuclearscience:block/electromagneticbooster",
     "east": "nuclearscience:block/electromagneticbooster",
     "west": "nuclearscience:block/electromagneticboosterreversed",

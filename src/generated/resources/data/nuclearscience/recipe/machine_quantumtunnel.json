@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/ultimate"
-    },
-    "D": {
-      "tag": "c:cells/dark_matter"
-    },
-    "E": {
-      "tag": "c:ender_pearls"
-    }
+    "C": "#c:circuits/ultimate",
+    "D": "#c:cells/dark_matter",
+    "E": "#c:ender_pearls"
   },
   "pattern": [
     "DCD",

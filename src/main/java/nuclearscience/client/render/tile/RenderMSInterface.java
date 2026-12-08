@@ -43,8 +43,9 @@ public class RenderMSInterface extends AbstractTileRenderer<TileMSInterface> {
 
 	stack.translate(MAX_DELTA * insertion, 0, 0);
 
-	RenderingUtils.renderModel(getModel(NuclearScienceClientRegister.MODEL_MSCONTROLROD_ROD), RenderType.solid(),
-		stack, bufferIn, combinedLightIn, combinedOverlayIn);
+	RenderingUtils.renderModel(
+		minecraft().getModelManager().getStandaloneModel(NuclearScienceClientRegister.MODEL_MSCONTROLROD_ROD),
+		RenderType.solid(), stack, bufferIn, combinedLightIn, combinedOverlayIn);
 
 	stack.popPose();
 

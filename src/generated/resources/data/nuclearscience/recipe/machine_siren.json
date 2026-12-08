@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": {
-      "item": "minecraft:note_block"
-    },
-    "P": {
-      "tag": "c:plates/bronze"
-    }
+    "N": "minecraft:note_block",
+    "P": "#c:plates/bronze"
   },
   "pattern": [
     "NPN"

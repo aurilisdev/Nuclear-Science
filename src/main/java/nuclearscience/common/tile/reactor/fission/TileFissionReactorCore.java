@@ -8,17 +8,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Explosion;
-import net.minecraft.world.level.Explosion.BlockInteraction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.Level.ExplosionInteraction;
+import net.minecraft.world.level.ServerExplosion;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -216,7 +215,16 @@ public class TileFissionReactorCore extends GenericTile {
 	produceSteam(level);
     }
 
-    public void meltdown(Level level) {
+    public void meltdown(Level levelIn) {
+	// 1.21.4: Explosion became an interface whose only implementation
+	// (ServerExplosion)
+	// is server-side, so a meltdown can only be simulated on the logical server.
+	// The
+	// surrounding block-entity tick already runs there.
+	if (!(levelIn instanceof ServerLevel level)) {
+	    return;
+	}
+
 	int radius = STEAM_GEN_DIAMETER / 2;
 	level.setBlockAndUpdate(worldPosition, getBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
 	for (int i = -radius; i <= radius; i++) {
@@ -233,9 +241,9 @@ public class TileFissionReactorCore extends GenericTile {
 	}
 	level.setBlockAndUpdate(worldPosition, Blocks.AIR.defaultBlockState());
 
-	Explosion actual = new Explosion(level, null, level.damageSources().source(VoltaicDamageTypes.RADIATION), null,
-		worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), 20, true, BlockInteraction.KEEP,
-		ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE);
+	ServerExplosion actual = new ServerExplosion(level, null,
+		level.damageSources().source(VoltaicDamageTypes.RADIATION), null, Vec3.atCenterOf(worldPosition), 20F,
+		true, Explosion.BlockInteraction.KEEP);
 
 	radius = 3 * fuelCount.getValue();
 	for (int i = -radius; i <= radius; i++) {
@@ -248,14 +256,14 @@ public class TileFissionReactorCore extends GenericTile {
 			double distance = Math.sqrt(i * i + j * j + k * k);
 			if (distance < radius && level.random.nextFloat() < 1 - 0.0001 * distance * distance * distance
 				&& level.random.nextFloat() < 0.9) {
-			    level.getBlockState(ppos).onBlockExploded(level, ppos, actual);
+			    state.onBlockExploded(level, ppos, actual);
 			}
 		    }
 		}
 	    }
 	}
 	level.explode(null, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), 20,
-		ExplosionInteraction.BLOCK);
+		Level.ExplosionInteraction.BLOCK);
 	level.setBlockAndUpdate(worldPosition, NuclearScienceBlocks.BLOCK_MELTEDREACTOR.get().defaultBlockState());
     }
 

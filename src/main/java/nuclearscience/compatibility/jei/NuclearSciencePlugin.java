@@ -18,7 +18,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -47,6 +46,7 @@ import nuclearscience.compatibility.jei.recipecategories.psuedo.specificmachines
 import nuclearscience.compatibility.jei.recipecategories.psuedo.specificmachines.ParticleAcceleratorDarkMatterRecipeCategory;
 import nuclearscience.compatibility.jei.utils.psuedorecipes.NuclearSciencePsuedoRecipes;
 import nuclearscience.compatibility.jei.utils.psuedorecipes.PsuedoGasCentrifugeRecipe;
+import nuclearscience.prefab.utils.RecipeUtils;
 import nuclearscience.registers.NuclearScienceFluids;
 import nuclearscience.registers.NuclearScienceGases;
 import nuclearscience.registers.NuclearScienceRecipies;
@@ -92,7 +92,6 @@ public class NuclearSciencePlugin implements IModPlugin {
 	NuclearSciencePsuedoRecipes.addNuclearScienceRecipes();
 	Minecraft mc = Minecraft.getInstance();
 	ClientLevel world = Objects.requireNonNull(mc.level);
-	RecipeManager recipeManager = world.getRecipeManager();
 
 	// Gas Centrifuge
 	List<PsuedoGasCentrifugeRecipe> gasCentrifugeRecipes = new ArrayList<>(
@@ -100,21 +99,21 @@ public class NuclearSciencePlugin implements IModPlugin {
 	registration.addRecipes(GasCentrifugeRecipeCategory.RECIPE_TYPE, gasCentrifugeRecipes);
 
 	// Nuclear Boiler
-	List<NuclearBoilerRecipe> nuclearBoilerRecipes = recipeManager
-		.getAllRecipesFor(NuclearScienceRecipies.NUCLEAR_BOILER_TYPE.get()).stream().map(RecipeHolder::value)
-		.toList();
+	List<NuclearBoilerRecipe> nuclearBoilerRecipes = RecipeUtils
+		.getAllRecipes(world, NuclearScienceRecipies.NUCLEAR_BOILER_TYPE.get()).stream()
+		.map(RecipeHolder::value).toList();
 	registration.addRecipes(NuclearBoilerRecipeCategory.RECIPE_TYPE, nuclearBoilerRecipes);
 
 	// Chemical Extractor
-	List<ChemicalExtractorRecipe> chemicalExtractorRecipes = recipeManager
-		.getAllRecipesFor(NuclearScienceRecipies.CHEMICAL_EXTRACTOR_TYPE.get()).stream()
+	List<ChemicalExtractorRecipe> chemicalExtractorRecipes = RecipeUtils
+		.getAllRecipes(world, NuclearScienceRecipies.CHEMICAL_EXTRACTOR_TYPE.get()).stream()
 		.map(RecipeHolder::value).toList();
 	registration.addRecipes(ChemicalExtractorRecipeCategory.RECIPE_TYPE, chemicalExtractorRecipes);
 
 	// Fission Reactor
-	List<FissionReactorRecipe> fissionReactorRecipes = recipeManager
-		.getAllRecipesFor(NuclearScienceRecipies.FISSION_REACTOR_TYPE.get()).stream().map(RecipeHolder::value)
-		.toList();
+	List<FissionReactorRecipe> fissionReactorRecipes = RecipeUtils
+		.getAllRecipes(world, NuclearScienceRecipies.FISSION_REACTOR_TYPE.get()).stream()
+		.map(RecipeHolder::value).toList();
 	registration.addRecipes(FissionReactorRecipeCategory.RECIPE_TYPE, fissionReactorRecipes);
 
 	// Anti-Matter
@@ -128,20 +127,20 @@ public class NuclearSciencePlugin implements IModPlugin {
 	registration.addRecipes(ParticleAcceleratorDarkMatterRecipeCategory.RECIPE_TYPE, darkMatterRecipes);
 
 	// Fuel Reprocessor
-	List<FuelReprocessorRecipe> fuelReprocessorRecipes = recipeManager
-		.getAllRecipesFor(NuclearScienceRecipies.FUEL_REPROCESSOR_TYPE.get()).stream().map(RecipeHolder::value)
-		.toList();
+	List<FuelReprocessorRecipe> fuelReprocessorRecipes = RecipeUtils
+		.getAllRecipes(world, NuclearScienceRecipies.FUEL_REPROCESSOR_TYPE.get()).stream()
+		.map(RecipeHolder::value).toList();
 	registration.addRecipes(FuelReprocessorRecipeCategory.RECIPE_TYPE, fuelReprocessorRecipes);
 
 	// Radioactive Processor
-	List<RadioactiveProcessorRecipe> radioactiveProcessorRecipes = recipeManager
-		.getAllRecipesFor(NuclearScienceRecipies.RADIOACTIVE_PROCESSOR_TYPE.get()).stream()
+	List<RadioactiveProcessorRecipe> radioactiveProcessorRecipes = RecipeUtils
+		.getAllRecipes(world, NuclearScienceRecipies.RADIOACTIVE_PROCESSOR_TYPE.get()).stream()
 		.map(RecipeHolder::value).toList();
 	registration.addRecipes(RadioactiveProcessorRecipeCategory.RECIPE_TYPE, radioactiveProcessorRecipes);
 
 	// MSR Processor
-	List<MSRFuelPreProcessorRecipe> msrProcessorRecipes = recipeManager
-		.getAllRecipesFor(NuclearScienceRecipies.MSR_FUEL_PREPROCESSOR_TYPE.get()).stream()
+	List<MSRFuelPreProcessorRecipe> msrProcessorRecipes = RecipeUtils
+		.getAllRecipes(world, NuclearScienceRecipies.MSR_FUEL_PREPROCESSOR_TYPE.get()).stream()
 		.map(RecipeHolder::value).toList();
 	registration.addRecipes(MSRProcessorRecipeCategory.RECIPE_TYPE, msrProcessorRecipes);
 

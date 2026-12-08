@@ -47,10 +47,12 @@ public class ChapterParticleAccelerator extends Chapter {
 		new TextWrapperObject(NuclearTextUtils.guidebook("chapter.particleaccelerator.l2")).setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.particleaccelerator.l3",
 		//
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.particleinjector)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD),
+		NuclearTextUtils
+			.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE
+				.getValue(SubtypeNuclearMachine.particleinjector))
+			.copy().withStyle(ChatFormatting.BOLD),
 		//
-		NuclearScienceItems.ITEM_CELLELECTROMAGNETIC.get().getDescription().copy()
+		NuclearTextUtils.itemName(NuclearScienceItems.ITEM_CELLELECTROMAGNETIC.get()).copy()
 			.withStyle(ChatFormatting.BOLD),
 		//
 		ChatFormatter.getChatDisplayShort(NuclearConfig.getInstance().PARTICLEINJECTOR_USAGE_PER_PARTICLE.get(),
@@ -67,7 +69,7 @@ public class ChapterParticleAccelerator extends Chapter {
 		NuclearScience.rl("textures/screen/guidebook/particleaccelerator2.png")));
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.particleaccelerator.l4",
 		//
-		NuclearScienceItems.ITEM_ELECTROMAGNETICBOOSTER.get().getDescription().copy()
+		NuclearTextUtils.itemName(NuclearScienceItems.ITEM_ELECTROMAGNETICBOOSTER.get()).copy()
 			.withStyle(ChatFormatting.BOLD),
 		//
 		ChatFormatter.getChatDisplayShort(
@@ -93,7 +95,7 @@ public class ChapterParticleAccelerator extends Chapter {
 		NuclearScience.rl("textures/screen/guidebook/particleaccelerator4.png")));
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.particleaccelerator.l7",
 		//
-		NuclearScienceItems.ITEM_ELECTROMAGNETICSWITCH.get().getDescription().copy()
+		NuclearTextUtils.itemName(NuclearScienceItems.ITEM_ELECTROMAGNETICSWITCH.get()).copy()
 			.withStyle(ChatFormatting.BOLD)
 	//
 	)).setIndentions(1).setSeparateStart());
@@ -117,10 +119,10 @@ public class ChapterParticleAccelerator extends Chapter {
 
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.particleaccelerator.l11",
 		//
-		NuclearScienceItems.ITEM_ELECTROMAGNETICGATEWAY.get().getDescription().copy()
+		NuclearTextUtils.itemName(NuclearScienceItems.ITEM_ELECTROMAGNETICGATEWAY.get()).copy()
 			.withStyle(ChatFormatting.BOLD),
 		//
-		NuclearScienceItems.ITEM_ELECTROMAGNETICDIODE.get().getDescription().copy()
+		NuclearTextUtils.itemName(NuclearScienceItems.ITEM_ELECTROMAGNETICDIODE.get()).copy()
 			.withStyle(ChatFormatting.BOLD)
 	//
 	)).setIndentions(1).setSeparateStart());

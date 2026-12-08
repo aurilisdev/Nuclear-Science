@@ -53,8 +53,10 @@ public class RenderFalloutScrubber extends AbstractTileRenderer<TileFalloutScrub
 	BlockPos pos = tile.getBlockPos();
 	Random random = Voltaic.RANDOM;
 
-	RenderingUtils.renderModel(getModel(NuclearScienceClientRegister.MODEL_FALLOUTSCRUBBER_FAN), RenderType.solid(),
-		stack, bufferIn, combinedLightIn, combinedOverlayIn);
+	RenderingUtils.renderModel(
+		minecraft().getModelManager()
+			.getStandaloneModel(NuclearScienceClientRegister.MODEL_FALLOUTSCRUBBER_FAN),
+		RenderType.solid(), stack, bufferIn, combinedLightIn, combinedOverlayIn);
 
 	stack.popPose();
 

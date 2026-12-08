@@ -4,6 +4,9 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -25,9 +28,9 @@ import voltaic.prefab.tile.IWrenchable;
 
 public class BlockElectromagneticBooster extends Block implements IWrenchable {
 
-    public BlockElectromagneticBooster() {
+    public BlockElectromagneticBooster(ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.GLASS).strength(3.5f, 20).requiresCorrectToolForDrops().noOcclusion()
-		.isRedstoneConductor((x, y, z) -> false));
+		.isRedstoneConductor((x, y, z) -> false).setId(ResourceKey.create(Registries.BLOCK, id)));
 	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.FACING, Direction.NORTH)
 		.setValue(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.NONE));
     }
@@ -107,7 +110,7 @@ public class BlockElectromagneticBooster extends Block implements IWrenchable {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    protected boolean propagatesSkylightDown(BlockState state) {
 	return true;
     }
 }

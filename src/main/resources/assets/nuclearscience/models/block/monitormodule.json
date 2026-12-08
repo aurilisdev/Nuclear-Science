@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/monitormodule",
     "0": "nuclearscience:block/model/monitormodule",
     "particle": "voltaic:block/steelcasing"
   },

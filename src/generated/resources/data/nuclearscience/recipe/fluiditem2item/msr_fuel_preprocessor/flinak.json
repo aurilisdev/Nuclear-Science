@@ -10,21 +10,15 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "electrodynamics:crystalpotassiumchloride"
-      }
+      "ingredient": "electrodynamics:crystalpotassiumchloride"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:dusts/salt"
-      }
+      "ingredient": "#c:dusts/salt"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:dusts/lithium"
-      }
+      "ingredient": "#c:dusts/lithium"
     }
   ],
   "output": {

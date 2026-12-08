@@ -1,5 +1,6 @@
 package nuclearscience.datagen.server.recipe.custom.fluiditem2item;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -28,10 +29,10 @@ public class NuclearScienceChemicalExtractorRecipes extends AbstractRecipeGenera
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_CELLDEUTERIUM.get()), 0.0F, CHEMICALEXTRACTOR_REQUIRED_TICKS,
-		CHEMICALEXTRACTOR_USAGE_PER_TICK, "cell_deuterium", modID)
+		CHEMICALEXTRACTOR_USAGE_PER_TICK, "cell_deuterium", modID, registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.CELL_HEAVYWATER, 1)
 		//
@@ -40,7 +41,7 @@ public class NuclearScienceChemicalExtractorRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_CELLHEAVYWATER.get()), 0.0F, CHEMICALEXTRACTOR_REQUIRED_TICKS,
-		CHEMICALEXTRACTOR_USAGE_PER_TICK, "cell_heavywater", modID)
+		CHEMICALEXTRACTOR_USAGE_PER_TICK, "cell_heavywater", modID, registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.CELL_EMPTY, 1)
 		//
@@ -49,7 +50,7 @@ public class NuclearScienceChemicalExtractorRecipes extends AbstractRecipeGenera
 		.save(output);
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_YELLOWCAKE.get()), 0.0F, CHEMICALEXTRACTOR_REQUIRED_TICKS,
-		CHEMICALEXTRACTOR_USAGE_PER_TICK, "yellowcake_from_rawuranium", modID)
+		CHEMICALEXTRACTOR_USAGE_PER_TICK, "yellowcake_from_rawuranium", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.RAW_ORE_URANIUM, 1)
 		//
@@ -60,10 +61,10 @@ public class NuclearScienceChemicalExtractorRecipes extends AbstractRecipeGenera
     }
 
     public FluidItem2ItemBuilder<ChemicalExtractorRecipe> newRecipe(ItemStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group) {
+	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
 	return new FluidItem2ItemBuilder<>(ChemicalExtractorRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_ITEM, modID, "chemical_extractor/" + name, group, xp,
-		ticks, usagePerTick);
+		ticks, usagePerTick, registries);
     }
 
 }

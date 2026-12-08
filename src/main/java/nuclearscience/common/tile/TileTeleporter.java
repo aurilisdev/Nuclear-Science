@@ -9,11 +9,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -87,13 +88,20 @@ public class TileTeleporter extends GenericTile {
 	    return;
 	}
 
-	Player player = players.get(0);
-
 	BlockPos destPos = destination.getValue();
 
-	player.changeDimension(
-		new DimensionTransition(destinationLevel, new Vec3(destPos.getX(), destPos.getY(), destPos.getZ()),
-			Vec3.ZERO, player.getXRot(), player.getYRot(), false, DimensionTransition.PLACE_PORTAL_TICKET));
+	/*
+	 * 1.21.4: Entity.changeDimension(ServerLevel, DimensionTransition) is gone; the
+	 * transition record moved to TeleportTransition and is applied through
+	 * ServerPlayer.teleport(...). The old call passed missingRespawnBlock = false,
+	 * which the six-argument constructor defaults to as well. tickServer runs on
+	 * the logical server, so every PLAYER entity here is a ServerPlayer.
+	 */
+	if (players.get(0) instanceof ServerPlayer player) {
+	    player.teleport(
+		    new TeleportTransition(destinationLevel, new Vec3(destPos.getX(), destPos.getY(), destPos.getZ()),
+			    Vec3.ZERO, player.getXRot(), player.getYRot(), TeleportTransition.PLACE_PORTAL_TICKET));
+	}
 
 	cooldown.setValue(80);
 

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "nuclearscience:msreactorcore"
-    },
-    "E": {
-      "item": "nuclearscience:electromagnet"
-    },
-    "U": {
-      "tag": "c:circuits/ultimate"
-    }
+    "C": "nuclearscience:msreactorcore",
+    "E": "nuclearscience:electromagnet",
+    "U": "#c:circuits/ultimate"
   },
   "pattern": [
     "UEU",

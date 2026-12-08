@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:ceramicfuse"
-    },
-    "D": {
-      "tag": "c:cells/dark_matter"
-    },
-    "E": {
-      "tag": "c:circuits/elite"
-    },
-    "H": {
-      "tag": "c:plates/hslasteel"
-    },
-    "P": {
-      "item": "minecraft:ender_pearl"
-    },
-    "T": {
-      "tag": "c:plates/titaniumcarbide"
-    }
+    "C": "electrodynamics:ceramicfuse",
+    "D": "#c:cells/dark_matter",
+    "E": "#c:circuits/elite",
+    "H": "#c:plates/hslasteel",
+    "P": "minecraft:ender_pearl",
+    "T": "#c:plates/titaniumcarbide"
   },
   "pattern": [
     "TCT",

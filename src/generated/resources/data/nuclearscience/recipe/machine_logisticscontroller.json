@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "C": {
-      "tag": "c:circuits/ultimate"
-    },
-    "P": {
-      "tag": "c:pellets/plutonium"
-    }
+    "#": "#c:plates/stainlesssteel",
+    "C": "#c:circuits/ultimate",
+    "P": "#c:pellets/plutonium"
   },
   "pattern": [
     "#C#",

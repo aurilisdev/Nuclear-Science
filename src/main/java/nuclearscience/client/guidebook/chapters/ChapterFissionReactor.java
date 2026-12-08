@@ -34,10 +34,9 @@ public class ChapterFissionReactor extends Chapter {
 
     @Override
     public void addData() {
-	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.l1.1",
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissionreactorcore)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD)))
-		.setIndentions(1));
+	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.l1.1", NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissionreactorcore))
+		.copy().withStyle(ChatFormatting.BOLD))).setIndentions(1));
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
 		NuclearScience.rl("textures/screen/guidebook/fissionreactor1.png")));
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
@@ -53,21 +52,21 @@ public class ChapterFissionReactor extends Chapter {
 		NuclearScience.rl("textures/screen/guidebook/fissionreactor5.png")));
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.l3")).setIndentions(1)
 		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(NuclearScienceItems.ITEM_FUELLEUO2.get().getDescription()).setSeparateStart());
+	pageData.add(new TextWrapperObject(NuclearTextUtils.itemName(NuclearScienceItems.ITEM_FUELLEUO2.get()))
+		.setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.maxtemp", 1150))
 		.setIndentions(1).setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.cycles",
 		new ItemStack(NuclearScienceItems.ITEM_FUELLEUO2.get()).getMaxDamage())).setIndentions(1)
 		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(NuclearScienceItems.ITEM_FUELHEUO2.get().getDescription()).setSeparateStart());
+	pageData.add(new TextWrapperObject(NuclearTextUtils.itemName(NuclearScienceItems.ITEM_FUELHEUO2.get()))
+		.setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.maxtemp", 1660))
 		.setIndentions(1).setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.cycles",
 		new ItemStack(NuclearScienceItems.ITEM_FUELHEUO2.get()).getMaxDamage())).setIndentions(1)
 		.setSeparateStart());
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEM_FUELPLUTONIUM.get().getDescription())
+	pageData.add(new TextWrapperObject(NuclearTextUtils.itemName(NuclearScienceItems.ITEM_FUELPLUTONIUM.get()))
 		.setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.maxtemp", 1150))
 		.setIndentions(1).setSeparateStart());
@@ -77,11 +76,9 @@ public class ChapterFissionReactor extends Chapter {
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.l4")).setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.l5")).setIndentions(1)
 		.setSeparateStart());
-	pageData.add(
-		new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.l6",
-			NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioncontrolrod)
-				.getDescription().copy().withStyle(ChatFormatting.BOLD)))
-			.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.fissionreactor.l6", NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioncontrolrod))
+		.copy().withStyle(ChatFormatting.BOLD))).setIndentions(1).setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
 		NuclearScience.rl("textures/screen/guidebook/fissionreactor6.png")));
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,

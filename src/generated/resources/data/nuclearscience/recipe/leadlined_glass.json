@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "nuclearscience:radiationshieldingbase"
-    },
-    "G": {
-      "tag": "c:glass_blocks"
-    }
+    "B": "nuclearscience:radiationshieldingbase",
+    "G": "#c:glass_blocks"
   },
   "pattern": [
     "GGG",

@@ -13,9 +13,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxide/plutonium"
-      }
+      "ingredient": "#c:oxide/plutonium"
     }
   ],
   "output": {

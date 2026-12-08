@@ -22,15 +22,11 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "electrodynamics:crystalpotassiumchloride"
-      }
+      "ingredient": "electrodynamics:crystalpotassiumchloride"
     },
     {
       "count": 2,
-      "ingredient": {
-        "tag": "c:dusts/sulfur"
-      }
+      "ingredient": "#c:dusts/sulfur"
     }
   ],
   "ticks": 100,

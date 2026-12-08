@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "item": "electrodynamics:glassclear"
-    },
-    "V": {
-      "tag": "c:plates/vanadiumsteel"
-    }
+    "G": "electrodynamics:glassclear",
+    "V": "#c:plates/vanadiumsteel"
   },
   "pattern": [
     "VVV",

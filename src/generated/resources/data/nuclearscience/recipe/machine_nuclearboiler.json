@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/elite"
-    },
-    "E": {
-      "tag": "c:cells/empty"
-    },
-    "F": {
-      "item": "electrodynamics:electricarcfurnace"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/elite",
+    "E": "#c:cells/empty",
+    "F": "electrodynamics:electricarcfurnace",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel"
   },
   "pattern": [
     "PCP",

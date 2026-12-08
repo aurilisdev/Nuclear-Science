@@ -54,15 +54,17 @@ public class ChapterRadiation extends Chapter {
 		.setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
 		NuclearScience.rl("textures/screen/guidebook/radiationtooltip.png")));
-	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l2.2",
-		NuclearScienceItems.ITEM_GEIGERCOUNTER.get().getDescription().copy().withStyle(ChatFormatting.BOLD),
+	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook(
+		"chapter.radiation.l2.2", NuclearTextUtils.itemName(NuclearScienceItems.ITEM_GEIGERCOUNTER.get()).copy()
+			.withStyle(ChatFormatting.BOLD),
 		ChatFormatter.roundDecimals(ItemGeigerCounter.POWER_USAGE, 2))));
 	blankLine();
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l3")).setIndentions(1)
 		.setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l4",
 		//
-		NuclearScienceItems.ITEM_IODINETABLET.get().getDescription().copy().withStyle(ChatFormatting.BOLD),
+		NuclearTextUtils.itemName(NuclearScienceItems.ITEM_IODINETABLET.get()).copy()
+			.withStyle(ChatFormatting.BOLD),
 		//
 		Component.literal("" + VoltaicConfig.INSTANCE.IODINE_RESISTANCE_THRESHOLD.get())
 			.withStyle(ChatFormatting.BOLD),
@@ -76,7 +78,7 @@ public class ChapterRadiation extends Chapter {
 		//
 		NuclearTextUtils.guidebook("chapter.radiation.hazmatsuit").withStyle(ChatFormatting.BOLD),
 		//
-		ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.lead).getDescription().copy()
+		NuclearTextUtils.itemName(ElectrodynamicsItems.ITEMS_PLATE.getValue(SubtypePlate.lead)).copy()
 			.withStyle(ChatFormatting.BOLD)))
 		.setIndentions(1).setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l6.1")).setIndentions(1)
@@ -90,17 +92,17 @@ public class ChapterRadiation extends Chapter {
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
 		NuclearScience.rl("textures/screen/guidebook/radiationshielding2.png")));
 	blankLine();
-	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l7",
-		NuclearScienceItems.ITEM_ANTIDOTE.get().getDescription().copy().withStyle(ChatFormatting.BOLD))));
+	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l7", NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEM_ANTIDOTE.get()).copy().withStyle(ChatFormatting.BOLD))));
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l8",
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.cloudchamber).getDescription()
+		NuclearTextUtils
+			.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.cloudchamber))
 			.copy().withStyle(ChatFormatting.BOLD),
 		TileCloudChamber.HORR_RADIUS)).setSeparateStart().setIndentions(1));
-	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l9",
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.falloutscrubber)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD),
-		VoltaicConfig.INSTANCE.BACKGROUND_RADIATION_DISSIPATION.get(), TileFalloutScrubber.RANGE,
-		TileFalloutScrubber.DISIPATION)).setSeparateStart().setIndentions(1));
+	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.radiation.l9", NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.falloutscrubber))
+		.copy().withStyle(ChatFormatting.BOLD), VoltaicConfig.INSTANCE.BACKGROUND_RADIATION_DISSIPATION.get(),
+		TileFalloutScrubber.RANGE, TileFalloutScrubber.DISIPATION)).setSeparateStart().setIndentions(1));
 
     }
 

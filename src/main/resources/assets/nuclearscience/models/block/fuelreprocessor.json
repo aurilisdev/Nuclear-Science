@@ -6,6 +6,7 @@
     128
   ],
   "textures": {
+    "all": "nuclearscience:block/model/fuelreprocessor",
     "0": "nuclearscience:block/model/fuelreprocessor",
     "particle": "voltaic:block/steelcasing"
   },

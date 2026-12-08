@@ -7,7 +7,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -128,7 +127,7 @@ public class TileControlRodModule extends GenericTileInterfaceBound {
     }
 
     @Override
-    public ItemInteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
+    public InteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
 	    BlockHitResult hit) {
 	if (player.getItemInHand(hand).is(VoltaicItems.ITEM_WRENCH)) {
 	    if (hasComponent(IComponentType.ContainerProvider)) {
@@ -137,9 +136,9 @@ public class TileControlRodModule extends GenericTileInterfaceBound {
 		    player.awardStat(Stats.INTERACT_WITH_FURNACE);
 		}
 
-		return ItemInteractionResult.CONSUME;
+		return InteractionResult.CONSUME;
 	    }
-	    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	    return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 	return super.useWithItem(level, used, player, hand, hit);
     }

@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/msrfuelpreprocessor",
     "0": "nuclearscience:block/model/msrfuelpreprocessor",
     "particle": "voltaic:block/steelcasing"
   },

@@ -56,9 +56,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// Logistics Cable
 
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_REACTORLOGISTICSCABLE
-		.getValue(SubtypeReactorLogisticsCable.base).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_REACTORLOGISTICSCABLE.getValue(SubtypeReactorLogisticsCable.base))
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_REACTORLOGISTICSCABLE.getValue(SubtypeReactorLogisticsCable.base))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -89,10 +89,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// RL Controller
 
-	pageData.add(new TextWrapperObject(
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.logisticscontroller)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.logisticscontroller))
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.logisticscontroller))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -125,10 +124,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// Fission Interface
 
-	pageData.add(new TextWrapperObject(
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioninterface)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioninterface))
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioninterface))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -159,9 +157,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// MS Interface
 
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_NUCLEARMACHINE
-		.getValue(SubtypeNuclearMachine.msinterface).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msinterface)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msinterface))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -192,9 +190,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// Fusion Interface
 
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_NUCLEARMACHINE
-		.getValue(SubtypeNuclearMachine.fusioninterface).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fusioninterface))
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fusioninterface))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -247,10 +245,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// Control Rod Module
 
-	pageData.add(new TextWrapperObject(
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.controlrodmodule)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.controlrodmodule))
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.controlrodmodule))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -281,9 +278,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// Supply Module
 
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_NUCLEARMACHINE
-		.getValue(SubtypeNuclearMachine.supplymodule).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.supplymodule)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.supplymodule))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -314,9 +311,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// Monitor Module
 
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_NUCLEARMACHINE
-		.getValue(SubtypeNuclearMachine.monitormodule).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.monitormodule)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.monitormodule))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {
@@ -347,10 +344,9 @@ public class ChapterLogisticsNetwork extends Chapter {
 
 	// Thermometer Module
 
-	pageData.add(new TextWrapperObject(
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.thermometermodule)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.thermometermodule))
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 30, 30, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.thermometermodule))
 		.onTooltip((graphics, xAxis, yAxis, screen) -> {

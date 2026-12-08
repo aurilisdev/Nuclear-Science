@@ -4,6 +4,9 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -25,9 +28,9 @@ public class BlockElectromagneticDiode extends Block implements IWrenchable {
 
     private static final VoxelShape SHAPE = Shapes.box(0, 0, 0, 1.0, 2.0 / 16.0, 1.0);
 
-    public BlockElectromagneticDiode() {
+    public BlockElectromagneticDiode(ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 20).requiresCorrectToolForDrops().noOcclusion()
-		.isRedstoneConductor((p1, p2, p3) -> false));
+		.isRedstoneConductor((p1, p2, p3) -> false).setId(ResourceKey.create(Registries.BLOCK, id)));
 	registerDefaultState(stateDefinition.any().setValue(VoltaicBlockStates.FACING, Direction.NORTH));
     }
 

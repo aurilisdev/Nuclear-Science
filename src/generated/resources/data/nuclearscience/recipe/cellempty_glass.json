@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:glass_blocks"
-    },
-    "T": {
-      "tag": "c:ingots/tin"
-    }
+    "G": "#c:glass_blocks",
+    "T": "#c:ingots/tin"
   },
   "pattern": [
     "GTG",

@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/particleinjector",
     "1": "nuclearscience:block/model/particleinjector",
     "particle": "voltaic:block/steelcasing"
   },

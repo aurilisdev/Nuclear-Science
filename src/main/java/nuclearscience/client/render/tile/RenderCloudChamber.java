@@ -1,7 +1,5 @@
 package nuclearscience.client.render.tile;
 
-import org.joml.Vector3f;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -39,7 +37,12 @@ public class RenderCloudChamber extends AbstractTileRenderer<TileCloudChamber> {
 	double y = Voltaic.RANDOM.nextDouble(0.75) + 0.125;
 	double z = Voltaic.RANDOM.nextDouble(0.75) + 0.125;
 
-	minecraft().particleEngine.createParticle(new DustParticleOptions(new Vector3f(1, 1, 1), 0.5F), pos.getX() + x,
+	/*
+	 * 1.21.4: DustParticleOptions now carries an RGB24 int instead of a Vector3f
+	 * (see ARGB), so the previous white Vector3f(1, 1, 1) becomes the equivalent
+	 * opaque white literal.
+	 */
+	minecraft().particleEngine.createParticle(new DustParticleOptions(0xFFFFFF, 0.5F), pos.getX() + x,
 		pos.getY() + y, pos.getZ() + z, 0, 0, 0);
 
     }

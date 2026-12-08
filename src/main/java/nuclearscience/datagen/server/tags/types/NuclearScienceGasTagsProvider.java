@@ -6,16 +6,14 @@ import electrodynamics.datagen.server.tags.types.ElectrodynamicsGasTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.tags.NuclearScienceTags;
 import nuclearscience.registers.NuclearScienceGases;
 
 public class NuclearScienceGasTagsProvider extends ElectrodynamicsGasTagsProvider {
 
-    public NuclearScienceGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, NuclearScience.ID, existingFileHelper);
+    public NuclearScienceGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	super(output, lookupProvider, NuclearScience.ID);
     }
 
     @Override

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "H": {
-      "item": "nuclearscience:hazmathelmet"
-    },
-    "L": {
-      "tag": "c:plates/lead"
-    },
-    "W": {
-      "tag": "minecraft:wool"
-    }
+    "H": "nuclearscience:hazmathelmet",
+    "L": "#c:plates/lead",
+    "W": "#minecraft:wool"
   },
   "pattern": [
     "WWW",

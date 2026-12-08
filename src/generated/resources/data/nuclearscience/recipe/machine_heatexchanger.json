@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:storage_blocks/copper"
-    },
-    "P": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "S": {
-      "tag": "c:ingots/silver"
-    }
+    "C": "#c:storage_blocks/copper",
+    "P": "#c:plates/stainlesssteel",
+    "S": "#c:ingots/silver"
   },
   "pattern": [
     "PPP",

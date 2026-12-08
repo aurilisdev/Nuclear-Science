@@ -4,8 +4,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
@@ -37,7 +38,12 @@ public class RenderNuclearBoiler extends AbstractTileRenderer<TileNuclearBoiler>
 	matrix.pushPose();
 
 	Direction facing = tile.getFacing();
-	VertexConsumer builder = buffer.getBuffer(Sheets.translucentCullBlockSheet());
+	/*
+	 * 1.21.4: Sheets.translucentCullBlockSheet() and
+	 * RenderType.entityTranslucentCull were removed; entity translucent on the
+	 * block atlas is the surviving equivalent (same choice as Electrodynamics).
+	 */
+	VertexConsumer builder = buffer.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 
 	FluidTank input = tile.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
 		.getInputTanks()[0];

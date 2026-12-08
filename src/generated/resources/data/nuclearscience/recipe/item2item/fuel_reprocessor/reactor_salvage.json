@@ -13,9 +13,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "nuclearscience:meltedreactor"
-      }
+      "ingredient": "nuclearscience:meltedreactor"
     }
   ],
   "output": {

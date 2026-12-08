@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "T": {
-      "item": "electrodynamics:titaniumheatcoil"
-    },
-    "V": {
-      "tag": "c:plates/vanadiumsteel"
-    }
+    "S": "#c:plates/stainlesssteel",
+    "T": "electrodynamics:titaniumheatcoil",
+    "V": "#c:plates/vanadiumsteel"
   },
   "pattern": [
     "SVS",

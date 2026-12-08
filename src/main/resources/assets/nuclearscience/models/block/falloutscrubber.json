@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/falloutscrubber",
     "0": "nuclearscience:block/model/falloutscrubber",
     "particle": "voltaic:block/steelcasing"
   },

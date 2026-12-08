@@ -1,6 +1,9 @@
 package nuclearscience.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -15,8 +18,9 @@ import voltaic.registers.VoltaicCapabilities;
 
 public class BlockRadioactiveAir extends AirBlock {
 
-    public BlockRadioactiveAir() {
-	super(Properties.ofFullCopy(Blocks.AIR).noCollission().air().randomTicks());
+    public BlockRadioactiveAir(ResourceLocation id) {
+	super(Properties.ofFullCopy(Blocks.AIR).noCollission().air().randomTicks()
+		.setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
     @Override

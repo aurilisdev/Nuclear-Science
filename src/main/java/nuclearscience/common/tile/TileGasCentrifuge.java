@@ -107,8 +107,15 @@ public class TileGasCentrifuge extends GenericTile implements ITickableSound {
 	int processed = (int) (REQUIRED / 60.0);
 	GasTank tank = multi.getInputTanks()[0];
 
-	if (VoltaicGases.GAS_REGISTRY.getTag(NuclearScienceTags.Gases.URANIUM_HEXAFLUORIDE).get()
-		.contains(tank.getGas().getGasHolder()) && tank.getGasAmount() >= processed) {
+	/*
+	 * 1.21.4: Registry.getTag(TagKey) is gone;
+	 * HolderLookup.RegistryLookup#get(TagKey) supplies the HolderSet directly
+	 * instead of an Optional<Tag>.
+	 */
+	boolean isUraniumHexafluoride = VoltaicGases.GAS_REGISTRY.get(NuclearScienceTags.Gases.URANIUM_HEXAFLUORIDE)
+		.map(holders -> holders.contains(tank.getGas().getGasHolder())).orElse(false);
+
+	if (isUraniumHexafluoride && tank.getGasAmount() >= processed) {
 	    tank.drain(processed, GasAction.EXECUTE);
 	}
 

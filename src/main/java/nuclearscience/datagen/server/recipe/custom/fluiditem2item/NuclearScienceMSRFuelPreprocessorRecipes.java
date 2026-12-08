@@ -2,6 +2,7 @@ package nuclearscience.datagen.server.recipe.custom.fluiditem2item;
 
 import electrodynamics.common.item.subtype.SubtypeCrystal;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
@@ -29,10 +30,10 @@ public class NuclearScienceMSRFuelPreprocessorRecipes extends AbstractRecipeGene
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_FLINAK.get()), 0.0F, MSRFUELPREPROCESSOR_REQUIRED_TICKS,
-		MSRFUELPREPROCESSOR_USAGE_PER_TICK, "flinak", modID)
+		MSRFUELPREPROCESSOR_USAGE_PER_TICK, "flinak", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.DUST_SALT, 1)
 		//
@@ -46,7 +47,7 @@ public class NuclearScienceMSRFuelPreprocessorRecipes extends AbstractRecipeGene
 		.save(output);
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_LIFHT4PUF3.get()), 0.0F, MSRFUELPREPROCESSOR_REQUIRED_TICKS,
-		MSRFUELPREPROCESSOR_USAGE_PER_TICK, "lifthf4uf4", modID)
+		MSRFUELPREPROCESSOR_USAGE_PER_TICK, "lifthf4uf4", modID, registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.DUST_LITHIUM, 1)
 		//
@@ -61,10 +62,10 @@ public class NuclearScienceMSRFuelPreprocessorRecipes extends AbstractRecipeGene
     }
 
     public FluidItem2ItemBuilder<MSRFuelPreProcessorRecipe> newRecipe(ItemStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group) {
+	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
 	return new FluidItem2ItemBuilder<>(MSRFuelPreProcessorRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_ITEM, modID, "msr_fuel_preprocessor/" + name, group, xp,
-		ticks, usagePerTick);
+		ticks, usagePerTick, registries);
     }
 
 }

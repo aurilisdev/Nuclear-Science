@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "H": {
-      "tag": "c:plates/hslasteel"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "T": {
-      "tag": "c:plates/titanium"
-    }
+    "H": "#c:plates/hslasteel",
+    "M": "electrodynamics:motor",
+    "T": "#c:plates/titanium"
   },
   "pattern": [
     "THT",

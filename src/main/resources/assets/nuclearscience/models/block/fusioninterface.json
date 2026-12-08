@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/fusioninterface",
     "0": "nuclearscience:block/model/fusioninterface",
     "particle": "nuclearscience:block/electromagnet"
   },

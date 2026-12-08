@@ -5,6 +5,9 @@ import javax.annotation.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -47,9 +50,9 @@ public class BlockTurbine extends GenericEntityBlockWaterloggable {
 
     public static final BooleanProperty RENDER = BooleanProperty.create("render");
 
-    public BlockTurbine() {
+    public BlockTurbine(ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL)
-		.requiresCorrectToolForDrops().noOcclusion());
+		.requiresCorrectToolForDrops().noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)));
 	registerDefaultState(stateDefinition.any().setValue(RENDER, true));
     }
 

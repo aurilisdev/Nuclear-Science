@@ -58,7 +58,9 @@ public class RenderFissionInterface extends AbstractTileRenderer<TileFissionInte
 
 	matrix.translate(0, START_Y + MAX_Y * insertion, 0);
 
-	RenderingUtils.renderModel(getModel(NuclearScienceClientRegister.MODEL_FISSIONINTERFACE_ROD),
+	RenderingUtils.renderModel(
+		minecraft().getModelManager()
+			.getStandaloneModel(NuclearScienceClientRegister.MODEL_FISSIONINTERFACE_ROD),
 		RenderType.solid(), matrix, bufferIn, combinedLightIn, combinedOverlayIn);
 
 	matrix.popPose();

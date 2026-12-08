@@ -26,7 +26,7 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
 	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
 	boolean isCore = tileEntityIn.isCore.getValue();
 	BakedModel ibakedmodel = Minecraft.getInstance().getModelManager()
-		.getModel(NuclearScienceClientRegister.MODEL_TURBINEROTORLAYER);
+		.getStandaloneModel(NuclearScienceClientRegister.MODEL_TURBINEROTORLAYER);
 	double daytime = System.currentTimeMillis() / 5.0 * (tileEntityIn.spinSpeed.getValue() / 20.0);
 	if (!isCore && tileEntityIn.getBlockState().getValue(BlockTurbine.RENDER)) {
 	    matrixStackIn.pushPose();
@@ -86,7 +86,7 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
 	    matrixStackIn.translate(0.5, 0.5, 0.5);
 	    matrixStackIn.scale(size, 1, size);
 	    ibakedmodel = Minecraft.getInstance().getModelManager()
-		    .getModel(NuclearScienceClientRegister.MODEL_TURBINECASING);
+		    .getStandaloneModel(NuclearScienceClientRegister.MODEL_TURBINECASING);
 	    RenderingUtils.renderModel(ibakedmodel, RenderType.solid(), matrixStackIn, bufferIn, combinedLightIn,
 		    combinedOverlayIn);
 	    matrixStackIn.popPose();

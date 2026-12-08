@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:plates/stainlesssteel"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "D": {
-      "tag": "c:dusts/glowstone"
-    },
-    "L": {
-      "item": "nuclearscience:logisticscablebase"
-    },
-    "R": {
-      "item": "nuclearscience:fissioncontrolrod"
-    }
+    "#": "#c:plates/stainlesssteel",
+    "C": "#c:circuits/advanced",
+    "D": "#c:dusts/glowstone",
+    "L": "nuclearscience:logisticscablebase",
+    "R": "nuclearscience:fissioncontrolrod"
   },
   "pattern": [
     "#D#",

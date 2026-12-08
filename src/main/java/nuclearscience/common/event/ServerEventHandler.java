@@ -2,7 +2,7 @@ package nuclearscience.common.event;
 
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import nuclearscience.NuclearScience;
@@ -15,9 +15,11 @@ import nuclearscience.common.reloadlistener.AtomicAssemblerWhitelistRegister;
 public class ServerEventHandler {
 
     @SubscribeEvent
-    public static void addReloadListeners(AddReloadListenerEvent event) {
-	event.addListener(AtomicAssemblerBlacklistRegister.INSTANCE);
-	event.addListener(AtomicAssemblerWhitelistRegister.INSTANCE);
+    public static void addReloadListeners(AddServerReloadListenersEvent event) {
+	event.addListener(NuclearScience.rl("atomic_assembler_blacklist_register"),
+		AtomicAssemblerBlacklistRegister.INSTANCE);
+	event.addListener(NuclearScience.rl("atomic_assembler_whitelist_register"),
+		AtomicAssemblerWhitelistRegister.INSTANCE);
     }
 
     @SubscribeEvent

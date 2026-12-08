@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 2,
-      "ingredient": {
-        "tag": "c:dusts/fissile"
-      }
+      "ingredient": "#c:dusts/fissile"
     }
   ],
   "output": {

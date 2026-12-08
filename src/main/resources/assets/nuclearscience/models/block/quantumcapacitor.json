@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/quantumcapacitor",
     "0": "nuclearscience:block/model/quantumcapacitor",
     "particle": "voltaic:block/steelcasing"
   },

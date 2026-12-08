@@ -1,15 +1,14 @@
 package nuclearscience.datagen.client;
 
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import nuclearscience.NuclearScience;
 import nuclearscience.registers.NuclearScienceSounds;
 import voltaic.datagen.utils.client.BaseSoundProvider;
 
 public class NuclearScienceSoundProvider extends BaseSoundProvider {
 
-    public NuclearScienceSoundProvider(PackOutput output, ExistingFileHelper helper) {
-	super(output, helper, NuclearScience.ID);
+    public NuclearScienceSoundProvider(PackOutput output) {
+	super(output, NuclearScience.ID);
     }
 
     @Override

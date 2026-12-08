@@ -2,6 +2,7 @@ package nuclearscience.datagen.server.recipe.custom.item2item;
 
 import electrodynamics.common.item.subtype.SubtypeIngot;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
@@ -30,10 +31,10 @@ public class NuclearScienceFuelReprocessorRecipes extends AbstractRecipeGenerato
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_FISSILEDUST.get()), 0.0F, FUELREPROCESSOR_REQUIRED_TICKS,
-		FUELREPROCESSOR_USAGE_PER_TICK, "fissile_dust", modID)
+		FUELREPROCESSOR_USAGE_PER_TICK, "fissile_dust", modID, registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.FUELROD_SPENT, 1)
 		//
@@ -43,7 +44,7 @@ public class NuclearScienceFuelReprocessorRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_PLUTONIUM239.get()), 0.0F, FUELREPROCESSOR_REQUIRED_TICKS,
-		FUELREPROCESSOR_USAGE_PER_TICK, "plutonium239", modID)
+		FUELREPROCESSOR_USAGE_PER_TICK, "plutonium239", modID, registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.OXIDE_PLUTONIUM, 1)
 		//
@@ -53,7 +54,7 @@ public class NuclearScienceFuelReprocessorRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(ElectrodynamicsItems.ITEMS_INGOT.getValue(SubtypeIngot.steel), 2), 0.0F,
-		FUELREPROCESSOR_REQUIRED_TICKS, FUELREPROCESSOR_USAGE_PER_TICK, "reactor_salvage", modID)
+		FUELREPROCESSOR_REQUIRED_TICKS, FUELREPROCESSOR_USAGE_PER_TICK, "reactor_salvage", modID, registries)
 		//
 		.addItemStackInput(new ItemStack(NuclearScienceBlocks.BLOCK_MELTEDREACTOR.get()))
 		//
@@ -62,7 +63,7 @@ public class NuclearScienceFuelReprocessorRecipes extends AbstractRecipeGenerato
 		.save(output);
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_ACTINIUMOXIDE.get()), 0.0F, FUELREPROCESSOR_REQUIRED_TICKS,
-		FUELREPROCESSOR_USAGE_PER_TICK, "actinium_oxide", modID)
+		FUELREPROCESSOR_USAGE_PER_TICK, "actinium_oxide", modID, registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.SALT_FISSILE, 1)
 		//
@@ -74,9 +75,9 @@ public class NuclearScienceFuelReprocessorRecipes extends AbstractRecipeGenerato
     }
 
     public Item2ItemBuilder<FuelReprocessorRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(FuelReprocessorRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
-		modID, "fuel_reprocessor/" + name, group, xp, ticks, usagePerTick);
+		modID, "fuel_reprocessor/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

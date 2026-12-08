@@ -6,6 +6,7 @@
     128
   ],
   "textures": {
+    "all": "nuclearscience:block/model/moltensaltsupplier",
     "0": "nuclearscience:block/model/moltensaltsupplier",
     "particle": "voltaic:block/steelcasing"
   },

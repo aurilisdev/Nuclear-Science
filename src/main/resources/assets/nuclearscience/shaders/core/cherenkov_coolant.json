@@ -1,6 +1,6 @@
 {
-  "vertex": "nuclearscience:cherenkov_coolant",
-  "fragment": "nuclearscience:cherenkov_coolant",
+  "vertex": "nuclearscience:core/cherenkov_coolant",
+  "fragment": "nuclearscience:core/cherenkov_coolant",
   "attributes": ["Position", "Color"],
   "samplers": [],
   "uniforms": [

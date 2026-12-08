@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/reactorcore",
     "0": "nuclearscience:block/model/reactorcore",
     "particle": "voltaic:block/steelcasing"
   },

@@ -6,8 +6,9 @@ import java.util.List;
 
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,6 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.guidebook.ModuleNuclearScience;
@@ -65,8 +67,10 @@ import nuclearscience.client.screen.ScreenRadioisotopeGenerator;
 import nuclearscience.client.screen.ScreenSupplyModule;
 import nuclearscience.client.screen.ScreenTeleporter;
 import nuclearscience.client.screen.ScreenThermometerModule;
+import nuclearscience.common.item.ItemHazmatArmor;
 import nuclearscience.registers.NuclearScienceEntities;
 import nuclearscience.registers.NuclearScienceFluids;
+import nuclearscience.registers.NuclearScienceItems;
 import nuclearscience.registers.NuclearScienceMenuTypes;
 import nuclearscience.registers.NuclearScienceParticles;
 import nuclearscience.registers.NuclearScienceTiles;
@@ -78,22 +82,18 @@ import voltaic.common.fluid.SimpleWaterBasedFluidType;
 @EventBusSubscriber(modid = NuclearScience.ID, value = { Dist.CLIENT })
 public class NuclearScienceClientRegister {
 
-    public static final ModelResourceLocation MODEL_GASCENTRIFUGECENTER = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/gascentrifugecenter"));
-    public static final ModelResourceLocation MODEL_TURBINECASING = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/turbinecasing"));
-    public static final ModelResourceLocation MODEL_TURBINEROTORLAYER = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/turbinerotorlayer"));
-    public static final ModelResourceLocation MODEL_FISSIONCONTROLROD_ROD = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/fissioncontrolrodrod"));
-    public static final ModelResourceLocation MODEL_MSCONTROLROD_ROD = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/mscontrolrodrod"));
-    public static final ModelResourceLocation MODEL_FALLOUTSCRUBBER_FAN = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/falloutscrubberfan"));
-    public static final ModelResourceLocation MODEL_CONTROLRODMODULE_ROD = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/controlrodmodulerod"));
-    public static final ModelResourceLocation MODEL_FISSIONINTERFACE_ROD = ModelResourceLocation
-	    .standalone(NuclearScience.rl("block/fissioninterfacerods"));
+    // 1.21.4: the model loader no longer carries a "variant". Standalone models are
+    // registered and
+    // looked up by plain ResourceLocation, so ModelResourceLocation.standalone(...)
+    // is gone.
+    public static final ResourceLocation MODEL_GASCENTRIFUGECENTER = NuclearScience.rl("block/gascentrifugecenter");
+    public static final ResourceLocation MODEL_TURBINECASING = NuclearScience.rl("block/turbinecasing");
+    public static final ResourceLocation MODEL_TURBINEROTORLAYER = NuclearScience.rl("block/turbinerotorlayer");
+    public static final ResourceLocation MODEL_FISSIONCONTROLROD_ROD = NuclearScience.rl("block/fissioncontrolrodrod");
+    public static final ResourceLocation MODEL_MSCONTROLROD_ROD = NuclearScience.rl("block/mscontrolrodrod");
+    public static final ResourceLocation MODEL_FALLOUTSCRUBBER_FAN = NuclearScience.rl("block/falloutscrubberfan");
+    public static final ResourceLocation MODEL_CONTROLRODMODULE_ROD = NuclearScience.rl("block/controlrodmodulerod");
+    public static final ResourceLocation MODEL_FISSIONINTERFACE_ROD = NuclearScience.rl("block/fissioninterfacerods");
 
     public static final ResourceLocation TEXTURE_JEIBLACKHOLE = NuclearScience
 	    .rl("block/custom/particleaccelerator_dmblackhole");
@@ -188,6 +188,28 @@ public class NuclearScienceClientRegister {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+	// 1.21.4: Item.getArmorTexture(...) was removed, so the hazmat suit textures
+	// are
+	// bound here instead. The suit uses the humanoid model, so no model swap is
+	// needed.
+	event.registerItem(new IClientItemExtensions() {
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		return ((ItemHazmatArmor) stack.getItem()).getHazmatArmorTexture();
+	    }
+	}, NuclearScienceItems.ITEM_HAZMATHELMET, NuclearScienceItems.ITEM_HAZMATPLATE,
+		NuclearScienceItems.ITEM_HAZMATLEGS, NuclearScienceItems.ITEM_HAZMATBOOTS);
+
+	event.registerItem(new IClientItemExtensions() {
+	    @Override
+	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+		return ((ItemHazmatArmor) stack.getItem()).getHazmatArmorTexture();
+	    }
+	}, NuclearScienceItems.ITEM_REINFORCEDHAZMATHELMET, NuclearScienceItems.ITEM_REINFORCEDHAZMATPLATE,
+		NuclearScienceItems.ITEM_REINFORCEDHAZMATLEGS, NuclearScienceItems.ITEM_REINFORCEDHAZMATBOOTS);
+
 	NuclearScienceFluids.FLUIDS.getEntries().forEach(fluid -> {
 	    event.registerFluidType(new SWBFClientExtensions((SimpleWaterBasedFluidType) fluid.get().getFluidType()),
 		    fluid.get().getFluidType());

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "nuclearscience:hazmatboots"
-    },
-    "L": {
-      "tag": "c:plates/lead"
-    },
-    "W": {
-      "tag": "minecraft:wool"
-    }
+    "B": "nuclearscience:hazmatboots",
+    "L": "#c:plates/lead",
+    "W": "#minecraft:wool"
   },
   "pattern": [
     "WWW",

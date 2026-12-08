@@ -6,6 +6,7 @@
   ],
   "parent": "block/cube_all",
   "textures": {
+    "all": "nuclearscience:block/model/teleporteron",
     "0": "nuclearscience:block/model/teleporteron",
     "particle": "voltaic:block/steelcasing"
   },

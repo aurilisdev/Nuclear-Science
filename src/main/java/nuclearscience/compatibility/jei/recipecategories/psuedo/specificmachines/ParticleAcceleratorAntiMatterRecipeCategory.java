@@ -78,7 +78,11 @@ public class ParticleAcceleratorAntiMatterRecipeCategory extends AbstractRecipeC
 	List<List<ItemStack>> inputs = new ArrayList<>();
 
 	inputs.add(getMatterItems());
-	inputs.add(Arrays.asList(recipe.INPUTS.get(0).getItems()));
+	/*
+	 * 1.21.4: Ingredient.getItems() is gone; items() yields Holders that must be
+	 * unwrapped.
+	 */
+	inputs.add(recipe.INPUTS.get(0).items().map(holder -> new ItemStack(holder.value())).toList());
 
 	return inputs;
     }

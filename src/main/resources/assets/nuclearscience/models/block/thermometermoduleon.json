@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/thermometermoduleon",
     "0": "nuclearscience:block/model/thermometermoduleon",
     "particle": "voltaic:block/steelcasing"
   },

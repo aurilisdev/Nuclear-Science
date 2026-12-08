@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:cells/anti_matter_large"
-    },
-    {
-      "tag": "c:cells/anti_matter_large"
-    },
-    {
-      "tag": "c:cells/anti_matter_large"
-    }
+    "#c:cells/anti_matter_large",
+    "#c:cells/anti_matter_large",
+    "#c:cells/anti_matter_large"
   ],
   "result": {
     "count": 1,

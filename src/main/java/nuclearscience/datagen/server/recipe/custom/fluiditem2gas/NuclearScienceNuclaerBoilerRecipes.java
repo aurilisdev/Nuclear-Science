@@ -1,5 +1,6 @@
 package nuclearscience.datagen.server.recipe.custom.fluiditem2gas;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.recipe.categories.fluiditem2gas.NuclearBoilerRecipe;
@@ -27,11 +28,11 @@ public class NuclearScienceNuclaerBoilerRecipes extends AbstractRecipeGenerator 
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new GasStack(NuclearScienceGases.URANIUM_HEXAFLUORIDE.get(), 2000, 350, 1), 0,
 		CHEMICALBOILER_REQUIRED_TICKS, CHEMICALBOILER_USAGE_PER_TICK, "uraniumhexafluoride_from_uraniumpellets",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.HYDROFLUORIC_ACID, 1600)
 		//
@@ -41,7 +42,7 @@ public class NuclearScienceNuclaerBoilerRecipes extends AbstractRecipeGenerator 
 
 	newRecipe(new GasStack(NuclearScienceGases.URANIUM_HEXAFLUORIDE.get(), 2500, 350, 1), 0.25F,
 		CHEMICALBOILER_REQUIRED_TICKS, CHEMICALBOILER_USAGE_PER_TICK, "uraniumhexafluoride_from_yellowcake",
-		modID)
+		modID, registries)
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.HYDROFLUORIC_ACID, 800)
 		//
@@ -52,10 +53,10 @@ public class NuclearScienceNuclaerBoilerRecipes extends AbstractRecipeGenerator 
     }
 
     public FluidItem2GasBuilder<NuclearBoilerRecipe> newRecipe(GasStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new FluidItem2GasBuilder<>(NuclearBoilerRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_GAS, modID, "nuclear_boiler/" + name, group, xp, ticks,
-		usagePerTick);
+		usagePerTick, registries);
     }
 
 }

@@ -2,7 +2,6 @@ package nuclearscience.datagen.client;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.block.subtype.SubtypeMoltenSaltPipe;
 import nuclearscience.common.block.subtype.SubtypeNuclearMachine;
@@ -14,8 +13,15 @@ import voltaic.datagen.utils.client.BaseItemModelsProvider;
 
 public class NuclearScienceItemModelsProvider extends BaseItemModelsProvider {
 
-    public NuclearScienceItemModelsProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-	super(output, existingFileHelper, NuclearScience.ID);
+    public NuclearScienceItemModelsProvider(PackOutput output) {
+	super(output, NuclearScience.ID);
+    }
+
+    // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must
+    // supply one.
+    @Override
+    public String getName() {
+	return "Item Models: " + modID;
     }
 
     @Override
@@ -55,7 +61,9 @@ public class NuclearScienceItemModelsProvider extends BaseItemModelsProvider {
 	layeredItem(NuclearScienceItems.ITEM_ANTIDOTE, Parent.GENERATED, itemLoc("antidote"));
 	layeredItem(NuclearScienceItems.ITEM_IODINETABLET, Parent.GENERATED, itemLoc("iodinetablet"));
 	layeredItem(NuclearScienceItems.ITEM_CANISTERLEAD, Parent.GENERATED, itemLoc("canisterlead"));
-	layeredBuilder(name(NuclearScienceItems.ITEM_FREQUENCYCARD), Parent.GENERATED, itemLoc("frequencycard"))
+	// 1.21.4: the Item overload is required here, not the String one - it is the
+	// overload that also registers the ClientItem definition every item needs.
+	layeredBuilder(NuclearScienceItems.ITEM_FREQUENCYCARD.get(), Parent.GENERATED, itemLoc("frequencycard"))
 		.transforms().transform(ItemDisplayContext.GUI).scale(0.75F).end();
 
 	layeredItem(NuclearScienceItems.ITEM_HAZMATHELMET, Parent.GENERATED, itemLoc("hazmathelmet"));

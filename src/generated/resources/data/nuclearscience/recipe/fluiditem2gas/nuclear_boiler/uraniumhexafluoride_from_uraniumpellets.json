@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:pellets/uranium238"
-      }
+      "ingredient": "#c:pellets/uranium238"
     }
   ],
   "output": {

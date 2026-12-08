@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "nuclearscience:mscontrolrod"
-    }
+    "nuclearscience:mscontrolrod"
   ],
   "result": {
     "count": 1,

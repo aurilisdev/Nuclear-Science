@@ -10,7 +10,7 @@ import voltaic.prefab.utilities.VoltaicTextUtils;
 public class UnifiedNuclearScienceRegister {
 
     public static void register(IEventBus bus) {
-	NuclearScienceArmorMaterials.ARMOR_MATERIALS.register(bus);
+	// 1.21.4: ArmorMaterial is no longer a registry, so there is nothing to defer.
 	NuclearScienceAttachmentTypes.ATTACHMENT_TYPES.register(bus);
 	NuclearScienceBlocks.BLOCKS.register(bus);
 	NuclearScienceItems.ITEMS.register(bus);

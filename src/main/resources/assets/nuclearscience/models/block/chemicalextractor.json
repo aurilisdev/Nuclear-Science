@@ -3,6 +3,7 @@
   "parent": "block/cube_all",
   "ambientocclusion": "false",
   "textures": {
+    "all": "nuclearscience:block/model/chemicalextractor",
     "1": "nuclearscience:block/model/chemicalextractor",
     "particle": "voltaic:block/steelcasing"
   },

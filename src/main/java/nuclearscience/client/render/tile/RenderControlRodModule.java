@@ -50,7 +50,9 @@ public class RenderControlRodModule extends AbstractTileRenderer<TileControlRodM
 
 	stack.translate(0, 0, -MAX_DELTA * insertion);
 
-	RenderingUtils.renderModel(getModel(NuclearScienceClientRegister.MODEL_CONTROLRODMODULE_ROD),
+	RenderingUtils.renderModel(
+		minecraft().getModelManager()
+			.getStandaloneModel(NuclearScienceClientRegister.MODEL_CONTROLRODMODULE_ROD),
 		RenderType.solid(), stack, bufferIn, combinedLightIn, combinedOverlayIn);
 
 	stack.popPose();

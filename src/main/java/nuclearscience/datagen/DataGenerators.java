@@ -12,10 +12,10 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import nuclearscience.NuclearScience;
 import nuclearscience.datagen.client.NuclearScienceBlockStateProvider;
@@ -33,52 +33,63 @@ import nuclearscience.datagen.server.tags.NuclearScienceTagsProvider;
 import nuclearscience.registers.NuclearScienceDamageTypes;
 import voltaic.datagen.utils.client.BaseLangKeyProvider;
 
-@EventBusSubscriber(modid = NuclearScience.ID)
+/**
+ * MC 1.21.4 split datagen into GatherDataEvent.Client / GatherDataEvent.Server
+ * and replaced the Gradle "data" run with clientData / serverData. Split
+ * generation is supported but discouraged (two runs, two output folders), so
+ * Nuclear Science - like Voltaic and Electrodynamics - generates BOTH client
+ * assets and server data from one clientData run via GatherDataEvent.Client.
+ *
+ * Consequences of the split applied here: - event.includeClient() /
+ * event.includeServer() were removed; the run type alone decides what runs, so
+ * the two if-blocks collapsed into one. - event.getExistingFileHelper() was
+ * removed together with net.neoforged.neoforge.common.data.ExistingFileHelper;
+ * no helper is threaded in. - addProvider no longer takes a leading boolean
+ * "enabled" flag. - the listener is registered on the client dist only, since
+ * it hangs off GatherDataEvent.Client.
+ */
+@EventBusSubscriber(modid = NuclearScience.ID, value = Dist.CLIENT)
 public class DataGenerators {
 
     @SubscribeEvent
-    public static void gatherData(GatherDataEvent event) {
+    public static void gatherData(GatherDataEvent.Client event) {
 
 	DataGenerator generator = event.getGenerator();
 
 	PackOutput output = generator.getPackOutput();
 
-	ExistingFileHelper helper = event.getExistingFileHelper();
-
 	CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-	if (event.includeServer()) {
+	// --- server data (now generated from the same clientData run) ---
 
-	    generator
-		    .addProvider(true,
-			    new LootTableProvider(output, Collections.emptySet(),
-				    List.of(new LootTableProvider.SubProviderEntry(
-					    NuclearScienceLootTablesProvider::new, LootContextParamSets.BLOCK)),
-				    lookupProvider));
-	    generator.addProvider(true, new NuclearScienceRecipeProvider(output, lookupProvider));
-	    generator.addProvider(true, new NuclearScienceRadioactiveItemsProvider(output));
-	    generator.addProvider(true, new NuclearScienceRadioactiveGasesProvider(output));
-	    generator.addProvider(true, new NuclearScienceRadioactiveFluidsProvider(output));
-	    generator.addProvider(true, new NuclearScienceRadiationShieldingProvider(output));
-	    generator.addProvider(true, new AtomicAssemblerBlacklistProvider(output));
+	event.addProvider(new LootTableProvider(output, Collections.emptySet(),
+		List.of(new LootTableProvider.SubProviderEntry(NuclearScienceLootTablesProvider::new,
+			LootContextParamSets.BLOCK)),
+		lookupProvider));
+	event.addProvider(new NuclearScienceRecipeProvider(output, lookupProvider));
+	event.addProvider(new NuclearScienceRadioactiveItemsProvider(output));
+	event.addProvider(new NuclearScienceRadioactiveGasesProvider(output));
+	event.addProvider(new NuclearScienceRadioactiveFluidsProvider(output));
+	event.addProvider(new NuclearScienceRadiationShieldingProvider(output));
+	event.addProvider(new AtomicAssemblerBlacklistProvider(output));
 
-	    DatapackBuiltinEntriesProvider datapacks = new DatapackBuiltinEntriesProvider(output, lookupProvider,
-		    new RegistrySetBuilder()
-			    //
-			    .add(Registries.DAMAGE_TYPE, NuclearScienceDamageTypes::registerTypes),
-		    //
-		    Set.of(NuclearScience.ID));
+	DatapackBuiltinEntriesProvider datapacks = new DatapackBuiltinEntriesProvider(output, lookupProvider,
+		new RegistrySetBuilder()
+			//
+			.add(Registries.DAMAGE_TYPE, NuclearScienceDamageTypes::registerTypes),
+		//
+		Set.of(NuclearScience.ID));
 
-	    generator.addProvider(true, datapacks);
-	    NuclearScienceTagsProvider.addTagProviders(generator, output, datapacks.getRegistryProvider(), helper);
+	event.addProvider(datapacks);
+	NuclearScienceTagsProvider.addTagProviders(event, output, datapacks.getRegistryProvider());
 
-	}
-	if (event.includeClient()) {
-	    generator.addProvider(true, new NuclearScienceBlockStateProvider(output, helper));
-	    generator.addProvider(true, new NuclearScienceItemModelsProvider(output, helper));
-	    generator.addProvider(true, new NuclearScienceLangKeyProvider(output, BaseLangKeyProvider.Locale.EN_US));
-	    generator.addProvider(true, new NuclearScienceSoundProvider(output, helper));
-	}
+	// --- client assets ---
+
+	event.addProvider(new NuclearScienceBlockStateProvider(output));
+	event.addProvider(new NuclearScienceItemModelsProvider(output));
+	event.addProvider(new NuclearScienceLangKeyProvider(output, BaseLangKeyProvider.Locale.EN_US));
+	event.addProvider(new NuclearScienceSoundProvider(output));
+
     }
 
 }

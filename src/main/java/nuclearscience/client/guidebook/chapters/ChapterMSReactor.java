@@ -40,14 +40,19 @@ public class ChapterMSReactor extends Chapter {
 		//
 		"chapter.msreactor.l2.1",
 		//
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msreactorcore).getDescription()
+		NuclearTextUtils
+			.itemName(
+				NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msreactorcore))
 			.copy().withStyle(ChatFormatting.BOLD),
 		//
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.freezeplug).getDescription()
+		NuclearTextUtils
+			.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.freezeplug))
 			.copy().withStyle(ChatFormatting.BOLD),
 		//
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.moltensaltsupplier)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD)
+		NuclearTextUtils
+			.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE
+				.getValue(SubtypeNuclearMachine.moltensaltsupplier))
+			.copy().withStyle(ChatFormatting.BOLD)
 	//
 	)).setIndentions(1).setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
@@ -75,10 +80,14 @@ public class ChapterMSReactor extends Chapter {
 		//
 		"chapter.msreactor.l5",
 		//
-		NuclearScienceItems.ITEMS_MOLTENSALTPIPTE.getValue(SubtypeMoltenSaltPipe.vanadiumsteelceramic)
-			.getDescription().copy().withStyle(ChatFormatting.BOLD),
+		NuclearTextUtils
+			.itemName(NuclearScienceItems.ITEMS_MOLTENSALTPIPTE
+				.getValue(SubtypeMoltenSaltPipe.vanadiumsteelceramic))
+			.copy().withStyle(ChatFormatting.BOLD),
 		//
-		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.heatexchanger).getDescription()
+		NuclearTextUtils
+			.itemName(
+				NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.heatexchanger))
 			.copy().withStyle(ChatFormatting.BOLD)
 	//
 	)).setIndentions(1).setSeparateStart());
@@ -94,11 +103,11 @@ public class ChapterMSReactor extends Chapter {
 		NuclearScience.rl("textures/screen/guidebook/msreactor10.png")));
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
 		NuclearScience.rl("textures/screen/guidebook/msreactor11.png")));
-	pageData.add(
-		new TextWrapperObject(NuclearTextUtils.guidebook("chapter.msreactor.l6",
-			NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.mscontrolrod)
-				.getDescription().copy().withStyle(ChatFormatting.BOLD)))
-			.setIndentions(1).setSeparateStart());
+	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.msreactor.l6",
+		NuclearTextUtils
+			.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.mscontrolrod))
+			.copy().withStyle(ChatFormatting.BOLD)))
+		.setIndentions(1).setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 75, 150, 75,
 		NuclearScience.rl("textures/screen/guidebook/msreactor12.png")));
 

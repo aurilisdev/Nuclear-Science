@@ -1,5 +1,6 @@
 package nuclearscience.datagen.server.recipe.custom.item2item;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
@@ -23,9 +24,10 @@ public class NuclearScienceFissionReactorRecipes extends AbstractRecipeGenerator
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	newRecipe(new ItemStack(NuclearScienceItems.ITEM_CELLTRITIUM.get()), 0.0F, 1, 1, "cell_tritium", modID)
+	newRecipe(new ItemStack(NuclearScienceItems.ITEM_CELLTRITIUM.get()), 0.0F, 1, 1, "cell_tritium", modID,
+		registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.CELL_DEUTERIUM, 1)
 		//
@@ -34,9 +36,9 @@ public class NuclearScienceFissionReactorRecipes extends AbstractRecipeGenerator
     }
 
     public Item2ItemBuilder<FissionReactorRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(FissionReactorRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
-		modID, "fission_reactor/" + name, group, xp, ticks, usagePerTick);
+		modID, "fission_reactor/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

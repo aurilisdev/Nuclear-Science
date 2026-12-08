@@ -1,6 +1,6 @@
 {
 	"credit": "skip999",
-	"parent" : "block/cube_all",
+	"parent" : "block/block",
 	"texture_size": [
 		32,
 		32

@@ -11,9 +11,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:yellow_cake_uranium"
-      }
+      "ingredient": "#c:yellow_cake_uranium"
     }
   ],
   "output": {

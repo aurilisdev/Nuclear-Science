@@ -4,6 +4,7 @@ import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -99,9 +100,10 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 		int empty = 0;
 		for (ItemStack item : fuels) {
 		    if (item.isEmpty()) {
-			graphics.blit(EMPTY_FUEL.getLocation(), guiWidth + 20 + i * 20 + 2, guiHeight + 75 + 2,
-				EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(), EMPTY_FUEL.textureWidth(),
-				EMPTY_FUEL.textureHeight(), EMPTY_FUEL.imageWidth(), EMPTY_FUEL.imageHeight());
+			graphics.blit(RenderType.GUI_TEXTURED, EMPTY_FUEL.getLocation(), guiWidth + 20 + i * 20 + 2,
+				guiHeight + 75 + 2, EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(),
+				EMPTY_FUEL.textureWidth(), EMPTY_FUEL.textureHeight(), EMPTY_FUEL.imageWidth(),
+				EMPTY_FUEL.imageHeight());
 			empty++;
 		    } else {
 			graphics.renderItem(item, guiWidth + 20 + i * 20, guiHeight + 75);
@@ -113,8 +115,8 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 			guiHeight + 65, Color.TEXT_GRAY.color(), false);
 		ItemStack deuterium = inventory.getItem(TileFissionReactorCore.DUETERIUM_SLOT);
 		if (deuterium.isEmpty()) {
-		    graphics.blit(EMPTY_FUEL.getLocation(), guiWidth + 110 + 2, guiHeight + 75 + 2,
-			    EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(), EMPTY_FUEL.textureWidth(),
+		    graphics.blit(RenderType.GUI_TEXTURED, EMPTY_FUEL.getLocation(), guiWidth + 110 + 2,
+			    guiHeight + 75 + 2, EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(), EMPTY_FUEL.textureWidth(),
 			    EMPTY_FUEL.textureHeight(), EMPTY_FUEL.imageWidth(), EMPTY_FUEL.imageHeight());
 		} else {
 		    graphics.renderItem(deuterium, guiWidth + 110, guiHeight + 75);
@@ -122,8 +124,8 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 		}
 		ItemStack tritium = inventory.getOutputContents().get(0);
 		if (tritium.isEmpty()) {
-		    graphics.blit(EMPTY_FUEL.getLocation(), guiWidth + 130 + 2, guiHeight + 75 + 2,
-			    EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(), EMPTY_FUEL.textureWidth(),
+		    graphics.blit(RenderType.GUI_TEXTURED, EMPTY_FUEL.getLocation(), guiWidth + 130 + 2,
+			    guiHeight + 75 + 2, EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(), EMPTY_FUEL.textureWidth(),
 			    EMPTY_FUEL.textureHeight(), EMPTY_FUEL.imageWidth(), EMPTY_FUEL.imageHeight());
 		} else {
 		    graphics.renderItem(tritium, guiWidth + 130, guiHeight + 75);

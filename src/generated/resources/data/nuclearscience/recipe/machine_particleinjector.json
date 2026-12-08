@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "item": "minecraft:dispenser"
-    },
-    "M": {
-      "item": "nuclearscience:electromagnet"
-    },
-    "T": {
-      "item": "electrodynamics:upgradetransformer"
-    },
-    "U": {
-      "tag": "c:circuits/ultimate"
-    }
+    "D": "minecraft:dispenser",
+    "M": "nuclearscience:electromagnet",
+    "T": "electrodynamics:upgradetransformer",
+    "U": "#c:circuits/ultimate"
   },
   "pattern": [
     "MTM",

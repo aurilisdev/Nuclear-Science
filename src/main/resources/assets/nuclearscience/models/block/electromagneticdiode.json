@@ -2,6 +2,7 @@
   "credit": "skip999",
   "parent": "block/cube_all",
   "textures": {
+    "all": "nuclearscience:block/electromagneticdiode",
     "2": "nuclearscience:block/electromagneticdiode",
     "up": "nuclearscience:block/electromagnettop",
     "particle" : "nuclearscience:block/electromagnettop"

@@ -5,6 +5,7 @@ import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.block.subtype.SubtypeWire;
 import electrodynamics.common.item.subtype.SubtypeCeramic;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -25,9 +26,9 @@ import voltaic.datagen.utils.server.recipe.ShapelessCraftingRecipeBuilder;
 public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator {
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ANTIDOTE.get(), 3)
+	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ANTIDOTE.get(), 3, registries)
 		//
 		.addIngredient(Items.GLASS_BOTTLE)
 		//
@@ -40,7 +41,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "antidote", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.base), 4)
+		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.base), 4,
+			registries)
 		//
 		.addPattern("LLL")
 		//
@@ -55,7 +57,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "leadlined_block", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.door), 1)
+		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.door), 1,
+			registries)
 		//
 		.addPattern("BB")
 		//
@@ -68,7 +71,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "leadlined_door", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.trapdoor), 1)
+		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.trapdoor), 1,
+			registries)
 		//
 		.addPattern("BB")
 		//
@@ -79,7 +83,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "leadlined_trapdoor", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.glass), 8)
+		.start(NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.glass), 8,
+			registries)
 		//
 		.addPattern("GGG")
 		//
@@ -93,7 +98,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "leadlined_glass", output);
 
-	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLANTIMATTERLARGE.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLANTIMATTERLARGE.get(), 1, registries)
 		//
 		.addIngredient(NuclearScienceTags.Items.CELL_ANTIMATTER_SMALL)
 		//
@@ -113,7 +118,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "cellantimatter_large", output);
 
-	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLANTIMATTERVERYLARGE.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLANTIMATTERVERYLARGE.get(), 1, registries)
 		//
 		.addIngredient(NuclearScienceTags.Items.CELL_ANTIMATTER_LARGE)
 		//
@@ -123,7 +128,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "cellantimatter_verylarge", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLELECTROMAGNETIC.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLELECTROMAGNETIC.get(), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -137,7 +142,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "cellelectromagnetic", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLEMPTY.get(), 4)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLEMPTY.get(), 4, registries)
 		//
 		.addPattern("GTG")
 		//
@@ -151,7 +156,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "cellempty_glass", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLEMPTY.get(), 6)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CELLEMPTY.get(), 6, registries)
 		//
 		.addPattern("GTG")
 		//
@@ -166,7 +171,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "cellempty_clearglass", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagnet), 1)
+		.start(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagnet), 1,
+			registries)
 		//
 		.addPattern("BSB")
 		//
@@ -183,7 +189,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "electromagnet_steelbronze", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagnet), 15)
+		.start(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagnet), 15,
+			registries)
 		//
 		.addPattern("THT")
 		//
@@ -199,7 +206,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "electromagnet_hslatitanium", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICBOOSTER.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICBOOSTER.get(), 1, registries)
 		//
 		.addPattern(" C ")
 		//
@@ -217,7 +224,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "electromagneticbooster", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagneticglass), 1)
+		.start(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagneticglass), 1,
+			registries)
 		//
 		.addIngredient(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagnet))
 		//
@@ -225,7 +233,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "electromagneticglass", output);
 
-	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICSWITCH.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICSWITCH.get(), 1, registries)
 		//
 		.addIngredient(NuclearScienceItems.ITEM_ELECTROMAGNETICBOOSTER.get())
 		//
@@ -235,7 +243,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "electromagneticswitch", output);
 
-	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICGATEWAY.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICGATEWAY.get(), 1, registries)
 		//
 		.addIngredient(NuclearScienceItems.ITEM_ELECTROMAGNETICSWITCH.get())
 		//
@@ -245,7 +253,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "electromagneticgateway", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICDIODE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ELECTROMAGNETICDIODE.get(), 1, registries)
 		//
 		.addPattern("C")
 		//
@@ -259,7 +267,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "electromagneticdiode", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FREQUENCYCARD.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FREQUENCYCARD.get(), 1, registries)
 		//
 		.addPattern(" P ")
 		//
@@ -275,13 +283,13 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "frequencycard_new", output);
 
-	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FREQUENCYCARD.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FREQUENCYCARD.get(), 1, registries)
 		//
 		.addIngredient(NuclearScienceItems.ITEM_FREQUENCYCARD.get())
 		//
 		.complete(NuclearScience.ID, "frequencycard_reset", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FUELHEUO2.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FUELHEUO2.get(), 1, registries)
 		//
 		.addPattern("GLG")
 		//
@@ -297,7 +305,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "fuelrod_uranium_highenrich", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FUELLEUO2.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FUELLEUO2.get(), 1, registries)
 		//
 		.addPattern("GLG")
 		//
@@ -311,7 +319,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "fuelrod_uranium_lowenrich", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FUELPLUTONIUM.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_FUELPLUTONIUM.get(), 1, registries)
 		//
 		.addPattern("GLG")
 		//
@@ -329,7 +337,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 
 	ShapedCraftingRecipeBuilder
 		.start(NuclearScienceItems.ITEMS_MOLTENSALTPIPTE.getValue(SubtypeMoltenSaltPipe.vanadiumsteelceramic),
-			2)
+			2, registries)
 		//
 		.addPattern("CCC")
 		//
@@ -344,7 +352,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "moltensaltpipe_ceramicvanadium", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_REACTORLOGISTICSCABLE.getValue(SubtypeReactorLogisticsCable.base), 6)
+		.start(NuclearScienceItems.ITEMS_REACTORLOGISTICSCABLE.getValue(SubtypeReactorLogisticsCable.base), 6,
+			registries)
 		//
 		.addPattern("VVV")
 		//
@@ -358,7 +367,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "reactorlogisticscable", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_POLONIUM210.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_POLONIUM210.get(), 1, registries)
 		//
 		.addPattern("PP")
 		//
@@ -368,13 +377,13 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "poloniumpellet_from_nuggets", output);
 
-	addGear(output);
-	addMachines(output);
+	addGear(output, registries);
+	addMachines(output, registries);
 
     }
 
-    public void addGear(RecipeOutput output) {
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CANISTERLEAD.get(), 1)
+    public void addGear(RecipeOutput output, HolderLookup.Provider registries) {
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CANISTERLEAD.get(), 1, registries)
 		//
 		.addPattern("VLV")
 		//
@@ -390,7 +399,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "canisterlead", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_GEIGERCOUNTER.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_GEIGERCOUNTER.get(), 1, registries)
 		//
 		.addPattern("PPP")
 		//
@@ -406,7 +415,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "geigercounter", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATHELMET.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATHELMET.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -424,7 +433,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "hazmathelmet", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATPLATE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATPLATE.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -442,7 +451,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "hazmatchestplate", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATLEGS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATLEGS.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -460,7 +469,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "hazmatleggings", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATBOOTS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_HAZMATBOOTS.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -478,7 +487,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "hazmatboots", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATHELMET.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATHELMET.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -494,7 +503,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "reinforcedhazmathelmet", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATPLATE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATPLATE.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -510,7 +519,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "reinforcedhazmatchestplate", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATLEGS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATLEGS.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -526,7 +535,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "reinforcedhazmatleggings", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATBOOTS.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_REINFORCEDHAZMATBOOTS.get(), 1, registries)
 		//
 		.addPattern("WWW")
 		//
@@ -544,10 +553,11 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 
     }
 
-    public void addMachines(RecipeOutput output) {
+    public void addMachines(RecipeOutput output, HolderLookup.Provider registries) {
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.atomicassembler), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.atomicassembler), 1,
+			registries)
 		//
 		.addPattern("CCC")
 		//
@@ -564,7 +574,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_atomicassembler", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.chemicalextractor), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.chemicalextractor), 1,
+			registries)
 		//
 		.addPattern("SPS")
 		//
@@ -583,7 +594,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_chemicalextractor", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.chunkloader), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.chunkloader), 1,
+			registries)
 		//
 		.addPattern("PCP")
 		//
@@ -600,7 +612,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_chunkloader", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.cloudchamber), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.cloudchamber), 1,
+			registries)
 		//
 		.addPattern("PGP")
 		//
@@ -621,7 +634,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_cloudchamber", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.falloutscrubber), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.falloutscrubber), 1,
+			registries)
 		//
 		.addPattern("PPP")
 		//
@@ -642,7 +656,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_falloutscrubber", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioncontrolrod), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioncontrolrod), 1,
+			registries)
 		//
 		.addPattern("SsS")
 		//
@@ -661,7 +676,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_fissioncontrolrod", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.mscontrolrod), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.mscontrolrod), 1,
+			registries)
 		//
 		.addPattern(" C ")
 		//
@@ -676,14 +692,16 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_mscontrolrod", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioncontrolrod), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioncontrolrod), 1,
+			registries)
 		//
 		.addIngredient(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.mscontrolrod))
 		//
 		.complete(NuclearScience.ID, "machine_fissioncontrolrod_conversion", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.freezeplug), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.freezeplug), 1,
+			registries)
 		//
 		.addPattern("SCS")
 		//
@@ -700,7 +718,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_freezeplug", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fuelreprocessor), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fuelreprocessor), 1,
+			registries)
 		//
 		.addPattern("VSV")
 		//
@@ -717,7 +736,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_fuelreprocessor", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissionreactorcore), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissionreactorcore), 1,
+			registries)
 		//
 		.addPattern("PCP")
 		//
@@ -736,7 +756,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_fissionreactorcore", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fusionreactorcore), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fusionreactorcore), 1,
+			registries)
 		//
 		.addPattern("UEU")
 		//
@@ -753,7 +774,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_fusionreactorcore", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.gascentrifuge), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.gascentrifuge), 1,
+			registries)
 		//
 		.addPattern("SES")
 		//
@@ -776,7 +798,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_gascentrifuge", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.heatexchanger), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.heatexchanger), 1,
+			registries)
 		//
 		.addPattern("PPP")
 		//
@@ -793,7 +816,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_heatexchanger", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.moltensaltsupplier), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.moltensaltsupplier), 1,
+			registries)
 		//
 		.addPattern("SVS")
 		//
@@ -810,7 +834,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_moltensaltsupplier", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msrfuelpreprocessor), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msrfuelpreprocessor), 1,
+			registries)
 		//
 		.addPattern("VLV")
 		//
@@ -829,7 +854,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_msrfuelpreprocessor", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msreactorcore), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msreactorcore), 1,
+			registries)
 		//
 		.addPattern("SVS")
 		//
@@ -849,7 +875,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_msrreactorcore", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.nuclearboiler), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.nuclearboiler), 1,
+			registries)
 		//
 		.addPattern("PCP")
 		//
@@ -870,7 +897,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_nuclearboiler", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.particleinjector), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.particleinjector), 1,
+			registries)
 		//
 		.addPattern("MTM")
 		//
@@ -889,7 +917,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_particleinjector", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.quantumcapacitor), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.quantumcapacitor), 1,
+			registries)
 		//
 		.addPattern("DCD")
 		//
@@ -906,7 +935,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_quantumtunnel", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.radioactiveprocessor), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.radioactiveprocessor), 1,
+			registries)
 		//
 		.addPattern("VTV")
 		//
@@ -926,7 +956,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 
 	ShapedCraftingRecipeBuilder
 		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.radioisotopegenerator),
-			1)
+			1, registries)
 		//
 		.addPattern("VCV")
 		//
@@ -945,7 +975,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_radioisotopegenerator", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.siren), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.siren), 1, registries)
 		//
 		.addPattern("NPN")
 		//
@@ -956,7 +986,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_siren", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.steamfunnel), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.steamfunnel), 1,
+			registries)
 		//
 		.addPattern(" P ")
 		//
@@ -969,7 +1000,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_steamfunnel_bronze", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.steamfunnel), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.steamfunnel), 1,
+			registries)
 		//
 		.addPattern(" P ")
 		//
@@ -982,7 +1014,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_steamfunnel_steel", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.teleporter), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.teleporter), 1,
+			registries)
 		//
 		.addPattern("TCT")
 		//
@@ -1004,7 +1037,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.complete(NuclearScience.ID, "machine_teleporter", output);
 
-	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_TURBINE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_TURBINE.get(), 1, registries)
 		//
 		.addPattern(" W ")
 		//
@@ -1021,7 +1054,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_turbine", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.logisticscontroller), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.logisticscontroller), 1,
+			registries)
 		//
 		.addPattern("#C#")
 		//
@@ -1038,7 +1072,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_logisticscontroller", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioninterface), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissioninterface), 1,
+			registries)
 		//
 		.addPattern("GCG")
 		//
@@ -1060,7 +1095,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_fissioninterface", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msinterface), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msinterface), 1,
+			registries)
 		//
 		.addPattern("GMG")
 		//
@@ -1082,7 +1118,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_msinterface", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fusioninterface), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fusioninterface), 1,
+			registries)
 		//
 		.addPattern("GEG")
 		//
@@ -1104,7 +1141,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_fusioninterface", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.controlrodmodule), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.controlrodmodule), 1,
+			registries)
 		//
 		.addPattern("#D#")
 		//
@@ -1126,7 +1164,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_controlrodmodule", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.supplymodule), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.supplymodule), 1,
+			registries)
 		//
 		.addPattern("#P#")
 		//
@@ -1148,7 +1187,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_supplymodule", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.monitormodule), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.monitormodule), 1,
+			registries)
 		//
 		.addPattern("#G#")
 		//
@@ -1168,7 +1208,8 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		.complete(NuclearScience.ID, "machine_monitormodule", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.thermometermodule), 1)
+		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.thermometermodule), 1,
+			registries)
 		//
 		.addPattern("#R#")
 		//

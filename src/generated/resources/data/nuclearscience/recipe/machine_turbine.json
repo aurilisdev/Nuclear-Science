@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "item": "electrodynamics:wiregold"
-    }
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel",
+    "W": "electrodynamics:wiregold"
   },
   "pattern": [
     " W ",

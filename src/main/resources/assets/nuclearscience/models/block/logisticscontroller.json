@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/logisticscontroller",
     "0": "nuclearscience:block/model/logisticscontroller",
     "particle": "voltaic:block/steelcasing"
   },

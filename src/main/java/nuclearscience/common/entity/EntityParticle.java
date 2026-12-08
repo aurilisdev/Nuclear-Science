@@ -12,8 +12,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -82,7 +84,8 @@ public class EntityParticle extends Entity {
 
 	facingDirection = direction;
 
-	noCulling = true;
+	// 1.21.4: Entity.noCulling was removed; RenderParticle.affectedByCulling(...)
+	// now covers this.
 
 	source = ownerPos;
 
@@ -92,6 +95,19 @@ public class EntityParticle extends Entity {
 
 	}
 
+    }
+
+    /**
+     * 1.21.4: Entity.hurt(DamageSource, float) was split and its server-side half
+     * became abstract. The old non-Living base implementation always returned false
+     * and only called markHurt(), and Entity.isInvulnerableTo(...) no longer exists
+     * for non-Living entities, so this reproduces that behaviour exactly: the
+     * particle is never damaged, it just gets marked as hurt.
+     */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+	this.markHurt();
+	return false;
     }
 
     // This is called from the Entity constructor. Hence, we cannot use the fields

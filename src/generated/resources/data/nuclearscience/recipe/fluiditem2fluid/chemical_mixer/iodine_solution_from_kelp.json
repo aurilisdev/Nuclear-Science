@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:storage_blocks/dried_kelp"
-      }
+      "ingredient": "#c:storage_blocks/dried_kelp"
     }
   ],
   "output": {

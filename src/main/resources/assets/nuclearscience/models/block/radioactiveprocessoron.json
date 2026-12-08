@@ -6,6 +6,7 @@
     128
   ],
   "textures": {
+    "all": "nuclearscience:block/model/radioactiveprocessoron",
     "0": "nuclearscience:block/model/radioactiveprocessoron",
     "particle": "voltaic:block/steelcasing"
   },

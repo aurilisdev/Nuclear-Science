@@ -16,6 +16,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
@@ -92,7 +93,7 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
 	builder.addInvisibleIngredients(RecipeIngredientRole.INPUT)
 		.addItemStacks(ParticleAcceleratorAntiMatterRecipeCategory.getMatterItems());
 	builder.addInvisibleIngredients(RecipeIngredientRole.INPUT)
-		.addItemStacks(Arrays.asList(recipe.INPUTS.get(0).getItems()));
+		.addItemStacks(recipe.INPUTS.get(0).items().map(holder -> new ItemStack(holder.value())).toList());
 	super.setRecipe(builder, recipe, focuses);
     }
 
@@ -109,7 +110,12 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
 	RenderSystem.blendFuncSeparate(SourceFactor.ONE_MINUS_SRC_COLOR, DestFactor.ONE_MINUS_SRC_ALPHA,
 		SourceFactor.ONE, DestFactor.ZERO);
 
-	graphics.blit(28, 28, 0, texture.textureWidth(), texture.textureHeight(), blackHole);
+	// 1.21.4: GuiGraphics.blit(int,int,int,int,int,TextureAtlasSprite) is gone;
+	// blitSprite(...) replaces it
+	// without the trailing colour int (vertex colouring moved out of the sprite
+	// path).
+	graphics.blitSprite(RenderType.GUI_TEXTURED, blackHole, 28, 28, texture.textureWidth(),
+		texture.textureHeight());
 
 	RenderSystem.disableBlend();
 

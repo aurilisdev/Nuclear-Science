@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/elite"
-    },
-    "G": {
-      "item": "nuclearscience:gascentrifuge"
-    },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "C": "#c:circuits/elite",
+    "G": "nuclearscience:gascentrifuge",
+    "S": "#c:plates/steel"
   },
   "pattern": [
     "CCC",

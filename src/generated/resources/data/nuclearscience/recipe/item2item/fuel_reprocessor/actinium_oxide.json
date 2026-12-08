@@ -13,9 +13,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:salts/fissile"
-      }
+      "ingredient": "#c:salts/fissile"
     }
   ],
   "output": {

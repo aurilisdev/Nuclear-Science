@@ -6,6 +6,7 @@
     32
   ],
   "textures": {
+    "all": "nuclearscience:block/model/fusionreactorcore",
     "10": "nuclearscience:block/model/fusionreactorcore",
     "particle": "nuclearscience:block/model/fusionreactorcore"
   },

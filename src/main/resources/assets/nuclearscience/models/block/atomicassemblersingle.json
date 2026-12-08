@@ -2,6 +2,7 @@
   "credit": "aurilisdev",
   "parent": "block/cube_all",
   "textures": {
+    "all": "nuclearscience:block/model/atomicassembler",
     "0": "nuclearscience:block/model/atomicassembler",
     "particle": "voltaic:block/steelcasing"
   },

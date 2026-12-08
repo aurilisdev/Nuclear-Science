@@ -47,27 +47,33 @@ public class NuclearScienceRecipies {
 
     /* RECIPE SERIALIZERS */
 
+    /*
+     * 1.21.4: the holders must carry the concrete RecipeSerializer<T> type, not
+     * RecipeSerializer<?>. Recipe.getSerializer() now returns RecipeSerializer<?
+     * extends Recipe<T>>, so a captured wildcard here would not convert.
+     */
+
     // O2O
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> FISSION_REACTOR_SERIALIZER = RECIPE_SERIALIZER
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FissionReactorRecipe>> FISSION_REACTOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(FissionReactorRecipe.RECIPE_GROUP,
 		    () -> new Item2ItemRecipeSerializer<>(FissionReactorRecipe::new));
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> FUEL_REPROCESSOR_SERIALIZER = RECIPE_SERIALIZER
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FuelReprocessorRecipe>> FUEL_REPROCESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(FuelReprocessorRecipe.RECIPE_GROUP,
 		    () -> new Item2ItemRecipeSerializer<>(FuelReprocessorRecipe::new));
 
     // FLUIDITEM2GAS
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> NUCLEAR_BOILER_SERIALIZER = RECIPE_SERIALIZER
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NuclearBoilerRecipe>> NUCLEAR_BOILER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(NuclearBoilerRecipe.RECIPE_GROUP,
 		    () -> new FluidItem2GasRecipeSerializer<>(NuclearBoilerRecipe::new));
 
     // FLUIDITEM2ITEM
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> CHEMICAL_EXTRACTOR_SERIALIZER = RECIPE_SERIALIZER
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ChemicalExtractorRecipe>> CHEMICAL_EXTRACTOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(ChemicalExtractorRecipe.RECIPE_GROUP,
 		    () -> new FluidItem2ItemRecipeSerializer<>(ChemicalExtractorRecipe::new));
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> RADIOACTIVE_PROCESSOR_SERIALIZER = RECIPE_SERIALIZER
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<RadioactiveProcessorRecipe>> RADIOACTIVE_PROCESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(RadioactiveProcessorRecipe.RECIPE_GROUP,
 		    () -> new FluidItem2ItemRecipeSerializer<>(RadioactiveProcessorRecipe::new));
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> MSR_FUEL_PREPROCESSOR_SERIALIZER = RECIPE_SERIALIZER
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MSRFuelPreProcessorRecipe>> MSR_FUEL_PREPROCESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(MSRFuelPreProcessorRecipe.RECIPE_GROUP,
 		    () -> new FluidItem2ItemRecipeSerializer<>(MSRFuelPreProcessorRecipe::new));
 

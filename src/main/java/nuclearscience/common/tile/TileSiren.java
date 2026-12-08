@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -29,7 +28,11 @@ public class TileSiren extends GenericTile {
 	    if (isPoweredByRedstone()) {
 		int volume = 2;
 		for (Direction dir : Direction.values()) {
-		    if (level.getBlockEntity(worldPosition.offset(dir.getNormal())) instanceof TileSiren) {
+		    /*
+		     * 1.21.4: Direction.getNormal() was renamed to getUnitVec3i(); same underlying
+		     * field.
+		     */
+		    if (level.getBlockEntity(worldPosition.offset(dir.getUnitVec3i())) instanceof TileSiren) {
 			volume += 2;
 		    }
 		}
@@ -45,9 +48,9 @@ public class TileSiren extends GenericTile {
     }
 
     @Override
-    public ItemInteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
+    public InteractionResult useWithItem(Level level, ItemStack used, Player player, InteractionHand hand,
 	    BlockHitResult hit) {
-	return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
 }

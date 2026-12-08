@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -57,7 +58,11 @@ public class HandlerCloudChamber extends AbstractLevelStageHandler {
 		    return;
 		poseStack.pushPose();
 		poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
-		LevelRenderer.renderLineBox(poseStack, builder, outline, 1.0F, 1.0F, 1.0F, 1.0F);
+		/*
+		 * 1.21.4: the static line-box helper moved out of LevelRenderer into
+		 * ShapeRenderer.
+		 */
+		ShapeRenderer.renderLineBox(poseStack, builder, outline, 1.0F, 1.0F, 1.0F, 1.0F);
 		poseStack.popPose();
 	    });
 	}

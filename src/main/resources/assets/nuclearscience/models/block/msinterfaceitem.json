@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/msinterface",
     "0": "nuclearscience:block/model/msinterface",
     "particle": "voltaic:block/steelcasing"
   },

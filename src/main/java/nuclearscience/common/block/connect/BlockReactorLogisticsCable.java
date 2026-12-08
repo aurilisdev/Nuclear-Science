@@ -8,6 +8,9 @@ import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -26,8 +29,9 @@ public class BlockReactorLogisticsCable extends AbstractRefreshingConnectBlock<T
 
     public final SubtypeReactorLogisticsCable cable;
 
-    public BlockReactorLogisticsCable(SubtypeReactorLogisticsCable cable) {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(0.15f).dynamicShape(), 5);
+    public BlockReactorLogisticsCable(SubtypeReactorLogisticsCable cable, ResourceLocation id) {
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(0.15f).dynamicShape()
+		.setId(ResourceKey.create(Registries.BLOCK, id)), 5);
 	this.cable = cable;
 	PIPESET.add(this);
     }

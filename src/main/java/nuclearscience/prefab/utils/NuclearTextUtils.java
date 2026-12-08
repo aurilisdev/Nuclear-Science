@@ -15,6 +15,8 @@ import static electrodynamics.prefab.utilities.ElectroTextUtils.TOOLTIP_BASE;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
 
 /**
@@ -25,6 +27,14 @@ import nuclearscience.NuclearScience;
  *
  */
 public class NuclearTextUtils {
+
+    // 1.21.4: Item.getDescription() was removed; display names are data-driven now
+    // and
+    // can only be read off a stack, so guidebook/tooltip code goes through this
+    // helper.
+    public static Component itemName(Item item) {
+	return new ItemStack(item).getHoverName();
+    }
 
     public static MutableComponent tooltip(String key, Object... additional) {
 	return translated(TOOLTIP_BASE, key, additional);

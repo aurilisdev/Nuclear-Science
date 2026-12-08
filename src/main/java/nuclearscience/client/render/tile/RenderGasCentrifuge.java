@@ -23,7 +23,7 @@ public class RenderGasCentrifuge extends AbstractTileRenderer<TileGasCentrifuge>
     public void render(TileGasCentrifuge tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn) {
 	BakedModel ibakedmodel = Minecraft.getInstance().getModelManager()
-		.getModel(NuclearScienceClientRegister.MODEL_GASCENTRIFUGECENTER);
+		.getStandaloneModel(NuclearScienceClientRegister.MODEL_GASCENTRIFUGECENTER);
 	poseStack.translate(0.5, 0.5, 0.5);
 	double daytime = System.currentTimeMillis() / 5.0 * (tile.spinSpeed.getValue() / 20.0);
 	poseStack.mulPose(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360), 0));

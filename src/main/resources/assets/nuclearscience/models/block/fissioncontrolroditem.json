@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/fissioncontrolrod",
     "0": "nuclearscience:block/model/fissioncontrolrod",
     "particle": "voltaic:block/steelcasing"
   },

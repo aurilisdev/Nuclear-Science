@@ -2,6 +2,7 @@
   "credit": "aurilisdev",
   "parent": "block/cube_all",
   "textures": {
+    "all": "nuclearscience:block/model/chemicalextractor",
     "1": "nuclearscience:block/model/chemicalextractor",
     "particle": "voltaic:block/steelcasing"
   },

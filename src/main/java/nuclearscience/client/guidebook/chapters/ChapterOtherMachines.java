@@ -39,9 +39,9 @@ public class ChapterOtherMachines extends Chapter {
     public void addData() {
 
 	// Teleporter
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_NUCLEARMACHINE
-		.getValue(SubtypeNuclearMachine.teleporter).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.teleporter)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 32, 32, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.teleporter)));
 	pageData.add(
@@ -51,9 +51,10 @@ public class ChapterOtherMachines extends Chapter {
 			.setIndentions(1).setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 150, 150, 150,
 		NuclearScience.rl("textures/screen/guidebook/teleporter1.png")));
-	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.othermachines.teleporter2",
-		NuclearScienceItems.ITEM_FREQUENCYCARD.get().getDescription().copy().withStyle(ChatFormatting.BOLD)))
-		.setSeparateStart());
+	pageData.add(
+		new TextWrapperObject(NuclearTextUtils.guidebook("chapter.othermachines.teleporter2", NuclearTextUtils
+			.itemName(NuclearScienceItems.ITEM_FREQUENCYCARD.get()).copy().withStyle(ChatFormatting.BOLD)))
+			.setSeparateStart());
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.othermachines.teleporter3"))
 		.setIndentions(1).setSeparateStart());
 	pageData.add(new ImageWrapperObject(0, 0, 0, 0, 150, 150, 150, 150,
@@ -62,18 +63,18 @@ public class ChapterOtherMachines extends Chapter {
 		.setSeparateStart());
 
 	// Chunkloader
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_NUCLEARMACHINE
-		.getValue(SubtypeNuclearMachine.chunkloader).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.chunkloader)).copy()
+		.withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 32, 32, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.chunkloader)));
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.othermachines.chunkloader1"))
 		.setIndentions(1).setSeparateStart());
 
 	// Atomic Assembler
-	pageData.add(new TextWrapperObject(NuclearScienceItems.ITEMS_NUCLEARMACHINE
-		.getValue(SubtypeNuclearMachine.atomicassembler).getDescription().copy().withStyle(ChatFormatting.BOLD))
-		.setCentered().setNewPage());
+	pageData.add(new TextWrapperObject(NuclearTextUtils
+		.itemName(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.atomicassembler))
+		.copy().withStyle(ChatFormatting.BOLD)).setCentered().setNewPage());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 5, 32, 32, 32, 2.0F,
 		NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.atomicassembler)));
 	pageData.add(new TextWrapperObject(NuclearTextUtils.guidebook("chapter.othermachines.atomicassembler1"))

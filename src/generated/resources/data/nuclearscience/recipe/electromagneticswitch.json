@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "nuclearscience:electromagneticbooster"
-    },
-    {
-      "item": "electrodynamics:motor"
-    },
-    {
-      "tag": "c:plates/steel"
-    }
+    "nuclearscience:electromagneticbooster",
+    "electrodynamics:motor",
+    "#c:plates/steel"
   ],
   "result": {
     "count": 1,

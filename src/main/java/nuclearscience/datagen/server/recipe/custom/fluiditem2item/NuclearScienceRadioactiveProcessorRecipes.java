@@ -1,5 +1,6 @@
 package nuclearscience.datagen.server.recipe.custom.fluiditem2item;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -31,10 +32,11 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_PLUTONIUMOXIDE.get()), 0.0F,
-		RADIOACTIVEPROCESSOR_REQUIRED_TICKS, RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "plutonium_oxide", modID)
+		RADIOACTIVEPROCESSOR_REQUIRED_TICKS, RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "plutonium_oxide", modID,
+		registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.DUST_FISSILE, 2)
 		//
@@ -43,7 +45,8 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
 		.save(output);
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_THORIANITEDUST.get()), 0.0F,
-		RADIOACTIVEPROCESSOR_REQUIRED_TICKS, RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "thorianite_dust", modID)
+		RADIOACTIVEPROCESSOR_REQUIRED_TICKS, RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "thorianite_dust", modID,
+		registries)
 		//
 		.addItemTagInput(VoltaicTags.Items.RAW_ORE_THORIUM, 1)
 		//
@@ -52,7 +55,7 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
 		.save(output);
 
 	newRecipe(new ItemStack(Items.DIRT), 0.0F, RADIOACTIVEPROCESSOR_REQUIRED_TICKS,
-		RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "dirt_from_irradiated_soil", modID)
+		RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "dirt_from_irradiated_soil", modID, registries)
 		//
 		.addItemStackInput(
 			new ItemStack(NuclearScienceBlocks.BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.soil)))
@@ -62,7 +65,7 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
 		.save(output);
 
 	newRecipe(new ItemStack(Items.COAL), 0.0F, RADIOACTIVEPROCESSOR_REQUIRED_TICKS,
-		RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "coal_from_petrified_wood", modID)
+		RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "coal_from_petrified_wood", modID, registries)
 		//
 		.addItemStackInput(new ItemStack(
 			NuclearScienceBlocks.BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.petrifiedwood)))
@@ -72,7 +75,7 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
 		.save(output);
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_ACTINIUM225.get()), 0.0F, RADIOACTIVEPROCESSOR_REQUIRED_TICKS,
-		RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "actinium225", modID)
+		RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "actinium225", modID, registries)
 		//
 		.addItemTagInput(NuclearScienceTags.Items.OXIDE_ACTINIUM, 1)
 		//
@@ -83,10 +86,10 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
     }
 
     public FluidItem2ItemBuilder<RadioactiveProcessorRecipe> newRecipe(ItemStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group) {
+	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
 	return new FluidItem2ItemBuilder<>(RadioactiveProcessorRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_ITEM, modID, "radioactive_processor/" + name, group, xp,
-		ticks, usagePerTick);
+		ticks, usagePerTick, registries);
     }
 
 }

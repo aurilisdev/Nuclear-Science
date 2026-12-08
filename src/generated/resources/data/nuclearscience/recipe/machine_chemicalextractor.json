@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "P": {
-      "tag": "c:plates/steel"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    }
+    "C": "#c:circuits/advanced",
+    "M": "electrodynamics:motor",
+    "P": "#c:plates/steel",
+    "S": "#c:ingots/steel"
   },
   "pattern": [
     "SPS",

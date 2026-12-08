@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:oxide/actinium"
-      }
+      "ingredient": "#c:oxide/actinium"
     }
   ],
   "output": {

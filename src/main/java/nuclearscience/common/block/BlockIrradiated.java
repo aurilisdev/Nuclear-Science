@@ -1,6 +1,9 @@
 package nuclearscience.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -17,8 +20,8 @@ public class BlockIrradiated extends Block {
 
     public final SubtypeIrradiatedBlock subtype;
 
-    public BlockIrradiated(SubtypeIrradiatedBlock subtype) {
-	super(subtype.properties);
+    public BlockIrradiated(SubtypeIrradiatedBlock subtype, ResourceLocation id) {
+	super(subtype.properties.setId(ResourceKey.create(Registries.BLOCK, id)));
 	this.subtype = subtype;
 	if (subtype.burnable()) {
 	    FireBlock fireblock = (FireBlock) Blocks.FIRE;

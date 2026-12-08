@@ -8,7 +8,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.tags.NuclearScienceTags;
 import nuclearscience.registers.NuclearScienceItems;
@@ -16,8 +15,8 @@ import nuclearscience.registers.NuclearScienceItems;
 public class NuclearScienceItemTagsProvider extends ItemTagsProvider {
 
     public NuclearScienceItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    BlockTagsProvider provider, ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, provider.contentsGetter(), NuclearScience.ID, existingFileHelper);
+	    BlockTagsProvider provider) {
+	super(output, lookupProvider, provider.contentsGetter(), NuclearScience.ID);
     }
 
     @Override

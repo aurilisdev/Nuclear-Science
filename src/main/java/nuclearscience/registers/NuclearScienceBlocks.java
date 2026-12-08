@@ -3,6 +3,8 @@ package nuclearscience.registers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -47,16 +49,28 @@ public class NuclearScienceBlocks {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, NuclearScience.ID);
 
+    /*
+     * 1.21.4: every Block/Item now requires Properties.setId(...) - the key is
+     * consumed inside the base constructors, so a missing id throws
+     * "Block id not set" at construction time rather than failing to compile.
+     * DeferredRegister's Function<ResourceLocation, ...> overloads hand the
+     * namespace-prefixed id to the factory for free, which is how every site below
+     * gets one.
+     */
+    private static ResourceKey<Block> blockId(ResourceLocation id) {
+	return ResourceKey.create(Registries.BLOCK, id);
+    }
+
     public static final BulkDeferredHolder<Block, Block, SubtypeRadiationShielding> BLOCKS_RADIATION_SHIELDING = new BulkDeferredHolder<>(
-	    SubtypeRadiationShielding.values(), subtype -> BLOCKS.register(subtype.tag(), () -> {
+	    SubtypeRadiationShielding.values(), subtype -> BLOCKS.register(subtype.tag(), id -> {
 		if (subtype == SubtypeRadiationShielding.door) {
-		    return new DoorBlock(BlockSetType.IRON, subtype.properties);
+		    return new DoorBlock(BlockSetType.IRON, subtype.properties.setId(blockId(id)));
 		} else if (subtype == SubtypeRadiationShielding.trapdoor) {
-		    return new TrapDoorBlock(BlockSetType.IRON, subtype.properties);
+		    return new TrapDoorBlock(BlockSetType.IRON, subtype.properties.setId(blockId(id)));
 		} else if (subtype == SubtypeRadiationShielding.glass) {
-		    return new BlockCustomGlass(5.0f, 3.0f);
+		    return new BlockCustomGlass(5.0f, 3.0f, id);
 		} else {
-		    return new Block(subtype.properties);
+		    return new Block(subtype.properties.setId(blockId(id)));
 		}
 	    }));
 
@@ -64,17 +78,17 @@ public class NuclearScienceBlocks {
 	    BlockTurbine::new);
 
     public static final BulkDeferredHolder<Block, BlockMachine, SubtypeNuclearMachine> BLOCKS_NUCLEARMACHINE = new BulkDeferredHolder<>(
-	    SubtypeNuclearMachine.values(), subtype -> BLOCKS.register(subtype.tag(), () -> {
+	    SubtypeNuclearMachine.values(), subtype -> BLOCKS.register(subtype.tag(), id -> {
 
 		if (subtype == SubtypeNuclearMachine.chunkloader) {
-		    return new BlockMachine(subtype) {
+		    return new BlockMachine(subtype, id) {
 			@Override
 			public int getLightEmission(BlockState state, BlockGetter world, BlockPos pos) {
 			    return 15;
 			}
 		    };
 		} else if (subtype == SubtypeNuclearMachine.fissionreactorcore) {
-		    return new BlockMachine(subtype) {
+		    return new BlockMachine(subtype, id) {
 			@Override
 			public int getLightEmission(BlockState state, BlockGetter world, BlockPos pos) {
 			    if (world.getBlockEntity(pos) instanceof TileFissionReactorCore core) {
@@ -85,7 +99,7 @@ public class NuclearScienceBlocks {
 			}
 		    };
 		} else {
-		    return new BlockMachine(subtype);
+		    return new BlockMachine(subtype, id);
 		}
 
 	    })
@@ -93,13 +107,13 @@ public class NuclearScienceBlocks {
     );
 
     public static final BulkDeferredHolder<Block, Block, SubtypeElectromagent> BLOCKS_ELECTROMAGENT = new BulkDeferredHolder<>(
-	    SubtypeElectromagent.values(), subtype -> BLOCKS.register(subtype.tag(), () -> {
+	    SubtypeElectromagent.values(), subtype -> BLOCKS.register(subtype.tag(), id -> {
 
 		if (subtype == SubtypeElectromagent.electromagneticglass) {
-		    return new BlockCustomGlass(3.5F, 20);
+		    return new BlockCustomGlass(3.5F, 20, id);
 		}
-		return new Block(
-			Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F, 20).requiresCorrectToolForDrops());
+		return new Block(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F, 20)
+			.requiresCorrectToolForDrops().setId(blockId(id)));
 
 	    }));
 
@@ -120,17 +134,17 @@ public class NuclearScienceBlocks {
     public static final DeferredHolder<Block, BlockPlasma> BLOCK_PLASMA = BLOCKS.register("plasma", BlockPlasma::new);
     public static final BulkDeferredHolder<Block, BlockMoltenSaltPipe, SubtypeMoltenSaltPipe> BLOCKS_MOLTENSALTPIPE = new BulkDeferredHolder<>(
 	    SubtypeMoltenSaltPipe.values(),
-	    subtype -> BLOCKS.register(subtype.tag(), () -> new BlockMoltenSaltPipe(subtype)));
+	    subtype -> BLOCKS.register(subtype.tag(), id -> new BlockMoltenSaltPipe(subtype, id)));
     public static final BulkDeferredHolder<Block, BlockReactorLogisticsCable, SubtypeReactorLogisticsCable> BLOCKS_REACTORLOGISTICSCABLE = new BulkDeferredHolder<>(
 	    SubtypeReactorLogisticsCable.values(),
-	    subtype -> BLOCKS.register(subtype.tag(), () -> new BlockReactorLogisticsCable(subtype)));
+	    subtype -> BLOCKS.register(subtype.tag(), id -> new BlockReactorLogisticsCable(subtype, id)));
     public static final DeferredHolder<Block, BlockMeltedReactor> BLOCK_MELTEDREACTOR = BLOCKS.register("meltedreactor",
 	    BlockMeltedReactor::new);
     public static final DeferredHolder<Block, BlockRadioactiveAir> BLOCK_RADIOACTIVEAIR = BLOCKS
 	    .register("radioactiveair", BlockRadioactiveAir::new);
     public static final BulkDeferredHolder<Block, BlockIrradiated, SubtypeIrradiatedBlock> BLOCKS_IRRADIATED = new BulkDeferredHolder<>(
 	    SubtypeIrradiatedBlock.values(),
-	    subtype -> BLOCKS.register(subtype.tag(), () -> new BlockIrradiated(subtype)));
+	    subtype -> BLOCKS.register(subtype.tag(), id -> new BlockIrradiated(subtype, id)));
 
     @EventBusSubscriber(value = Dist.CLIENT, modid = NuclearScience.ID)
     private static class ColorHandlerInternal {

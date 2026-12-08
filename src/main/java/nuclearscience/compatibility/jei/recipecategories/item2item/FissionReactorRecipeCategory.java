@@ -1,9 +1,9 @@
 package nuclearscience.compatibility.jei.recipecategories.item2item;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -80,7 +80,11 @@ public class FissionReactorRecipeCategory extends Item2ItemRecipeCategory<Fissio
 	fuels.add(plutoniumCell);
 
 	List<List<ItemStack>> inputSlots = new ArrayList<>();
-	inputSlots.add(recipe.getCountedIngredients().get(0).getItems().collect(Collectors.toList()));
+	/*
+	 * 1.21.4: Volt's CountableIngredient.getItems() is gone; getItemsArray() is the
+	 * surviving equivalent.
+	 */
+	inputSlots.add(Arrays.asList(recipe.getCountedIngredients().get(0).getItemsArray()));
 
 	inputSlots.add(fuels);
 

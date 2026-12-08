@@ -14,6 +14,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.block.states.NuclearScienceBlockStates;
 import nuclearscience.common.block.voxelshapes.NuclearScienceVoxelShapes;
@@ -21,6 +22,7 @@ import nuclearscience.common.reloadlistener.AtomicAssemblerBlacklistRegister;
 import nuclearscience.common.reloadlistener.AtomicAssemblerWhitelistRegister;
 import nuclearscience.common.settings.NuclearConfig;
 import nuclearscience.common.tags.NuclearScienceTags;
+import nuclearscience.registers.NuclearScienceRecipies;
 import nuclearscience.registers.UnifiedNuclearScienceRegister;
 
 @Mod(NuclearScience.ID)
@@ -52,6 +54,16 @@ public final class NuclearScience {
 	AtomicAssemblerBlacklistRegister.INSTANCE = new AtomicAssemblerBlacklistRegister().subscribeAsSyncable();
 	AtomicAssemblerWhitelistRegister.INSTANCE = new AtomicAssemblerWhitelistRegister().subscribeAsSyncable();
 
+    }
+
+    // 1.21.4: the server only syncs recipes of types explicitly requested here
+    // (JEI only asks for vanilla types), so without this none of our recipe
+    // types reach the client-side RecipeMap used by JEI categories
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
+	for (var holder : NuclearScienceRecipies.RECIPE_TYPES.getEntries()) {
+	    event.sendRecipes(holder.get());
+	}
     }
 
     public static final ResourceLocation rl(String path) {

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "nuclearscience:electromagnet"
-    },
-    {
-      "tag": "c:glass_blocks"
-    }
+    "nuclearscience:electromagnet",
+    "#c:glass_blocks"
   ],
   "result": {
     "count": 1,

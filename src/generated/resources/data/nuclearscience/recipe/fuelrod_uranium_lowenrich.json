@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:glass_blocks"
-    },
-    "L": {
-      "tag": "c:pellets/uranium238"
-    }
+    "G": "#c:glass_blocks",
+    "L": "#c:pellets/uranium238"
   },
   "pattern": [
     "GLG",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:coil"
-    },
-    "E": {
-      "tag": "c:cells/empty"
-    }
+    "C": "electrodynamics:coil",
+    "E": "#c:cells/empty"
   },
   "pattern": [
     " C ",

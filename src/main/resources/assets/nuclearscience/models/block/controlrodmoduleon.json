@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/controlrodmoduleon",
     "0": "nuclearscience:block/model/controlrodmoduleon",
     "particle": "voltaic:block/steelcasing"
   },

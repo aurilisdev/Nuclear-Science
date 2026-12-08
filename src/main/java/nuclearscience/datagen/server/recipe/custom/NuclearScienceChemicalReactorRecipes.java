@@ -3,6 +3,7 @@ package nuclearscience.datagen.server.recipe.custom;
 import electrodynamics.common.item.subtype.SubtypeCrystal;
 import electrodynamics.datagen.server.recipe.types.custom.ElectrodynamicsChemicalReactorRecipes;
 import electrodynamics.registers.ElectrodynamicsItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -20,9 +21,9 @@ public class NuclearScienceChemicalReactorRecipes extends ElectrodynamicsChemica
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	newRecipe(0, 200, 1000, "methanol", modID)
+	newRecipe(0, 200, 1000, "methanol", modID, registries)
 		//
 		.setFluidOutput(new FluidStack(NuclearScienceFluids.FLUID_METHANOL, 100))
 		//
@@ -32,7 +33,7 @@ public class NuclearScienceChemicalReactorRecipes extends ElectrodynamicsChemica
 		//
 		.save(output);
 
-	newRecipe(0, 100, 1000, "decontamination_foam", modID)
+	newRecipe(0, 100, 1000, "decontamination_foam", modID, registries)
 		//
 		.setFluidOutput(new FluidStack(NuclearScienceFluids.FLUID_DECONTAMINATIONFOAM, 1000))
 		//

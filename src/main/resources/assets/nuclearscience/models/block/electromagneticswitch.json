@@ -2,6 +2,7 @@
   "credit": "aurilisdev",
   "parent": "block/cube_all",
   "textures": {
+    "all": "nuclearscience:block/electromagneticbooster",
     "particle": "nuclearscience:block/electromagneticbooster",
     "east": "nuclearscience:block/electromagneticbooster",
     "up": "nuclearscience:block/electromagnettop"

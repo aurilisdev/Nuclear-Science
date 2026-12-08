@@ -6,6 +6,7 @@
     64
   ],
   "textures": {
+    "all": "nuclearscience:block/model/fissioninterface",
     "0": "nuclearscience:block/model/fissioninterface",
     "particle": "voltaic:block/steelcasing"
   },

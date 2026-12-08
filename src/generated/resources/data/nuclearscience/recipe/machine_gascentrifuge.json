@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:plates/bronze"
-    },
-    "C": {
-      "tag": "c:cells/empty"
-    },
-    "E": {
-      "tag": "c:circuits/elite"
-    },
-    "G": {
-      "tag": "c:gears/steel"
-    },
-    "M": {
-      "item": "electrodynamics:motor"
-    },
-    "S": {
-      "tag": "c:plates/stainlesssteel"
-    }
+    "B": "#c:plates/bronze",
+    "C": "#c:cells/empty",
+    "E": "#c:circuits/elite",
+    "G": "#c:gears/steel",
+    "M": "electrodynamics:motor",
+    "S": "#c:plates/stainlesssteel"
   },
   "pattern": [
     "SES",

@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "nuclearscience:irradiatedblockpetrifiedwood"
-      }
+      "ingredient": "nuclearscience:irradiatedblockpetrifiedwood"
     }
   ],
   "output": {

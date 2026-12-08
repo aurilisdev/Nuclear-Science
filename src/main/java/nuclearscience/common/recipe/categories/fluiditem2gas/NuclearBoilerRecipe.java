@@ -3,11 +3,13 @@ package nuclearscience.common.recipe.categories.fluiditem2gas;
 import java.util.List;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import nuclearscience.NuclearScience;
 import nuclearscience.registers.NuclearScienceRecipies;
 import voltaic.api.gas.GasStack;
+import voltaic.common.recipe.VoltaicRecipe;
 import voltaic.common.recipe.categories.fluiditem2gas.FluidItem2GasRecipe;
 import voltaic.common.recipe.recipeutils.CountableIngredient;
 import voltaic.common.recipe.recipeutils.FluidIngredient;
@@ -28,12 +30,12 @@ public class NuclearBoilerRecipe extends FluidItem2GasRecipe {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends Recipe<VoltaicRecipe>> getSerializer() {
 	return NuclearScienceRecipies.NUCLEAR_BOILER_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<VoltaicRecipe>> getType() {
 	return NuclearScienceRecipies.NUCLEAR_BOILER_TYPE.get();
     }
 

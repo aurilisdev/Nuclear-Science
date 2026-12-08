@@ -5,6 +5,9 @@ import javax.annotation.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -15,9 +18,9 @@ import voltaic.prefab.block.GenericEntityBlockWaterloggable;
 
 public class BlockMeltedReactor extends GenericEntityBlockWaterloggable {
 
-    public BlockMeltedReactor() {
+    public BlockMeltedReactor(ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(250.0f, 999.0f).sound(SoundType.METAL)
-		.requiresCorrectToolForDrops().noOcclusion());
+		.requiresCorrectToolForDrops().noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
     @Override

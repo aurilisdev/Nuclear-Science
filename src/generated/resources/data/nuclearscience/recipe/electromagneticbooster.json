@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "electrodynamics:coil"
-    },
-    "E": {
-      "item": "nuclearscience:electromagnet"
-    },
-    "G": {
-      "item": "nuclearscience:electromagneticglass"
-    }
+    "C": "electrodynamics:coil",
+    "E": "nuclearscience:electromagnet",
+    "G": "nuclearscience:electromagneticglass"
   },
   "pattern": [
     " C ",

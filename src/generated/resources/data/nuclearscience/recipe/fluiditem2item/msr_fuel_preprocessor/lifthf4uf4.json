@@ -10,21 +10,15 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:dusts/lithium"
-      }
+      "ingredient": "#c:dusts/lithium"
     },
     {
       "count": 2,
-      "ingredient": {
-        "tag": "c:dusts/thorium"
-      }
+      "ingredient": "#c:dusts/thorium"
     },
     {
       "count": 2,
-      "ingredient": {
-        "tag": "c:yellow_cake_uranium"
-      }
+      "ingredient": "#c:yellow_cake_uranium"
     }
   ],
   "output": {

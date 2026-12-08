@@ -70,7 +70,9 @@ public class ScreenQuantumTunnel extends GenericScreen<ContainerQuantumTunnel> {
 
 		    ItemStack item = buffer.getBufferedItem();
 
-		    info.add(Component.translatable(item.getDescriptionId()).getVisualOrderText());
+		    // 1.21.4: ItemStack.getDescriptionId() is gone; the stack's display name
+		    // now resolves through the item's data.
+		    info.add(item.getHoverName().getVisualOrderText());
 		    info.add(Component.literal(" " + item.getCount()).withStyle(ChatFormatting.GRAY)
 			    .getVisualOrderText());
 

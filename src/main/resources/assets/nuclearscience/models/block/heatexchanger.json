@@ -6,6 +6,7 @@
     128
   ],
   "textures": {
+    "all": "nuclearscience:block/model/heatexchanger",
     "0": "nuclearscience:block/model/heatexchanger",
     "particle": "voltaic:block/steelcasing"
   },

@@ -8,11 +8,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
-import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.Half;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.block.states.NuclearScienceBlockStates;
 import nuclearscience.common.block.states.facing.FacingDirection;
@@ -26,17 +24,29 @@ import nuclearscience.registers.NuclearScienceBlocks;
 import voltaic.Voltaic;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.datagen.utils.client.BaseBlockstateProvider;
+import voltaic.datagen.utils.client.model.ModelFile;
 
 public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 
     private static final ResourceLocation STEEL_CASING = Voltaic.rl("block/steelcasing");
 
-    public NuclearScienceBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
-	super(output, exFileHelper, NuclearScience.ID);
+    private static final Direction[] HORIZONTALS = { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST };
+
+    public NuclearScienceBlockStateProvider(PackOutput output) {
+	super(output, NuclearScience.ID);
     }
 
+    // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must
+    // supply one.
     @Override
-    protected void registerStatesAndModels() {
+    public String getName() {
+	return "Block States: " + modID;
+    }
+
+    // 1.21.4: the registration hook was renamed from registerStatesAndModels() to
+    // registerModels() by BaseModelProvider.
+    @Override
+    protected void registerModels() {
 
 	simpleBlock(NuclearScienceBlocks.BLOCKS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.base),
 		blockLoc("leadlinedblock"), true);
@@ -66,7 +76,7 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		modLoc("block/irradiatedblockpetrifiedwood"), modLoc("block/irradiatedblockpetrifiedwoodtop"), true);
 
 	Block block = NuclearScienceBlocks.BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.grass);
-	BlockModelBuilder builder = models().cube(
+	ModelFile builder = cube(
 		//
 		name(NuclearScienceBlocks.BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.grass)),
 		//
@@ -83,7 +93,7 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		modLoc("block/irradiatedblockgrassside")
 	//
 	).texture("particle", modLoc("block/irradiatedblocksoil"));
-	getVariantBuilder(block).partialState().setModels(new ConfiguredModel(builder));
+	models.blockstate(block).variant().model(builder).end();
 	blockItem(block, builder);
 
 	simpleBlock(NuclearScienceBlocks.BLOCK_MELTEDREACTOR, existingBlock(NuclearScienceBlocks.BLOCK_MELTEDREACTOR),
@@ -230,11 +240,11 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		    //
 		    NuclearScienceBlocks.BLOCKS_MOLTENSALTPIPE.getValue(pipe),
 		    //
-		    models().withExistingParent(name + pipe.tag() + "_none", modLoc(parent + "pipe_none"))
+		    models.withExistingParent(name + pipe.tag() + "_none", modLoc(parent + "pipe_none"))
 			    .texture("texture", blockLoc(texture + pipe.tag())).texture("particle", "#texture")
 			    .renderType("cutout"),
 		    //
-		    models().withExistingParent(name + pipe.tag() + "_side", modLoc(parent + "pipe_side"))
+		    models.withExistingParent(name + pipe.tag() + "_side", modLoc(parent + "pipe_side"))
 			    .texture("texture", blockLoc(texture + pipe.tag())).texture("particle", "#texture")
 			    .renderType("cutout"),
 		    //
@@ -254,11 +264,11 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		    //
 		    NuclearScienceBlocks.BLOCKS_REACTORLOGISTICSCABLE.getValue(cable),
 		    //
-		    models().withExistingParent(name + cable.tag() + "_none", modLoc(parent + "logisticscable_none"))
+		    models.withExistingParent(name + cable.tag() + "_none", modLoc(parent + "logisticscable_none"))
 			    .texture("texture", blockLoc(texture + cable.tag() + "_none"))
 			    .texture("particle", STEEL_CASING).renderType("cutout"),
 		    //
-		    models().withExistingParent(name + cable.tag() + "_side", modLoc(parent + "logisticscable_side"))
+		    models.withExistingParent(name + cable.tag() + "_side", modLoc(parent + "logisticscable_side"))
 			    .texture("texture", blockLoc(texture + cable.tag() + "_side"))
 			    .texture("particle", STEEL_CASING).renderType("cutout"),
 		    //
@@ -267,67 +277,156 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 
     }
 
-    public @Nullable ItemModelBuilder rotatedLeftRightBlock(Block block, ModelFile none, ModelFile left,
-	    ModelFile right, boolean registerItem) {
+    public @Nullable ModelFile rotatedLeftRightBlock(Block block, ModelFile none, ModelFile left, ModelFile right,
+	    boolean registerItem) {
 	return rotatedLeftRightBlock(block, none, left, right, 0, registerItem);
     }
 
-    public @Nullable ItemModelBuilder rotatedLeftRightBlock(Block block, ModelFile none, ModelFile left,
-	    ModelFile right, int rotationOffset, boolean registerItem) {
-	getVariantBuilder(block)
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.NONE).modelForState().modelFile(none)
-		.rotationY((270 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.NONE).modelForState().modelFile(none)
-		.rotationY((0 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.NONE).modelForState().modelFile(none)
-		.rotationY((90 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.NONE).modelForState().modelFile(none)
-		.rotationY((180 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.LEFT).modelForState().modelFile(left)
-		.rotationY((270 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.LEFT).modelForState().modelFile(left)
-		.rotationY((0 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.LEFT).modelForState().modelFile(left)
-		.rotationY((90 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.LEFT).modelForState().modelFile(left)
-		.rotationY((180 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.NORTH)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.RIGHT).modelForState().modelFile(right)
-		.rotationY((270 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.EAST)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.RIGHT).modelForState().modelFile(right)
-		.rotationY((0 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.SOUTH)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.RIGHT).modelForState().modelFile(right)
-		.rotationY((90 + rotationOffset) % 360).addModel()
-		//
-		.partialState().with(VoltaicBlockStates.FACING, Direction.WEST)
-		.with(NuclearScienceBlockStates.FACINGDIRECTION, FacingDirection.RIGHT).modelForState().modelFile(right)
-		.rotationY((180 + rotationOffset) % 360).addModel();
+    public @Nullable ModelFile rotatedLeftRightBlock(Block block, ModelFile none, ModelFile left, ModelFile right,
+	    int rotationOffset, boolean registerItem) {
+	FacingDirection[] sides = { FacingDirection.NONE, FacingDirection.LEFT, FacingDirection.RIGHT };
+	ModelFile[] sideModels = { none, left, right };
+
+	// 1.21.1 rotated NORTH/EAST/SOUTH/WEST by 270/0/90/180 plus the offset. That is
+	// exactly toYRot() + 90, so the mapping is expressed rather than tabulated.
+	for (int side = 0; side < sideModels.length; side++)
+	    for (Direction facing : HORIZONTALS) {
+		models.blockstate(block).variant()//
+			.with(VoltaicBlockStates.FACING, facing)//
+			.with(NuclearScienceBlockStates.FACINGDIRECTION, sides[side])//
+			.model(sideModels[side])//
+			.rotationY((((int) facing.toYRot()) + 90 + rotationOffset) % 360)//
+			.end();
+	    }
 
 	if (registerItem)
 	    return blockItem(block, none);
 	return null;
 
+    }
+
+    // ---------------------------------------------------------------- 1.21.4 local
+    // helpers
+
+    /**
+     * A six-face cube parented to {@code minecraft:block/cube}. 1.21.1 spelled this
+     * {@code models().cube(name, down, up, north, south, east, west)}; Volt has no
+     * equivalent, so Electrodynamics and Nuclear Science each keep a private copy.
+     */
+    private ModelFile cube(String name, ResourceLocation down, ResourceLocation up, ResourceLocation north,
+	    ResourceLocation south, ResourceLocation east, ResourceLocation west) {
+	return models.withExistingParent(name, models.mcLoc("block/cube"))//
+		.texture("down", down)//
+		.texture("up", up)//
+		.texture("north", north)//
+		.texture("south", south)//
+		.texture("east", east)//
+		.texture("west", west);
+    }
+
+    /**
+     * Door models and blockstate, reproducing 1.21.1's
+     * {@code doorBlockWithRenderType} byte for byte: eight parented models named
+     * {@code <base>_{bottom,top}_{left,right}{,_open}} plus one variant per state
+     * with {@code POWERED} excluded.
+     */
+    private void doorBlockWithRenderType(DoorBlock block, ResourceLocation bottom, ResourceLocation top,
+	    ResourceLocation renderType) {
+	String base = key(block).toString();
+
+	ModelFile bottomLeft = doorModel(base + "_bottom_left", "door_bottom_left", bottom, top, renderType);
+	ModelFile bottomLeftOpen = doorModel(base + "_bottom_left_open", "door_bottom_left_open", bottom, top,
+		renderType);
+	ModelFile bottomRight = doorModel(base + "_bottom_right", "door_bottom_right", bottom, top, renderType);
+	ModelFile bottomRightOpen = doorModel(base + "_bottom_right_open", "door_bottom_right_open", bottom, top,
+		renderType);
+	ModelFile topLeft = doorModel(base + "_top_left", "door_top_left", bottom, top, renderType);
+	ModelFile topLeftOpen = doorModel(base + "_top_left_open", "door_top_left_open", bottom, top, renderType);
+	ModelFile topRight = doorModel(base + "_top_right", "door_top_right", bottom, top, renderType);
+	ModelFile topRightOpen = doorModel(base + "_top_right_open", "door_top_right_open", bottom, top, renderType);
+
+	for (Direction facing : HORIZONTALS)
+	    for (DoubleBlockHalf half : DoubleBlockHalf.values())
+		for (DoorHingeSide hinge : DoorHingeSide.values())
+		    for (boolean open : new boolean[] { false, true }) {
+			int yRot = ((int) facing.toYRot()) + 90;
+			boolean right = hinge == DoorHingeSide.RIGHT;
+			if (open)
+			    yRot += 90;
+			if (right && open)
+			    yRot += 180;
+			yRot %= 360;
+
+			boolean lower = half == DoubleBlockHalf.LOWER;
+			ModelFile model = !lower
+				? (right ? (open ? topRightOpen : topRight) : (open ? topLeftOpen : topLeft))
+				: (right ? (open ? bottomRightOpen : bottomRight)
+					: (open ? bottomLeftOpen : bottomLeft));
+
+			models.blockstate(block).variant()//
+				.with(DoorBlock.FACING, facing)//
+				.with(DoorBlock.HALF, half)//
+				.with(DoorBlock.HINGE, hinge)//
+				.with(DoorBlock.OPEN, open)//
+				.model(model)//
+				.rotationY(yRot)//
+				.end();
+		    }
+    }
+
+    private ModelFile doorModel(String name, String parent, ResourceLocation bottom, ResourceLocation top,
+	    ResourceLocation renderType) {
+	return models.withExistingParent(name, models.mcLoc("block/" + parent))//
+		.texture("bottom", bottom)//
+		.texture("top", top)//
+		.renderType(renderType);
+    }
+
+    /**
+     * Trapdoor models and blockstate, reproducing 1.21.1's
+     * {@code trapdoorBlockWithRenderType} byte for byte. Nuclear Science only uses
+     * the orientable variants, whose parents are the vanilla
+     * {@code template_orientable_trapdoor_*} templates.
+     */
+    private void trapdoorBlockWithRenderType(TrapDoorBlock block, ResourceLocation texture, boolean orientable,
+	    ResourceLocation renderType) {
+	String base = key(block).toString();
+	String prefix = orientable ? "template_orientable_trapdoor_" : "trapdoor_";
+
+	ModelFile bottom = trapdoorModel(base + "_bottom", prefix + "bottom", texture, renderType);
+	ModelFile top = trapdoorModel(base + "_top", prefix + "top", texture, renderType);
+	ModelFile open = trapdoorModel(base + "_open", prefix + "open", texture, renderType);
+
+	for (Direction facing : HORIZONTALS)
+	    for (Half half : Half.values())
+		for (boolean isOpen : new boolean[] { false, true }) {
+		    int xRot = 0;
+		    int yRot = ((int) facing.toYRot()) + 180;
+		    if (orientable && isOpen && half == Half.TOP) {
+			xRot += 180;
+			yRot += 180;
+		    }
+		    if (!orientable && !isOpen)
+			yRot = 0;
+		    yRot %= 360;
+
+		    ModelFile model = isOpen ? open : (half == Half.TOP ? top : bottom);
+
+		    models.blockstate(block).variant()//
+			    .with(TrapDoorBlock.FACING, facing)//
+			    .with(TrapDoorBlock.HALF, half)//
+			    .with(TrapDoorBlock.OPEN, isOpen)//
+			    .model(model)//
+			    .rotationX(xRot)//
+			    .rotationY(yRot)//
+			    .end();
+		}
+    }
+
+    private ModelFile trapdoorModel(String name, String parent, ResourceLocation texture, ResourceLocation renderType) {
+	return models.withExistingParent(name, models.mcLoc("block/" + parent))//
+		.texture("texture", texture)//
+		.renderType(renderType);
     }
 
 }

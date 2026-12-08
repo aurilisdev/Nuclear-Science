@@ -3,6 +3,7 @@
   "parent": "block/cube_all",
   "ambientocclusion": "false",
   "textures": {
+    "all": "nuclearscience:block/model/radioisotopegenerator",
     "0": "nuclearscience:block/model/radioisotopegenerator",
     "particle": "voltaic:block/steelcasing"
   },
