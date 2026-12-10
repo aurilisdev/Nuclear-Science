@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -60,11 +61,13 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
 	addComponent(new ScreenComponentButton<>(50, 78, 100, 20)
 		.setOnPress(button -> container.getSafeHost().ifPresent(tile -> {
 		    ItemStack input = tile.<ComponentInventory>requireComponent(IComponentType.Inventory).getItem(0);
-		    if (input.isEmpty() || !input.has(VoltaicDataComponentTypes.BLOCK_POS))
+		    BlockPos pos = input.get(VoltaicDataComponentTypes.BLOCK_POS);
+		    if (input.isEmpty() || pos == null)
 			return;
-		    tile.destination.setValue(input.get(VoltaicDataComponentTypes.BLOCK_POS));
-		    if (input.has(VoltaicDataComponentTypes.RESOURCE_LOCATION)) {
-			tile.dimension.setValue(input.get(VoltaicDataComponentTypes.RESOURCE_LOCATION));
+		    tile.destination.setValue(pos);
+		    ResourceLocation dimension = input.get(VoltaicDataComponentTypes.RESOURCE_LOCATION);
+		    if (dimension != null) {
+			tile.dimension.setValue(dimension);
 		    }
 		})).setLabel(NuclearTextUtils.gui("teleporter.import")));
 

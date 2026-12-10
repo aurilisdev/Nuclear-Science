@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.reactor.fusion.TileFusionReactorCore;
 import nuclearscience.prefab.utils.NuclearTextUtils;
 import voltaic.client.render.AbstractTileRenderer;
@@ -28,7 +29,7 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 
     @Override
     public void render(TileFusionReactorCore tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	BlockPos pos = tileEntityIn.getBlockPos();
 	LocalPlayer player = Minecraft.getInstance().player;
 	if (player == null)

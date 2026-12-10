@@ -1,9 +1,9 @@
 package nuclearscience.client;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
@@ -13,13 +13,15 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.guidebook.ModuleNuclearScience;
 import nuclearscience.client.particle.smoke.ParticleSmoke;
@@ -82,18 +84,28 @@ import voltaic.common.fluid.SimpleWaterBasedFluidType;
 @EventBusSubscriber(modid = NuclearScience.ID, value = { Dist.CLIENT })
 public class NuclearScienceClientRegister {
 
-    // 1.21.4: the model loader no longer carries a "variant". Standalone models are
-    // registered and
-    // looked up by plain ResourceLocation, so ModelResourceLocation.standalone(...)
-    // is gone.
-    public static final ResourceLocation MODEL_GASCENTRIFUGECENTER = NuclearScience.rl("block/gascentrifugecenter");
-    public static final ResourceLocation MODEL_TURBINECASING = NuclearScience.rl("block/turbinecasing");
-    public static final ResourceLocation MODEL_TURBINEROTORLAYER = NuclearScience.rl("block/turbinerotorlayer");
-    public static final ResourceLocation MODEL_FISSIONCONTROLROD_ROD = NuclearScience.rl("block/fissioncontrolrodrod");
-    public static final ResourceLocation MODEL_MSCONTROLROD_ROD = NuclearScience.rl("block/mscontrolrodrod");
-    public static final ResourceLocation MODEL_FALLOUTSCRUBBER_FAN = NuclearScience.rl("block/falloutscrubberfan");
-    public static final ResourceLocation MODEL_CONTROLRODMODULE_ROD = NuclearScience.rl("block/controlrodmodulerod");
-    public static final ResourceLocation MODEL_FISSIONINTERFACE_ROD = NuclearScience.rl("block/fissioninterfacerods");
+    // Decorative models that no blockstate refers to. MC 1.21.5 compares
+    // StandaloneModelKey by
+    // identity rather than by id, so these fields have to be the very instances
+    // used both for
+    // registration and for lookup - rebuilding one at the call site silently
+    // resolves to nothing.
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_GASCENTRIFUGECENTER = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/gascentrifugecenter"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_TURBINECASING = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/turbinecasing"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_TURBINEROTORLAYER = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/turbinerotorlayer"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FISSIONCONTROLROD_ROD = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/fissioncontrolrodrod"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_MSCONTROLROD_ROD = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/mscontrolrodrod"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FALLOUTSCRUBBER_FAN = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/falloutscrubberfan"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CONTROLRODMODULE_ROD = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/controlrodmodulerod"));
+    public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FISSIONINTERFACE_ROD = new StandaloneModelKey<>(
+	    NuclearScience.rl("block/fissioninterfacerods"));
 
     public static final ResourceLocation TEXTURE_JEIBLACKHOLE = NuclearScience
 	    .rl("block/custom/particleaccelerator_dmblackhole");
@@ -110,20 +122,20 @@ public class NuclearScienceClientRegister {
     }
 
     @SubscribeEvent
-    public static void registerShaders(RegisterShadersEvent event) throws IOException {
+    public static void registerPipelines(RegisterRenderPipelinesEvent event) {
 	CherenkovCoolant.register(event);
     }
 
     @SubscribeEvent
-    public static void onModelEvent(ModelEvent.RegisterAdditional event) {
-	event.register(MODEL_GASCENTRIFUGECENTER);
-	event.register(MODEL_TURBINECASING);
-	event.register(MODEL_TURBINEROTORLAYER);
-	event.register(MODEL_FISSIONCONTROLROD_ROD);
-	event.register(MODEL_MSCONTROLROD_ROD);
-	event.register(MODEL_FALLOUTSCRUBBER_FAN);
-	event.register(MODEL_CONTROLRODMODULE_ROD);
-	event.register(MODEL_FISSIONINTERFACE_ROD);
+    public static void onModelEvent(RegisterStandalone event) {
+	event.register(MODEL_GASCENTRIFUGECENTER, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_TURBINECASING, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_TURBINEROTORLAYER, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_FISSIONCONTROLROD_ROD, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_MSCONTROLROD_ROD, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_FALLOUTSCRUBBER_FAN, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_CONTROLRODMODULE_ROD, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_FISSIONINTERFACE_ROD, StandaloneModelBaker.simpleModelWrapper());
     }
 
     @SubscribeEvent

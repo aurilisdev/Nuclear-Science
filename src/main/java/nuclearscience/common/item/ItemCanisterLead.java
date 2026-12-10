@@ -27,7 +27,7 @@ public class ItemCanisterLead extends ItemCanister {
     public ItemCanisterLead(Properties oroperties, Holder<CreativeModeTab> creativeTab) {
 	super(oroperties, creativeTab);
 	// The regular canister now emits radiation if it has radioactive fluids in it
-	INVENTORY_TICK_CONSUMERS.add((stack, world, entity, slot, isSelected) -> {
+	INVENTORY_TICK_CONSUMERS.add((stack, world, entity, slot) -> {
 
 	    if (ItemUtils.testItems(stack.getItem(), NuclearScienceItems.ITEM_CANISTERLEAD.get()))
 		return;

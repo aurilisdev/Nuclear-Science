@@ -438,7 +438,7 @@ public class TileFissionReactorCore extends GenericTile {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	ticksOverheating = compound.getInt("ticksoverheating");
+	ticksOverheating = compound.getIntOr("ticksoverheating", 0);
     }
 
     public static double getActualTemp(double temperature) {

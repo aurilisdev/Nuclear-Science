@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.reactor.logisticsnetwork.TileThermometerModule;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.api.electricity.formatting.DisplayUnits;
@@ -25,7 +26,7 @@ public class RenderThermometerModule extends AbstractTileRenderer<TileThermomete
 
     @Override
     public void render(TileThermometerModule tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	if (!tile.linked.getValue())
 	    return;

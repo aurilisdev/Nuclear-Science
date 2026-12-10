@@ -31,7 +31,6 @@ public class RecipeUtils {
 	clientRecipeMap = map;
     }
 
-    @SuppressWarnings("unchecked")
     public static <T extends Recipe<?>> List<RecipeHolder<T>> getAllRecipes(Level level, RecipeType<T> type) {
 	if (level.isClientSide()) {
 	    RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> anyType = (RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeType<?>) type;

@@ -6,7 +6,7 @@ import java.util.List;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.block.subtype.SubtypeNuclearMachine;
@@ -71,7 +71,7 @@ public class GasCentrifugeRecipeCategory extends AbstractRecipeCategory<PsuedoGa
 
     public static final String RECIPE_GROUP = "gascentrifuge";
 
-    public static final RecipeType<PsuedoGasCentrifugeRecipe> RECIPE_TYPE = RecipeType.create(NuclearScience.ID,
+    public static final IRecipeType<PsuedoGasCentrifugeRecipe> RECIPE_TYPE = IRecipeType.create(NuclearScience.ID,
 	    RECIPE_GROUP, PsuedoGasCentrifugeRecipe.class);
 
     public GasCentrifugeRecipeCategory(IGuiHelper guiHelper) {

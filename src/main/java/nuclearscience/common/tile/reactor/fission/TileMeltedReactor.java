@@ -136,9 +136,9 @@ public class TileMeltedReactor extends GenericTile {
 
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	initialRadiation = compound.getInt("initialRads");
-	radiation = compound.getInt("rads");
-	temperature = compound.getInt("temp");
+	initialRadiation = compound.getIntOr("initialRads", 0);
+	radiation = compound.getIntOr("rads", 0);
+	temperature = compound.getIntOr("temp", 0);
 	super.loadAdditional(compound, registries);
     }
 }

@@ -50,7 +50,7 @@ public class TileReactorLogisticsCable extends
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	cable = SubtypeReactorLogisticsCable.values()[compound.getInt("ord")];
+	cable = SubtypeReactorLogisticsCable.values()[compound.getIntOr("ord", 0)];
     }
 
     @Override

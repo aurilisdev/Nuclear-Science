@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.TileTeleporter;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
@@ -23,7 +24,7 @@ public class RenderTeleporter extends AbstractTileRenderer<TileTeleporter> {
 
     @Override
     public void render(TileTeleporter tileEntityIn, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Level level = tileEntityIn.getLevel();
 	if (level == null)
 	    return;

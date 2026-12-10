@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.reactor.logisticsnetwork.TileMonitorModule;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.utilities.math.Color;
@@ -23,7 +24,7 @@ public class RenderMonitorModule extends AbstractTileRenderer<TileMonitorModule>
 
     @Override
     public void render(TileMonitorModule tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	if (!tile.linked.getValue())
 	    return;

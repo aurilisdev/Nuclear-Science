@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.client.particle.smoke.ParticleOptionSmoke;
 import nuclearscience.common.tile.TileFalloutScrubber;
@@ -24,7 +25,7 @@ public class RenderFalloutScrubber extends AbstractTileRenderer<TileFalloutScrub
 
     @Override
     public void render(TileFalloutScrubber tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	stack.pushPose();
 

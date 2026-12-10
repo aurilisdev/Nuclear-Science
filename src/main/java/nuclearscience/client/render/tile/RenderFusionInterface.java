@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.tile.reactor.fusion.TileFusionReactorCore;
 import nuclearscience.common.tile.reactor.logisticsnetwork.interfaces.TileFusionInterface;
@@ -34,7 +35,7 @@ public class RenderFusionInterface extends AbstractTileRenderer<TileFusionInterf
 
     @Override
     public void render(TileFusionInterface tile, float partialTicks, PoseStack matrix, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	if (tile.getReactor(TileFusionReactorCore.class).isEmpty())
 	    return;
 

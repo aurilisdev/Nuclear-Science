@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.tile.reactor.TileControlRod;
 import nuclearscience.common.tile.reactor.logisticsnetwork.interfaces.TileMSInterface;
@@ -23,7 +24,7 @@ public class RenderMSInterface extends AbstractTileRenderer<TileMSInterface> {
 
     @Override
     public void render(TileMSInterface tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	stack.pushPose();
 

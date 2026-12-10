@@ -2,7 +2,10 @@ package nuclearscience.common.item;
 
 import java.util.function.Function;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -11,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import nuclearscience.prefab.utils.NuclearTextUtils;
 import nuclearscience.registers.NuclearScienceSounds;
 import voltaic.api.electricity.formatting.ChatFormatter;
@@ -34,8 +36,8 @@ public class ItemGeigerCounter extends ItemElectric {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
-	super.inventoryTick(stack, worldIn, entityIn, itemSlot, isSelected);
+    public void inventoryTick(ItemStack stack, ServerLevel worldIn, Entity entityIn, @Nullable EquipmentSlot slot) {
+	super.inventoryTick(stack, worldIn, entityIn, slot);
 
 	if (worldIn.isClientSide)
 	    return;
@@ -50,7 +52,11 @@ public class ItemGeigerCounter extends ItemElectric {
 
 	    RadioactiveObject recievedRads = capability.getRecievedRadiation(player);
 
-	    if (isSelected || player.getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof ItemGeigerCounter) {
+	    // 1.21.5 Inventory#tick passes MAINHAND for the selected hotbar slot and null
+	    // otherwise,
+	    // which is what 1.21.4's isSelected parameter used to convey.
+	    if (slot == EquipmentSlot.MAINHAND
+		    || player.getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof ItemGeigerCounter) {
 		if (noPower) {
 		    player.displayClientMessage(NuclearTextUtils.chatMessage("geigercounter.nopower"), true);
 		} else {

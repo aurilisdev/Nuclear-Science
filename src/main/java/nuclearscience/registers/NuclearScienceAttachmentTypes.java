@@ -44,13 +44,13 @@ public class NuclearScienceAttachmentTypes {
 			public HashMap<UUID, HashSet<TunnelFrequency>> read(IAttachmentHolder holder, CompoundTag tag,
 				HolderLookup.Provider provider) {
 			    HashMap<UUID, HashSet<TunnelFrequency>> data = newHashMap();
-			    int size = tag.getInt(SIZE);
+			    int size = tag.getIntOr(SIZE, 0);
 
 			    for (int i = 0; i < size; i++) {
-				CompoundTag stored = tag.getCompound(Integer.toString(i));
+				CompoundTag stored = tag.getCompoundOrEmpty(Integer.toString(i));
 				UUID id = decode(UUIDUtil.CODEC, getRequired(stored, ID));
 				HashSet<TunnelFrequency> frequencies = new HashSet<>();
-				int setSize = stored.getInt(SET_SIZE);
+				int setSize = stored.getIntOr(SET_SIZE, 0);
 
 				for (int j = 0; j < setSize; j++) {
 				    frequencies.add(
@@ -96,10 +96,10 @@ public class NuclearScienceAttachmentTypes {
 				public HashMap<TunnelFrequency, TunnelFrequencyBuffer> read(IAttachmentHolder holder,
 					CompoundTag tag, HolderLookup.Provider provider) {
 				    HashMap<TunnelFrequency, TunnelFrequencyBuffer> data = newHashMap();
-				    int size = tag.getInt(SIZE);
+				    int size = tag.getIntOr(SIZE, 0);
 
 				    for (int i = 0; i < size; i++) {
-					CompoundTag stored = tag.getCompound(Integer.toString(i));
+					CompoundTag stored = tag.getCompoundOrEmpty(Integer.toString(i));
 					TunnelFrequency frequency = decode(TunnelFrequency.CODEC,
 						getRequired(stored, ID));
 					TunnelFrequencyBuffer buffer = decode(TunnelFrequencyBuffer.CODEC,

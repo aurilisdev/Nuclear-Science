@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -42,7 +43,8 @@ public class BlockPlasma extends GenericEntityBlock {
     }
 
     @Override
-    public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn) {
+    public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn,
+	    InsideBlockEffectApplier effectApplier) {
 	entityIn.hurt(entityIn.damageSources().source(NuclearScienceDamageTypes.PLASMA), 99999);
     }
 
@@ -56,12 +58,13 @@ public class BlockPlasma extends GenericEntityBlock {
 	return adjacentBlockState.is(this) || super.skipRendering(state, adjacentBlockState, side);
     }
 
-    @Override
-    public void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
-	if (state.getBlock() != newState.getBlock()) {
-	    super.onRemove(state, worldIn, pos, newState, isMoving);
-	}
-    }
+    // 1.21.5: Block#onRemove was removed; the state.getBlock() !=
+    // newState.getBlock() guard this
+    // override existed for is now applied by LevelChunk#setBlockState before it
+    // calls
+    // affectNeighborsAfterRemoval, and the super implementation is an empty hook,
+    // so there is
+    // nothing left to override here.
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {

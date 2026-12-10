@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import nuclearscience.common.tile.TileNuclearBoiler;
@@ -33,7 +34,7 @@ public class RenderNuclearBoiler extends AbstractTileRenderer<TileNuclearBoiler>
 
     @Override
     public void render(TileNuclearBoiler tile, float partialTicks, PoseStack matrix, MultiBufferSource buffer,
-	    int light, int overlay) {
+	    int light, int overlay, Vec3 cameraPos) {
 
 	matrix.pushPose();
 

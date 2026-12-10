@@ -88,7 +88,7 @@ public class TileSupplyModule extends GenericTileInterfaceBound {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	relativeBack = Direction.values()[compound.getInt("relativeback")];
+	relativeBack = Direction.values()[compound.getIntOr("relativeback", 0)];
     }
 
     @Override

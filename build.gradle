@@ -114,8 +114,8 @@ configurations {
 }
 
 dependencies {
-    implementation "voltaic:Voltaic:1.21.4-1.2.4"
-    implementation "electrodynamics:Electrodynamics:1.21.4-1.1.1"
+    implementation "voltaic:Voltaic:1.21.5-1.2.4"
+    implementation "electrodynamics:Electrodynamics:1.21.5-1.1.1"
 
     implementation libs.neo.neoforge
     compileOnly libs.bundles.jeiApi

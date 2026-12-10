@@ -67,24 +67,24 @@ public class NuclearSciencePlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-	registration.addRecipeCatalyst(GasCentrifugeRecipeCategory.INPUT_MACHINE,
-		GasCentrifugeRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(NuclearBoilerRecipeCategory.INPUT_MACHINE,
-		NuclearBoilerRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ChemicalExtractorRecipeCategory.INPUT_MACHINE,
-		ChemicalExtractorRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(FissionReactorRecipeCategory.INPUT_MACHINE,
-		FissionReactorRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ParticleAcceleratorAntiMatterRecipeCategory.INPUT_MACHINE,
-		ParticleAcceleratorAntiMatterRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(ParticleAcceleratorDarkMatterRecipeCategory.INPUT_MACHINE,
-		ParticleAcceleratorDarkMatterRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(FuelReprocessorRecipeCategory.INPUT_MACHINE,
-		FuelReprocessorRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(RadioactiveProcessorRecipeCategory.INPUT_MACHINE,
-		RadioactiveProcessorRecipeCategory.RECIPE_TYPE);
-	registration.addRecipeCatalyst(MSRProcessorRecipeCategory.INPUT_MACHINE,
-		MSRProcessorRecipeCategory.RECIPE_TYPE);
+	registration.addCraftingStation(GasCentrifugeRecipeCategory.RECIPE_TYPE,
+		GasCentrifugeRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(NuclearBoilerRecipeCategory.RECIPE_TYPE,
+		NuclearBoilerRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ChemicalExtractorRecipeCategory.RECIPE_TYPE,
+		ChemicalExtractorRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(FissionReactorRecipeCategory.RECIPE_TYPE,
+		FissionReactorRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ParticleAcceleratorAntiMatterRecipeCategory.RECIPE_TYPE,
+		ParticleAcceleratorAntiMatterRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(ParticleAcceleratorDarkMatterRecipeCategory.RECIPE_TYPE,
+		ParticleAcceleratorDarkMatterRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(FuelReprocessorRecipeCategory.RECIPE_TYPE,
+		FuelReprocessorRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(RadioactiveProcessorRecipeCategory.RECIPE_TYPE,
+		RadioactiveProcessorRecipeCategory.INPUT_MACHINE);
+	registration.addCraftingStation(MSRProcessorRecipeCategory.RECIPE_TYPE,
+		MSRProcessorRecipeCategory.INPUT_MACHINE);
     }
 
     @Override

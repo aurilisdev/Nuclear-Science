@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.tile.accelerator.TileElectromagneticGateway;
 import voltaic.client.render.AbstractTileRenderer;
@@ -30,7 +31,7 @@ public class RenderElectromagneticGateway extends AbstractTileRenderer<TileElect
 
     @Override
     public void render(TileElectromagneticGateway tile, float partialTicks, PoseStack matrix,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	matrix.pushPose();
 

@@ -46,7 +46,7 @@ public class TileMoltenSaltPipe
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	pipe = SubtypeMoltenSaltPipe.values()[compound.getInt("ord")];
+	pipe = SubtypeMoltenSaltPipe.values()[compound.getIntOr("ord", 0)];
     }
 
     @Override

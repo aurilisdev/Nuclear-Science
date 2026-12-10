@@ -7,7 +7,6 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -36,6 +35,7 @@ import voltaic.api.radiation.RadiationSystem;
 import voltaic.api.radiation.SimpleRadiationSource;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.prefab.utilities.BlockEntityUtils;
+import voltaic.prefab.utilities.NBTUtils;
 import voltaic.prefab.utilities.object.Location;
 
 public class EntityParticle extends Entity {
@@ -693,19 +693,19 @@ public class EntityParticle extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
-	Optional<BlockPos> optional = NbtUtils.readBlockPos(compound, "injector");
+	Optional<BlockPos> optional = NBTUtils.readBlockPos(compound, "injector");
 	optional.ifPresent(pos -> source = pos);
-	passedThroughGate = compound.getBoolean("passedthroughgate");
-	ticksAlive = compound.getInt("ticksalive");
-	facingDirection = Direction.values()[compound.getInt("facing")];
-	switchDirection = Direction.values()[compound.getInt("switch")];
-	speed = compound.getFloat("speed");
-	passedThroughSwitch = compound.getBoolean("passedthroughswitch");
+	passedThroughGate = compound.getBooleanOr("passedthroughgate", false);
+	ticksAlive = compound.getIntOr("ticksalive", 0);
+	facingDirection = Direction.values()[compound.getIntOr("facing", 0)];
+	switchDirection = Direction.values()[compound.getIntOr("switch", 0)];
+	speed = compound.getFloatOr("speed", 0F);
+	passedThroughSwitch = compound.getBooleanOr("passedthroughswitch", false);
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compound) {
-	compound.put("injector", NbtUtils.writeBlockPos(source));
+	compound.put("injector", NBTUtils.writeBlockPos(source));
 	compound.putBoolean("passedthroughgate", passedThroughGate);
 	compound.putInt("ticksalive", ticksAlive);
 	compound.putInt("facing", facingDirection.ordinal());

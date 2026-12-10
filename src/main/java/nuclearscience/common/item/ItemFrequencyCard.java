@@ -1,6 +1,6 @@
 package nuclearscience.common.item;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.core.BlockPos;
@@ -9,11 +9,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import nuclearscience.prefab.utils.NuclearTextUtils;
@@ -48,20 +50,20 @@ public class ItemFrequencyCard extends ItemVoltaic {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips,
-	    TooltipFlag tooltipFlag) {
-	super.appendHoverText(stack, context, tooltips, tooltipFlag);
-	if (stack.has(VoltaicDataComponentTypes.RESOURCE_LOCATION)) {
-	    BlockPos pos = stack.get(VoltaicDataComponentTypes.BLOCK_POS);
-	    ResourceKey<Level> world = ResourceKey.create(Registries.DIMENSION,
-		    stack.get(VoltaicDataComponentTypes.RESOURCE_LOCATION));
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+	    Consumer<Component> tooltips, TooltipFlag tooltipFlag) {
+	super.appendHoverText(stack, context, display, tooltips, tooltipFlag);
+	BlockPos pos = stack.get(VoltaicDataComponentTypes.BLOCK_POS);
+	ResourceLocation location = stack.get(VoltaicDataComponentTypes.RESOURCE_LOCATION);
+	if (location != null && pos != null) {
+	    ResourceKey<Level> world = ResourceKey.create(Registries.DIMENSION, location);
 
 	    MutableComponent worldKey = ElectroTextUtils.dimensionExists(world) ? ElectroTextUtils.dimension(world)
 		    : Component.literal(world.location().getPath());
 
-	    tooltips.add(NuclearTextUtils.tooltip("frequencycard.linked", worldKey.append(pos.toShortString())));
+	    tooltips.accept(NuclearTextUtils.tooltip("frequencycard.linked", worldKey.append(pos.toShortString())));
 	} else {
-	    tooltips.add(NuclearTextUtils.tooltip("frequencycard.notag"));
+	    tooltips.accept(NuclearTextUtils.tooltip("frequencycard.notag"));
 	}
     }
 

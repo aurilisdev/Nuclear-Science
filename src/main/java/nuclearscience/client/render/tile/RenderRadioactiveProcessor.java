@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import nuclearscience.common.tile.TileRadioactiveProcessor;
 import voltaic.client.render.AbstractTileRenderer;
@@ -26,7 +27,7 @@ public class RenderRadioactiveProcessor extends AbstractTileRenderer<TileRadioac
 
     @Override
     public void render(TileRadioactiveProcessor tile, float partialTicks, PoseStack matrix, MultiBufferSource buffer,
-	    int combinedLight, int overlay) {
+	    int combinedLight, int overlay, Vec3 cameraPos) {
 
 	matrix.pushPose();
 

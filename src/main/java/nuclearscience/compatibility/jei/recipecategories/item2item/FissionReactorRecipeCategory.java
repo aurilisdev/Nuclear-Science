@@ -8,7 +8,7 @@ import java.util.List;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.block.subtype.SubtypeNuclearMachine;
@@ -56,7 +56,7 @@ public class FissionReactorRecipeCategory extends Item2ItemRecipeCategory<Fissio
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    NuclearScienceBlocks.BLOCKS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.fissionreactorcore));
 
-    public static final RecipeType<FissionReactorRecipe> RECIPE_TYPE = RecipeType.create(NuclearScience.ID,
+    public static final IRecipeType<FissionReactorRecipe> RECIPE_TYPE = IRecipeType.create(NuclearScience.ID,
 	    FissionReactorRecipe.RECIPE_GROUP, FissionReactorRecipe.class);
 
     public FissionReactorRecipeCategory(IGuiHelper guiHelper) {

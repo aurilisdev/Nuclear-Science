@@ -5,9 +5,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.block.BlockTurbine;
 import nuclearscience.common.tile.TileTurbine;
@@ -23,9 +24,9 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
 
     @Override
     public void render(TileTurbine tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	boolean isCore = tileEntityIn.isCore.getValue();
-	BakedModel ibakedmodel = Minecraft.getInstance().getModelManager()
+	SimpleModelWrapper ibakedmodel = minecraft().getModelManager()
 		.getStandaloneModel(NuclearScienceClientRegister.MODEL_TURBINEROTORLAYER);
 	double daytime = System.currentTimeMillis() / 5.0 * (tileEntityIn.spinSpeed.getValue() / 20.0);
 	if (!isCore && tileEntityIn.getBlockState().getValue(BlockTurbine.RENDER)) {

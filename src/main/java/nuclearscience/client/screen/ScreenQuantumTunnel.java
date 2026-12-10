@@ -39,7 +39,6 @@ public class ScreenQuantumTunnel extends GenericScreen<ContainerQuantumTunnel> {
 
     public ScreenComponentVerticalSlider slider;
 
-    @SuppressWarnings("removal")
     public ScreenQuantumTunnel(ContainerQuantumTunnel container, Inventory playerInventory, Component title) {
 	super(container, playerInventory, title);
 
@@ -78,7 +77,7 @@ public class ScreenQuantumTunnel extends GenericScreen<ContainerQuantumTunnel> {
 
 		    FluidStack fluid = buffer.getBufferedFluid();
 
-		    info.add(Component.translatable(fluid.getTranslationKey()).getVisualOrderText());
+		    info.add(Component.translatable(fluid.getDescriptionId()).getVisualOrderText());
 		    info.add(Component.literal(" ").append(
 			    ChatFormatter.formatFluidMilibuckets(fluid.getAmount()).withStyle(ChatFormatting.GRAY))
 			    .getVisualOrderText());

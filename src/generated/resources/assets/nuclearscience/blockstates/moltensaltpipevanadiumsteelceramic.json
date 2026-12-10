@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "nuclearscience:block/moltensaltpipevanadiumsteelceramic"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "nuclearscience:block/pipe/moltensaltpipevanadiumsteelceramic_side",
+      "none": "nuclearscience:block/pipe/moltensaltpipevanadiumsteelceramic_none",
+      "wire": "nuclearscience:block/pipe/moltensaltpipevanadiumsteelceramic_side"
     }
   }
 }

@@ -2,6 +2,9 @@ package nuclearscience.client.render.tile;
 
 import javax.annotation.Nullable;
 
+import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -9,11 +12,9 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.ShaderDefines;
-import net.minecraft.client.renderer.ShaderProgram;
-import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import nuclearscience.NuclearScience;
 
 public final class CherenkovCoolant {
@@ -21,31 +22,34 @@ public final class CherenkovCoolant {
     private static final int SLICES = 32;
 
     /*
-     * 1.21.4: ShaderInstance is gone; a shader is now the ShaderProgram record and
-     * is registered by value through RegisterShadersEvent. The config id has to
-     * match what ShaderManager derives from the file layout -
-     * FileToIdConverter.json("shaders") turns
-     * assets/nuclearscience/shaders/core/cherenkov_coolant.json into
-     * nuclearscience:core/cherenkov_coolant, which is also how CoreShaders names
-     * its own core programs.
+     * 1.21.5: ShaderProgram and RegisterShadersEvent are gone. A shader is now
+     * referenced by name from a RenderPipeline, and the settings that used to sit
+     * in RenderStateShard - blend function, culling and the write mask - moved into
+     * the pipeline builder. BlendFunction.LIGHTNING is the SRC_ALPHA/ONE pair
+     * LIGHTNING_TRANSPARENCY set up, culling is off as NO_CULL was, and depth
+     * writing stays off because COLOR_WRITE wrote colour only. GameTime must be
+     * declared here: GlProgram fills it from RenderSystem on every draw, but only
+     * for uniforms the pipeline declares. The shader files stay where they are;
+     * ShaderManager compiles every .vsh/.fsh under assets/<namespace>/shaders and
+     * looks a pipeline's shaders up by that id, so
+     * nuclearscience:core/cherenkov_coolant still resolves to the same files.
      */
-    private static final ShaderProgram SHADER = new ShaderProgram(NuclearScience.rl("core/cherenkov_coolant"),
-	    DefaultVertexFormat.POSITION_COLOR, ShaderDefines.EMPTY);
+    private static final RenderPipeline PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_SNIPPET)
+	    .withLocation(NuclearScience.rl("pipeline/cherenkov_coolant"))
+	    .withVertexShader(NuclearScience.rl("core/cherenkov_coolant"))
+	    .withFragmentShader(NuclearScience.rl("core/cherenkov_coolant")).withUniform("GameTime", UniformType.FLOAT)
+	    .withBlend(BlendFunction.LIGHTNING).withCull(false).withDepthWrite(false)
+	    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS).build();
 
-    // ShaderStateShard captures the program eagerly, so the RenderType is built
-    // when the shader is
-    // registered instead of in a static initialiser that would run before it
-    // exists.
+    // The pipeline is only compiled once it has been registered, so the RenderType
+    // is built in that
+    // handler rather than in a static initialiser.
     private static @Nullable RenderType glow;
 
-    public static void register(RegisterShadersEvent event) {
-	event.registerShader(SHADER);
-	glow = RenderType.create("nuclearscience_cherenkov_coolant", DefaultVertexFormat.POSITION_COLOR,
-		VertexFormat.Mode.QUADS, 32 * 4 * 32,
-		RenderType.CompositeState.builder().setShaderState(new RenderStateShard.ShaderStateShard(SHADER))
-			.setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
-			.setCullState(RenderStateShard.NO_CULL).setWriteMaskState(RenderStateShard.COLOR_WRITE)
-			.createCompositeState(false));
+    public static void register(RegisterRenderPipelinesEvent event) {
+	event.registerPipeline(PIPELINE);
+	glow = RenderType.create("nuclearscience_cherenkov_coolant", 32 * 4 * 32, PIPELINE,
+		RenderType.CompositeState.builder().createCompositeState(false));
     }
 
     public static void render(PoseStack matrix, MultiBufferSource buffers, int alpha) {

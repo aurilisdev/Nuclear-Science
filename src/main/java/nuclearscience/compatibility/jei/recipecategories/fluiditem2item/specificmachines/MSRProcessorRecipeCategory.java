@@ -3,7 +3,7 @@ package nuclearscience.compatibility.jei.recipecategories.fluiditem2item.specifi
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.block.subtype.SubtypeNuclearMachine;
@@ -51,7 +51,7 @@ public class MSRProcessorRecipeCategory extends FluidItem2ItemRecipeCategory<MSR
     public static ItemStack INPUT_MACHINE = new ItemStack(
 	    NuclearScienceBlocks.BLOCKS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.msrfuelpreprocessor));
 
-    public static final RecipeType<MSRFuelPreProcessorRecipe> RECIPE_TYPE = RecipeType.create(NuclearScience.ID,
+    public static final IRecipeType<MSRFuelPreProcessorRecipe> RECIPE_TYPE = IRecipeType.create(NuclearScience.ID,
 	    MSRFuelPreProcessorRecipe.RECIPE_GROUP, MSRFuelPreProcessorRecipe.class);
 
     public MSRProcessorRecipeCategory(IGuiHelper guiHelper) {

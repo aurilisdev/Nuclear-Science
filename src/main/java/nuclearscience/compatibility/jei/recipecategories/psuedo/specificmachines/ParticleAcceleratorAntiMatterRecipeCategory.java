@@ -8,7 +8,7 @@ import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.ty
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.AirItem;
 import net.minecraft.world.item.Item;
@@ -60,7 +60,7 @@ public class ParticleAcceleratorAntiMatterRecipeCategory extends AbstractRecipeC
 
     public static final String RECIPE_GROUP = "particalacceleratorantimatter";
 
-    public static final RecipeType<PsuedoItem2ItemRecipe> RECIPE_TYPE = RecipeType.create(NuclearScience.ID,
+    public static final IRecipeType<PsuedoItem2ItemRecipe> RECIPE_TYPE = IRecipeType.create(NuclearScience.ID,
 	    RECIPE_GROUP, PsuedoItem2ItemRecipe.class);
 
     public ParticleAcceleratorAntiMatterRecipeCategory(IGuiHelper guiHelper) {

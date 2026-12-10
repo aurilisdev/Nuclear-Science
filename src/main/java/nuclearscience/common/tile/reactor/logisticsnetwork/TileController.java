@@ -97,7 +97,7 @@ public class TileController extends GenericTileLogisticsMember implements ITicka
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	relativeBack = Direction.values()[compound.getInt("relativeback")];
+	relativeBack = Direction.values()[compound.getIntOr("relativeback", 0)];
     }
 
     public boolean isActive() {

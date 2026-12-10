@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.tags.NuclearScienceTags;
 import nuclearscience.common.tile.reactor.fission.TileFissionReactorCore;
@@ -50,7 +51,7 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 
     @Override
     public void render(TileFissionReactorCore tile, float partialTicks, PoseStack matrix, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	matrix.pushPose();
 	ComponentInventory inv = tile.requireComponent(IComponentType.Inventory);
 	if (!inv.areInputsEmpty()) {

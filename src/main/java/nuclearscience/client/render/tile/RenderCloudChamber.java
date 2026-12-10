@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.TileCloudChamber;
 import voltaic.Voltaic;
 import voltaic.client.render.AbstractTileRenderer;
@@ -21,7 +22,7 @@ public class RenderCloudChamber extends AbstractTileRenderer<TileCloudChamber> {
 
     @Override
     public void render(TileCloudChamber tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	ClientLevel level = level();
 	if (level == null || !tile.active.getValue())
 	    return;

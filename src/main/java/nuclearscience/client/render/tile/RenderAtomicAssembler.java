@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.TileAtomicAssembler;
 import voltaic.client.render.AbstractTileRenderer;
 import voltaic.prefab.tile.components.IComponentType;
@@ -22,7 +23,7 @@ public class RenderAtomicAssembler extends AbstractTileRenderer<TileAtomicAssemb
 
     @Override
     public void render(TileAtomicAssembler tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	ComponentInventory inv = tile.requireComponent(IComponentType.Inventory);
 	ItemStack stack = inv.getItem(6);
 	if (!stack.isEmpty()) {

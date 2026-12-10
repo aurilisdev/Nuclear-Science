@@ -244,7 +244,7 @@ public class TileParticleInjector extends GenericTile {
     @Override
     protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
 	super.loadAdditional(compound, registries);
-	timeSinceSpawn = compound.getInt("timesincespawn");
+	timeSinceSpawn = compound.getIntOr("timesincespawn", 0);
     }
 
     @Override

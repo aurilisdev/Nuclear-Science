@@ -1,7 +1,10 @@
 {
   "variants": {
     "": {
-      "model": "nuclearscience:block/logisticscablebase"
+      "type": "voltaic:voltaiccableloader",
+      "inventory": "nuclearscience:block/pipe/logisticscablebase_side",
+      "none": "nuclearscience:block/pipe/logisticscablebase_none",
+      "wire": "nuclearscience:block/pipe/logisticscablebase_side"
     }
   }
 }
