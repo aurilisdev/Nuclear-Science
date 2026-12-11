@@ -1,6 +1,15 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "nuclearscience:item/thermometermodule"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "nuclearscience:item/thermometermodule"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "nuclearscience:block/thermometermodule_translucent"
+      }
+    ]
   }
 }

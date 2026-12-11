@@ -21,7 +21,7 @@ public class NuclearScienceTagsProvider {
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	NuclearScienceBlockTagsProvider blockProvider = new NuclearScienceBlockTagsProvider(output, lookupProvider);
 	event.addProvider(blockProvider);
-	event.addProvider(new NuclearScienceItemTagsProvider(output, lookupProvider, blockProvider));
+	event.addProvider(new NuclearScienceItemTagsProvider(output, lookupProvider));
 	event.addProvider(new NuclearScienceFluidTagsProvider(output, lookupProvider));
 	event.addProvider(new NuclearScienceGasTagsProvider(output, lookupProvider));
 	event.addProvider(new NuclearScienceDamageTagsProvider(output, lookupProvider));

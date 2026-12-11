@@ -34,6 +34,10 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 
     public NuclearScienceBlockStateProvider(PackOutput output) {
 	super(output, NuclearScience.ID);
+	models.layeredBlockModels("atomicassembler", "chemicalextractor", "cloudchamber", "electromagneticdiode",
+		"fissioninterface", "fissionreactorcore", "fusioninterface", "logisticscontroller",
+		"logisticscontrolleron", "msinterface", "nuclearboiler", "radioactiveprocessor",
+		"radioactiveprocessoron", "supplymodule", "thermometermodule", "thermometermoduleon");
     }
 
     // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must

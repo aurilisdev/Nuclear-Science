@@ -14,7 +14,6 @@ import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.prefab.inventory.container.types.GenericContainerBlockEntity;
 import voltaic.prefab.screen.GenericScreen;
 import voltaic.prefab.screen.component.types.gauges.AbstractScreenComponentGauge;
-import voltaic.prefab.utilities.RenderingUtils;
 import voltaic.prefab.utilities.VoltaicTextUtils;
 import voltaic.prefab.utilities.math.Color;
 
@@ -25,8 +24,8 @@ public class ScreenComponentReactorFuel extends AbstractScreenComponentGauge {
     }
 
     @Override
-    protected void applyColor() {
-	RenderingUtils.setShaderColor(new Color(IClientFluidTypeExtensions.of(Fluids.LAVA).getTintColor()));
+    protected Color applyColor() {
+	return new Color(IClientFluidTypeExtensions.of(Fluids.LAVA).getTintColor());
     }
 
     @Override

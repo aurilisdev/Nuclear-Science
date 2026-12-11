@@ -69,7 +69,7 @@ public class WrapperIOEditor {
 				.withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 		    }
 
-		    graphics.renderComponentTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setComponentTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 
 		}).setIcon(NuclearIconTypes.IOCONFIG));
 

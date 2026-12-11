@@ -1,6 +1,15 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "nuclearscience:item/electromagneticdiode"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "nuclearscience:item/electromagneticdiode"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "nuclearscience:block/electromagneticdiode_translucent"
+      }
+    ]
   }
 }

@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "nuclearscience:block/electromagneticdiode"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/electromagneticdiode"
+        },
+        {
+          "model": "nuclearscience:block/electromagneticdiode_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "nuclearscience:block/electromagneticdiode",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/electromagneticdiode",
+          "y": 270
+        },
+        {
+          "model": "nuclearscience:block/electromagneticdiode_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "nuclearscience:block/electromagneticdiode",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/electromagneticdiode",
+          "y": 90
+        },
+        {
+          "model": "nuclearscience:block/electromagneticdiode_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "nuclearscience:block/electromagneticdiode",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/electromagneticdiode",
+          "y": 180
+        },
+        {
+          "model": "nuclearscience:block/electromagneticdiode_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

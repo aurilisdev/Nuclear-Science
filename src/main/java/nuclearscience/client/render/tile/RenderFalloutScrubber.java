@@ -5,8 +5,8 @@ import java.util.Random;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
@@ -57,7 +57,7 @@ public class RenderFalloutScrubber extends AbstractTileRenderer<TileFalloutScrub
 	RenderingUtils.renderModel(
 		minecraft().getModelManager()
 			.getStandaloneModel(NuclearScienceClientRegister.MODEL_FALLOUTSCRUBBER_FAN),
-		RenderType.solid(), stack, bufferIn, combinedLightIn, combinedOverlayIn);
+		ChunkSectionLayer.SOLID, stack, bufferIn, combinedLightIn, combinedOverlayIn);
 
 	stack.popPose();
 

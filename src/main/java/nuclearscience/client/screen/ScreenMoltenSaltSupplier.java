@@ -32,7 +32,7 @@ public class ScreenMoltenSaltSupplier extends GenericScreen<ContainerMoltenSaltS
 		if (!isHoveredOrFocused())
 		    return;
 		menu.getSafeHost()
-			.ifPresent(supplier -> graphics.renderTooltip(font,
+			.ifPresent(supplier -> graphics.setTooltipForNextFrame(font,
 				NuclearTextUtils.gui("saltsupplier.wastecont", VoltaicTextUtils
 					.ratio(ChatFormatter.formatFluidMilibuckets(supplier.reactorWaste.getValue()),
 						ChatFormatter

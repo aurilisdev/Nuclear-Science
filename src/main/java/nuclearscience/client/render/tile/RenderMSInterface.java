@@ -3,8 +3,8 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
@@ -46,7 +46,7 @@ public class RenderMSInterface extends AbstractTileRenderer<TileMSInterface> {
 
 	RenderingUtils.renderModel(
 		minecraft().getModelManager().getStandaloneModel(NuclearScienceClientRegister.MODEL_MSCONTROLROD_ROD),
-		RenderType.solid(), stack, bufferIn, combinedLightIn, combinedOverlayIn);
+		ChunkSectionLayer.SOLID, stack, bufferIn, combinedLightIn, combinedOverlayIn);
 
 	stack.popPose();
 

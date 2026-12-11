@@ -32,7 +32,7 @@ public class ButtonIO extends ScreenComponentButton<ButtonIO> {
 	    List<FormattedCharSequence> tooltips = new ArrayList<>();
 	    tooltips.add(getLabelFromDir().getVisualOrderText());
 	    tooltips.add(getModeForSide().getVisualOrderText());
-	    graphics.renderTooltip(requireScreen().getFontRenderer(), tooltips, xAxis, yAxis);
+	    graphics.setTooltipForNextFrame(requireScreen().getFontRenderer(), tooltips, xAxis, yAxis);
 	});
 	setOnPress(button -> {
 	    GenericScreen<?> screen = (GenericScreen<?>) requireScreen();

@@ -45,12 +45,12 @@ public class ScreenGasCentrifuge extends GenericMaterialScreen<ContainerGasCentr
 
 	addComponent(new ScreenComponentMultiLabel(0, 0, graphics -> menu.getSafeHost().ifPresent(centrifuge -> {
 	    graphics.drawString(font, Component.literal("U235 " + getIntString(centrifuge.stored235.getValue()) + "%"),
-		    54, 17, 4210752, false);
+		    54, 17, 0xFF404040, false);
 	    graphics.drawString(font, Component.literal("U238 " + getIntString(centrifuge.stored238.getValue()) + "%"),
-		    54, 37, 4210752, false);
+		    54, 37, 0xFF404040, false);
 	    graphics.drawString(font,
-		    Component.literal("DUST " + getIntString(centrifuge.storedWaste.getValue()) + "%"), 54, 58, 4210752,
-		    false);
+		    Component.literal("DUST " + getIntString(centrifuge.storedWaste.getValue()) + "%"), 54, 58,
+		    0xFF404040, false);
 	})));
     }
 

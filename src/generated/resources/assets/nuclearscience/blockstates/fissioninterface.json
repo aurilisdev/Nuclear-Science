@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "nuclearscience:block/fissioninterface"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/fissioninterface"
+        },
+        {
+          "model": "nuclearscience:block/fissioninterface_translucent"
+        }
+      ]
     },
     "facing=north": {
-      "model": "nuclearscience:block/fissioninterface",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/fissioninterface",
+          "y": 270
+        },
+        {
+          "model": "nuclearscience:block/fissioninterface_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south": {
-      "model": "nuclearscience:block/fissioninterface",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/fissioninterface",
+          "y": 90
+        },
+        {
+          "model": "nuclearscience:block/fissioninterface_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west": {
-      "model": "nuclearscience:block/fissioninterface",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/fissioninterface",
+          "y": 180
+        },
+        {
+          "model": "nuclearscience:block/fissioninterface_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

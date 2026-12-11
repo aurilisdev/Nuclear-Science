@@ -64,7 +64,7 @@ public class ScreenParticleInjector extends GenericScreen<ContainerParticleInjec
 			    list.add(NuclearTextUtils.tooltip("particleinjector.gatewaydisabled")
 				    .withStyle(ChatFormatting.RED).getVisualOrderText());
 			}
-			graphics.renderTooltip(getFontRenderer(), list, x, y);
+			graphics.setTooltipForNextFrame(getFontRenderer(), list, x, y);
 		    });
 		}));
 
@@ -111,7 +111,7 @@ public class ScreenParticleInjector extends GenericScreen<ContainerParticleInjec
 							.withStyle(ChatFormatting.GRAY))
 					.withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText());
 
-				graphics.renderTooltip(getFontRenderer(), list, x, y);
+				graphics.setTooltipForNextFrame(getFontRenderer(), list, x, y);
 			    });
 
 			}));

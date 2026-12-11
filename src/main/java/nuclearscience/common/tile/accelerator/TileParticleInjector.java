@@ -4,9 +4,7 @@ import java.util.Random;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -15,6 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import nuclearscience.common.entity.EntityParticle;
 import nuclearscience.common.inventory.container.ContainerParticleInjector;
 import nuclearscience.common.settings.NuclearConfig;
@@ -236,15 +236,15 @@ public class TileParticleInjector extends GenericTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
-	compound.putInt("timesincespawn", timeSinceSpawn);
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	output.putInt("timesincespawn", timeSinceSpawn);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
-	timeSinceSpawn = compound.getIntOr("timesincespawn", 0);
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	timeSinceSpawn = input.getIntOr("timesincespawn", 0);
     }
 
     @Override

@@ -103,7 +103,7 @@ public class WrapperBindInterface {
 				    .withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 			}
 
-			graphics.renderComponentTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+			graphics.setComponentTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 
 		    }).setIcon(NuclearIconTypes.LINK));
 	}
@@ -121,7 +121,7 @@ public class WrapperBindInterface {
 	    tile.interfaceLocation.setValue(gInterface.pos());
 	    tile.interfaceType.setValue(gInterface.type().ordinal());
 
-	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.renderTooltip(screen.getFontRenderer(),
+	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 		NuclearTextUtils.gui("quantumtunnel.enable"), xAxis, yAxis)).setIcon(NuclearIconTypes.ENABLE);
 
 	disable = (ScreenComponentButton<?>) new ScreenComponentButton<>(x + 150, y + 19, 20, 20).setOnPress(but -> {
@@ -131,7 +131,7 @@ public class WrapperBindInterface {
 	    tile.interfaceLocation.setValue(BlockEntityUtils.OUT_OF_REACH);
 	    tile.interfaceType.setValue(GenericTileInterface.InterfaceType.NONE.ordinal());
 
-	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.renderTooltip(screen.getFontRenderer(),
+	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 		NuclearTextUtils.gui("quantumtunnel.disable"), xAxis, yAxis)).setIcon(NuclearIconTypes.DISABLE);
 
 	int butOffX = 10;

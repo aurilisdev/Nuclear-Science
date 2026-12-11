@@ -73,16 +73,16 @@ public class ScreenComponentBoundInterface extends ScreenComponentGeneric {
 	    addY = (font.lineHeight - font.lineHeight * scale) / 2.0F / scale;
 	}
 
-	graphics.pose().pushPose();
+	graphics.pose().pushMatrix();
 
-	graphics.pose().translate(guiWidth + xLocation, guiHeight + yLocation, 0);
+	graphics.pose().translate(guiWidth + xLocation, guiHeight + yLocation);
 
-	graphics.pose().scale(scale, scale, 0);
+	graphics.pose().scale(scale, scale);
 
-	graphics.drawString(font, text.getVisualOrderText(), xOffset / scale, 7.0F / scale + addY,
+	graphics.drawString(font, text.getVisualOrderText(), (int) (xOffset / scale), (int) (7.0F / scale + addY),
 		Color.TEXT_GRAY.color(), false);
 
-	graphics.pose().popPose();
+	graphics.pose().popMatrix();
 
     }
 

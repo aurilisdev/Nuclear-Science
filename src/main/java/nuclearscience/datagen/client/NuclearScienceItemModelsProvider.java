@@ -15,6 +15,7 @@ public class NuclearScienceItemModelsProvider extends BaseItemModelsProvider {
 
     public NuclearScienceItemModelsProvider(PackOutput output) {
 	super(output, NuclearScience.ID);
+	models.layeredBlockModels("fissioninterfaceitem", "msinterfaceitem");
     }
 
     // 1.21.4: BaseModelProvider declares getName() abstract, so every provider must

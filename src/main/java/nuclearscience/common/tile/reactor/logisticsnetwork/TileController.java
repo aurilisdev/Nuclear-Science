@@ -2,10 +2,10 @@ package nuclearscience.common.tile.reactor.logisticsnetwork;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import nuclearscience.common.network.ReactorLogisticsNetwork;
 import nuclearscience.common.tile.reactor.logisticsnetwork.util.GenericTileLogisticsMember;
 import nuclearscience.registers.NuclearScienceSounds;
@@ -89,15 +89,15 @@ public class TileController extends GenericTileLogisticsMember implements ITicka
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
-	compound.putInt("relativeback", relativeBack.ordinal());
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	output.putInt("relativeback", relativeBack.ordinal());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
-	relativeBack = Direction.values()[compound.getIntOr("relativeback", 0)];
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	relativeBack = Direction.values()[input.getIntOr("relativeback", 0)];
     }
 
     public boolean isActive() {

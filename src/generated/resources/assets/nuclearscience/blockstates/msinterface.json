@@ -1,19 +1,54 @@
 {
   "variants": {
     "facing=east": {
-      "model": "nuclearscience:block/msinterface",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/msinterface",
+          "y": 180
+        },
+        {
+          "model": "nuclearscience:block/msinterface_translucent",
+          "y": 180
+        }
+      ]
     },
     "facing=north": {
-      "model": "nuclearscience:block/msinterface",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/msinterface",
+          "y": 90
+        },
+        {
+          "model": "nuclearscience:block/msinterface_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=south": {
-      "model": "nuclearscience:block/msinterface",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/msinterface",
+          "y": 270
+        },
+        {
+          "model": "nuclearscience:block/msinterface_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=west": {
-      "model": "nuclearscience:block/msinterface"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/msinterface"
+        },
+        {
+          "model": "nuclearscience:block/msinterface_translucent"
+        }
+      ]
     }
   }
 }

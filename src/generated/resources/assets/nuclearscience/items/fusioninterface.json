@@ -1,6 +1,15 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "nuclearscience:item/fusioninterface"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "nuclearscience:item/fusioninterface"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "nuclearscience:block/fusioninterface_translucent"
+      }
+    ]
   }
 }

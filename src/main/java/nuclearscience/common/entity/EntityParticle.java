@@ -1,12 +1,9 @@
 package nuclearscience.common.entity;
 
-import java.util.Optional;
-
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -21,6 +18,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Level.ExplosionInteraction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.block.states.NuclearScienceBlockStates;
 import nuclearscience.common.block.states.facing.FacingDirection;
@@ -35,7 +34,6 @@ import voltaic.api.radiation.RadiationSystem;
 import voltaic.api.radiation.SimpleRadiationSource;
 import voltaic.common.block.states.VoltaicBlockStates;
 import voltaic.prefab.utilities.BlockEntityUtils;
-import voltaic.prefab.utilities.NBTUtils;
 import voltaic.prefab.utilities.object.Location;
 
 public class EntityParticle extends Entity {
@@ -692,26 +690,33 @@ public class EntityParticle extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound) {
-	Optional<BlockPos> optional = NBTUtils.readBlockPos(compound, "injector");
-	optional.ifPresent(pos -> source = pos);
-	passedThroughGate = compound.getBooleanOr("passedthroughgate", false);
-	ticksAlive = compound.getIntOr("ticksalive", 0);
-	facingDirection = Direction.values()[compound.getIntOr("facing", 0)];
-	switchDirection = Direction.values()[compound.getIntOr("switch", 0)];
-	speed = compound.getFloatOr("speed", 0F);
-	passedThroughSwitch = compound.getBooleanOr("passedthroughswitch", false);
+    protected void readAdditionalSaveData(ValueInput input) {
+	// 1.21.8: Entity persistence moved from CompoundTag to ValueInput/ValueOutput.
+	// The
+	// "injector" entry keeps NBTUtils.writeBlockPos' historical three element int
+	// array, so
+	// particles saved before the upgrade still load.
+	int[] injector = input.getIntArray("injector").filter(data -> data.length == 3).orElse(null);
+	if (injector != null) {
+	    source = new BlockPos(injector[0], injector[1], injector[2]);
+	}
+	passedThroughGate = input.getBooleanOr("passedthroughgate", false);
+	ticksAlive = input.getIntOr("ticksalive", 0);
+	facingDirection = Direction.values()[input.getIntOr("facing", 0)];
+	switchDirection = Direction.values()[input.getIntOr("switch", 0)];
+	speed = input.getFloatOr("speed", 0F);
+	passedThroughSwitch = input.getBooleanOr("passedthroughswitch", false);
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound) {
-	compound.put("injector", NBTUtils.writeBlockPos(source));
-	compound.putBoolean("passedthroughgate", passedThroughGate);
-	compound.putInt("ticksalive", ticksAlive);
-	compound.putInt("facing", facingDirection.ordinal());
-	compound.putFloat("speed", speed);
-	compound.putInt("switch", switchDirection.ordinal());
-	compound.putBoolean("passedthroughswitch", passedThroughSwitch);
+    protected void addAdditionalSaveData(ValueOutput output) {
+	output.putIntArray("injector", new int[] { source.getX(), source.getY(), source.getZ() });
+	output.putBoolean("passedthroughgate", passedThroughGate);
+	output.putInt("ticksalive", ticksAlive);
+	output.putInt("facing", facingDirection.ordinal());
+	output.putFloat("speed", speed);
+	output.putInt("switch", switchDirection.ordinal());
+	output.putBoolean("passedthroughswitch", passedThroughSwitch);
     }
 
     @Override

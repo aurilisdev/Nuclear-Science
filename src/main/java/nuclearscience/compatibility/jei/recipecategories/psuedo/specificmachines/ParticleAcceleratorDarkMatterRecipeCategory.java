@@ -2,7 +2,6 @@ package nuclearscience.compatibility.jei.recipecategories.psuedo.specificmachine
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.function.Function;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
@@ -16,16 +15,11 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.TriState;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.NuclearScienceClientRegister;
@@ -63,11 +57,11 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
 		    SourceFactor.ONE, DestFactor.ZERO))
 	    .build();
 
-    private static final Function<ResourceLocation, RenderType> BLACK_HOLE = Util
-	    .memoize(location -> RenderType.create("nuclearscience_jei_black_hole", 786432, BLACK_HOLE_PIPELINE,
-		    RenderType.CompositeState.builder()
-			    .setTextureState(new RenderStateShard.TextureStateShard(location, TriState.FALSE, false))
-			    .createCompositeState(false)));
+    // 1.21.8: blitSprite takes a RenderPipeline instead of a render type factory,
+    // and GuiGraphics binds the
+    // sprite's own atlas location for the blit. The TextureStateShard wrapper that
+    // used to pin the texture is
+    // therefore redundant - the pipeline alone carries the blend.
 
     public static final ScreenObject ATOM_TOP = new ScreenObject(NuclearJeiTextures.PARTICLEACCELERATOR_DMATOM, 60, 16);
     public static final ScreenObject ATOM_BOTTOM = new ScreenObject(NuclearJeiTextures.PARTICLEACCELERATOR_DMATOM, 55,
@@ -127,18 +121,17 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
     @Override
     public void drawPre(GuiGraphics graphics, PsuedoItem2ItemRecipe recipe) {
 
-	graphics.pose().pushPose();
+	graphics.pose().pushMatrix();
 
 	NuclearJeiTextures texture = NuclearJeiTextures.PARTICLEACCELERATOR_DMBLACKHOLE;
 
 	TextureAtlasSprite blackHole = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 		.apply(NuclearScienceClientRegister.TEXTURE_JEIBLACKHOLE);
 
-	// blitSprite takes a render type factory now; the blend lives in
-	// BLACK_HOLE_PIPELINE above.
-	graphics.blitSprite(BLACK_HOLE, blackHole, 28, 28, texture.textureWidth(), texture.textureHeight());
+	// the blend lives in BLACK_HOLE_PIPELINE above.
+	graphics.blitSprite(BLACK_HOLE_PIPELINE, blackHole, 28, 28, texture.textureWidth(), texture.textureHeight());
 
-	graphics.pose().popPose();
+	graphics.pose().popMatrix();
 
     }
 

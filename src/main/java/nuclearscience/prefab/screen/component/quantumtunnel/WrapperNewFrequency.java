@@ -8,7 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import nuclearscience.api.quantumtunnel.FrequencyType;
 import nuclearscience.client.screen.ScreenQuantumTunnel;
 import nuclearscience.common.packet.type.server.PacketCreateNewFreqeuency;
@@ -79,7 +79,7 @@ public class WrapperNewFrequency {
 				.withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
 		    }
 
-		    graphics.renderComponentTooltip(screen.getFontRenderer(), tooltips, xAxis, yAxis);
+		    graphics.setComponentTooltipForNextFrame(screen.getFontRenderer(), tooltips, xAxis, yAxis);
 
 		}).setIcon(NuclearIconTypes.CREATENEW));
 
@@ -126,7 +126,7 @@ public class WrapperNewFrequency {
 	    } else
 		return;
 
-	    PacketDistributor
+	    ClientPacketDistributor
 		    .sendToServer(new PacketCreateNewFreqeuency(player.getUUID(), nameEditBox.getValue(), type));
 
 	    updateVisibility(false);

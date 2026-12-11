@@ -4,7 +4,7 @@ import javax.annotation.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import nuclearscience.api.quantumtunnel.TunnelFrequency;
 import nuclearscience.client.screen.ScreenQuantumTunnel;
 import nuclearscience.common.packet.type.server.PacketEditFrequency;
@@ -63,7 +63,7 @@ public class WrapperEditFrequency {
 		    tile.frequency.forceDirtyForManager();
 		}
 
-		PacketDistributor.sendToServer(new PacketEditFrequency(player.getUUID(), pCurrFrequency));
+		ClientPacketDistributor.sendToServer(new PacketEditFrequency(player.getUUID(), pCurrFrequency));
 
 	    }
 

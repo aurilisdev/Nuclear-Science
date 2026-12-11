@@ -1,7 +1,15 @@
 {
   "variants": {
     "": {
-      "model": "nuclearscience:block/fusioninterface"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/fusioninterface"
+        },
+        {
+          "model": "nuclearscience:block/fusioninterface_translucent"
+        }
+      ]
     }
   }
 }

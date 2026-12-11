@@ -4,7 +4,6 @@ import javax.annotation.Nullable;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -21,24 +20,14 @@ public final class CherenkovCoolant {
     public static final float RADIUS = 4.5F;
     private static final int SLICES = 32;
 
-    /*
-     * 1.21.5: ShaderProgram and RegisterShadersEvent are gone. A shader is now
-     * referenced by name from a RenderPipeline, and the settings that used to sit
-     * in RenderStateShard - blend function, culling and the write mask - moved into
-     * the pipeline builder. BlendFunction.LIGHTNING is the SRC_ALPHA/ONE pair
-     * LIGHTNING_TRANSPARENCY set up, culling is off as NO_CULL was, and depth
-     * writing stays off because COLOR_WRITE wrote colour only. GameTime must be
-     * declared here: GlProgram fills it from RenderSystem on every draw, but only
-     * for uniforms the pipeline declares. The shader files stay where they are;
-     * ShaderManager compiles every .vsh/.fsh under assets/<namespace>/shaders and
-     * looks a pipeline's shaders up by that id, so
-     * nuclearscience:core/cherenkov_coolant still resolves to the same files.
-     */
-    private static final RenderPipeline PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_SNIPPET)
+    // RenderType binds the vanilla matrices and Globals blocks; GameTime lives in
+    // Globals.
+    private static final RenderPipeline PIPELINE = RenderPipeline
+	    .builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
 	    .withLocation(NuclearScience.rl("pipeline/cherenkov_coolant"))
 	    .withVertexShader(NuclearScience.rl("core/cherenkov_coolant"))
-	    .withFragmentShader(NuclearScience.rl("core/cherenkov_coolant")).withUniform("GameTime", UniformType.FLOAT)
-	    .withBlend(BlendFunction.LIGHTNING).withCull(false).withDepthWrite(false)
+	    .withFragmentShader(NuclearScience.rl("core/cherenkov_coolant")).withBlend(BlendFunction.LIGHTNING)
+	    .withCull(false).withDepthWrite(false)
 	    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS).build();
 
     // The pipeline is only compiled once it has been registered, so the RenderType

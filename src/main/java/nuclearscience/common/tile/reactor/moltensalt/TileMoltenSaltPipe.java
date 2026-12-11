@@ -5,9 +5,9 @@ import java.util.Set;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import nuclearscience.common.block.connect.BlockMoltenSaltPipe;
 import nuclearscience.common.block.subtype.SubtypeMoltenSaltPipe;
 import nuclearscience.common.network.MoltenSaltNetwork;
@@ -38,15 +38,15 @@ public class TileMoltenSaltPipe
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.saveAdditional(compound, registries);
-	compound.putInt("ord", getCableType().ordinal());
+    protected void saveAdditional(ValueOutput output) {
+	super.saveAdditional(output);
+	output.putInt("ord", getCableType().ordinal());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	super.loadAdditional(compound, registries);
-	pipe = SubtypeMoltenSaltPipe.values()[compound.getIntOr("ord", 0)];
+    protected void loadAdditional(ValueInput input) {
+	super.loadAdditional(input);
+	pipe = SubtypeMoltenSaltPipe.values()[input.getIntOr("ord", 0)];
     }
 
     @Override

@@ -63,8 +63,8 @@ public class ScreenMSReactorCore extends GenericScreen<ContainerMSReactorCore> {
 			titleLabelX + 5, titleLabelY + 24, Color.WHITE.color(), false);
 	    }
 
-	    graphics.drawString(font, NuclearTextUtils.gui("msreactor.warning"), titleLabelX, titleLabelY + 38, 0,
-		    false);
+	    graphics.drawString(font, NuclearTextUtils.gui("msreactor.warning"), titleLabelX, titleLabelY + 38,
+		    0xFF000000, false);
 
 	    if (temperature > TileMSReactorCore.MELTDOWN_TEMPERATURE) {
 		int colour = System.currentTimeMillis() % 1000 < 500 ? WARNING_COLOR.color() : Color.TEXT_GRAY.color();

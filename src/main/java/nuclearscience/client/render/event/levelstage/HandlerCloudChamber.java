@@ -19,7 +19,6 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import nuclearscience.common.tile.TileCloudChamber;
 import voltaic.client.event.AbstractLevelStageHandler;
 
@@ -29,9 +28,16 @@ public class HandlerCloudChamber extends AbstractLevelStageHandler {
 
     private final HashSet<TileCloudChamber> locations = new HashSet<>();
 
+    /*
+     * 1.21.8: RenderLevelStageEvent.Stage is gone - each render stage is now its
+     * own event subclass, so the stage this handler drew at (AFTER_TRIPWIRE_BLOCKS)
+     * is expressed by NuclearScienceClientEvents subscribing to
+     * RenderLevelStageEvent.AfterTripwireBlocks and invoking only this handler
+     * there. See PORTING_NOTES_1.21.8.md.
+     */
     @Override
-    public boolean shouldRender(RenderLevelStageEvent.Stage stage) {
-	return stage == RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS;
+    public boolean shouldRender() {
+	return true;
     }
 
     @Override

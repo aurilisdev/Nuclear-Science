@@ -11,7 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import nuclearscience.api.quantumtunnel.TunnelFrequency;
 import nuclearscience.client.screen.ScreenQuantumTunnel;
 import nuclearscience.common.packet.type.server.PacketDeleteFrequency;
@@ -79,7 +79,7 @@ public class WrapperQuantumTunnelFrequencies {
 		return;
 	    tile.frequency.setValue(pSelectedFrequency);
 
-	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.renderTooltip(screen.getFontRenderer(),
+	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 		NuclearTextUtils.gui("quantumtunnel.enable"), xAxis, yAxis)).setIcon(NuclearIconTypes.ENABLE);
 
 	disable = (ScreenComponentButton<?>) new ScreenComponentButton<>(x + 150, y + 19, 20, 20).setOnPress(but -> {
@@ -88,7 +88,7 @@ public class WrapperQuantumTunnelFrequencies {
 		return;
 	    tile.frequency.setValue(TunnelFrequency.NO_FREQUENCY);
 
-	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.renderTooltip(screen.getFontRenderer(),
+	}).onTooltip((graphics, button, xAxis, yAxis) -> graphics.setTooltipForNextFrame(screen.getFontRenderer(),
 		NuclearTextUtils.gui("quantumtunnel.disable"), xAxis, yAxis)).setIcon(NuclearIconTypes.DISABLE);
 
 	publicSelector = new ScreenComponentButton<>(x + 16, y + 44, 70, 15).setOnPress(but -> {
@@ -146,8 +146,9 @@ public class WrapperQuantumTunnelFrequencies {
 			screen.slider.setVisible(false);
 			updateVisibility(false);
 
-		    }).onTooltip((graphics, button, xAxis, yAxis) -> graphics.renderTooltip(screen.getFontRenderer(),
-			    NuclearTextUtils.gui("quantumtunnel.edit"), xAxis, yAxis))
+		    })
+		    .onTooltip((graphics, button, xAxis, yAxis) -> graphics.setTooltipForNextFrame(
+			    screen.getFontRenderer(), NuclearTextUtils.gui("quantumtunnel.edit"), xAxis, yAxis))
 		    .setIcon(NuclearIconTypes.PENCIL);
 	}
 
@@ -174,10 +175,10 @@ public class WrapperQuantumTunnelFrequencies {
 			if (tile.frequency.getValue().equals(frequency)) {
 			    tile.frequency.setValue(TunnelFrequency.NO_FREQUENCY);
 			}
-			PacketDistributor.sendToServer(new PacketDeleteFrequency(player.getUUID(), frequency));
+			ClientPacketDistributor.sendToServer(new PacketDeleteFrequency(player.getUUID(), frequency));
 		    })
-		    .onTooltip((graphics, button, xAxis, yAxis) -> graphics.renderTooltip(screen.getFontRenderer(),
-			    NuclearTextUtils.gui("quantumtunnel.delete"), xAxis, yAxis))
+		    .onTooltip((graphics, button, xAxis, yAxis) -> graphics.setTooltipForNextFrame(
+			    screen.getFontRenderer(), NuclearTextUtils.gui("quantumtunnel.delete"), xAxis, yAxis))
 		    .setIcon(NuclearIconTypes.DELETE);
 	}
 

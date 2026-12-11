@@ -1,0 +1,165 @@
+{
+  "render_type": "minecraft:translucent",
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "nuclearscience:block/model/nuclearboiler",
+    "0": "nuclearscience:block/model/nuclearboiler",
+    "particle": "voltaic:block/steelcasing"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        8,
+        8.5
+      ],
+      "to": [
+        10,
+        12,
+        11.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.375,
+            4.625,
+            3.875,
+            5.125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.875,
+            4.25,
+            3.375,
+            3.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3.375,
+            4.625,
+            3.875,
+            5.125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.875,
+            4.25,
+            3.375,
+            3.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3.875,
+            4.125,
+            3.375,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.875,
+            4.125,
+            3.375,
+            3.75
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        8,
+        4.5
+      ],
+      "to": [
+        10,
+        12,
+        7.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.375,
+            4.625,
+            3.875,
+            5.125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            3.875,
+            4.25,
+            3.375,
+            3.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3.375,
+            4.625,
+            3.875,
+            5.125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.875,
+            4.25,
+            3.375,
+            3.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3.875,
+            4.125,
+            3.375,
+            3.75
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.875,
+            4.125,
+            3.375,
+            3.75
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

@@ -1,34 +1,104 @@
 {
   "variants": {
     "facing=east,lit=false": {
-      "model": "nuclearscience:block/radioactiveprocessor"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessor"
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessor_translucent"
+        }
+      ]
     },
     "facing=east,lit=true": {
-      "model": "nuclearscience:block/radioactiveprocessoron"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron"
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron_translucent"
+        }
+      ]
     },
     "facing=north,lit=false": {
-      "model": "nuclearscience:block/radioactiveprocessor",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessor",
+          "y": 270
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessor_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=north,lit=true": {
-      "model": "nuclearscience:block/radioactiveprocessoron",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron",
+          "y": 270
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south,lit=false": {
-      "model": "nuclearscience:block/radioactiveprocessor",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessor",
+          "y": 90
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessor_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=south,lit=true": {
-      "model": "nuclearscience:block/radioactiveprocessoron",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron",
+          "y": 90
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west,lit=false": {
-      "model": "nuclearscience:block/radioactiveprocessor",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessor",
+          "y": 180
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessor_translucent",
+          "y": 180
+        }
+      ]
     },
     "facing=west,lit=true": {
-      "model": "nuclearscience:block/radioactiveprocessoron",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron",
+          "y": 180
+        },
+        {
+          "model": "nuclearscience:block/radioactiveprocessoron_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

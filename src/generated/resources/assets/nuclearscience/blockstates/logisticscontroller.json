@@ -1,34 +1,104 @@
 {
   "variants": {
     "facing=east,lit=false": {
-      "model": "nuclearscience:block/logisticscontroller"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontroller"
+        },
+        {
+          "model": "nuclearscience:block/logisticscontroller_translucent"
+        }
+      ]
     },
     "facing=east,lit=true": {
-      "model": "nuclearscience:block/logisticscontrolleron"
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontrolleron"
+        },
+        {
+          "model": "nuclearscience:block/logisticscontrolleron_translucent"
+        }
+      ]
     },
     "facing=north,lit=false": {
-      "model": "nuclearscience:block/logisticscontroller",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontroller",
+          "y": 270
+        },
+        {
+          "model": "nuclearscience:block/logisticscontroller_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=north,lit=true": {
-      "model": "nuclearscience:block/logisticscontrolleron",
-      "y": 270
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontrolleron",
+          "y": 270
+        },
+        {
+          "model": "nuclearscience:block/logisticscontrolleron_translucent",
+          "y": 270
+        }
+      ]
     },
     "facing=south,lit=false": {
-      "model": "nuclearscience:block/logisticscontroller",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontroller",
+          "y": 90
+        },
+        {
+          "model": "nuclearscience:block/logisticscontroller_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=south,lit=true": {
-      "model": "nuclearscience:block/logisticscontrolleron",
-      "y": 90
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontrolleron",
+          "y": 90
+        },
+        {
+          "model": "nuclearscience:block/logisticscontrolleron_translucent",
+          "y": 90
+        }
+      ]
     },
     "facing=west,lit=false": {
-      "model": "nuclearscience:block/logisticscontroller",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontroller",
+          "y": 180
+        },
+        {
+          "model": "nuclearscience:block/logisticscontroller_translucent",
+          "y": 180
+        }
+      ]
     },
     "facing=west,lit=true": {
-      "model": "nuclearscience:block/logisticscontrolleron",
-      "y": 180
+      "type": "neoforge:composite",
+      "models": [
+        {
+          "model": "nuclearscience:block/logisticscontrolleron",
+          "y": 180
+        },
+        {
+          "model": "nuclearscience:block/logisticscontrolleron_translucent",
+          "y": 180
+        }
+      ]
     }
   }
 }

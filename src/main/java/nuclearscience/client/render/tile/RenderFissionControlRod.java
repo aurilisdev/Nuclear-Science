@@ -3,8 +3,8 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.world.phys.Vec3;
 import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.tile.reactor.TileControlRod;
@@ -30,7 +30,7 @@ public class RenderFissionControlRod extends AbstractTileRenderer<TileControlRod
 	RenderingUtils.renderModel(
 		minecraft().getModelManager()
 			.getStandaloneModel(NuclearScienceClientRegister.MODEL_FISSIONCONTROLROD_ROD),
-		RenderType.solid(), stack, bufferIn, combinedLightIn, combinedOverlayIn);
+		ChunkSectionLayer.SOLID, stack, bufferIn, combinedLightIn, combinedOverlayIn);
 	stack.popPose();
     }
 }

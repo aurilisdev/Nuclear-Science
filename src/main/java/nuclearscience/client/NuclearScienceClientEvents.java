@@ -25,12 +25,28 @@ public class NuclearScienceClientEvents {
 
     }
 
+    /*
+     * 1.21.8: RenderLevelStageEvent became abstract, lost getStage() and Stage, and
+     * every render stage is now its own event subclass. Stage gating therefore
+     * moved from shouldRender(Stage) into per-subclass subscription:
+     * HandlerCloudChamber used to filter on AFTER_TRIPWIRE_BLOCKS, so it is invoked
+     * from that subclass only. Same pattern as Electrodynamics' client events. See
+     * PORTING_NOTES_1.21.8.md.
+     */
     @SubscribeEvent
-    public static void handleRenderEvents(RenderLevelStageEvent event) {
+    public static void handleRenderAfterTripwireBlocks(RenderLevelStageEvent.AfterTripwireBlocks event) {
 	LEVEL_STAGE_RENDER_HANDLERS.forEach(handler -> {
-	    if (handler.shouldRender(event.getStage())) {
+	    if (handler.shouldRender()) {
+		// TODO(1.21.8-open-question): RenderLevelStageEvent.getProjectionMatrix() was
+		// removed in 1.21.8; only
+		// getModelViewMatrix() remains on the event. These handlers draw through the
+		// event PoseStack and do not
+		// consume this matrix, so the substitution is expected to preserve behaviour,
+		// but visual parity is
+		// unverified (a fresh world has no cloud chamber to exercise it). See
+		// PORTING_NOTES_1.21.8.md.
 		handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
-			event.getProjectionMatrix(), Minecraft.getInstance(), event.getRenderTick(),
+			event.getModelViewMatrix(), Minecraft.getInstance(), event.getRenderTick(),
 			event.getPartialTick());
 	    }
 	});

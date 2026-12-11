@@ -1,8 +1,6 @@
 package nuclearscience.common.tile.reactor.fission;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
@@ -14,6 +12,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.Tags;
 import nuclearscience.common.block.BlockIrradiated;
@@ -126,19 +126,19 @@ public class TileMeltedReactor extends GenericTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	compound.putInt("rads", radiation);
-	compound.putInt("initialRads", initialRadiation);
-	compound.putInt("temp", temperature);
+    protected void saveAdditional(ValueOutput output) {
+	output.putInt("rads", radiation);
+	output.putInt("initialRads", initialRadiation);
+	output.putInt("temp", temperature);
 
-	super.saveAdditional(compound, registries);
+	super.saveAdditional(output);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-	initialRadiation = compound.getIntOr("initialRads", 0);
-	radiation = compound.getIntOr("rads", 0);
-	temperature = compound.getIntOr("temp", 0);
-	super.loadAdditional(compound, registries);
+    protected void loadAdditional(ValueInput input) {
+	initialRadiation = input.getIntOr("initialRads", 0);
+	radiation = input.getIntOr("rads", 0);
+	temperature = input.getIntOr("temp", 0);
+	super.loadAdditional(input);
     }
 }

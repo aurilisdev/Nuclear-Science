@@ -1,0 +1,88 @@
+{
+  "render_type": "minecraft:translucent",
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "nuclearscience:block/model/radioactiveprocessor",
+    "0": "nuclearscience:block/model/radioactiveprocessor",
+    "particle": "voltaic:block/steelcasing"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        7,
+        4
+      ],
+      "to": [
+        16,
+        11,
+        12
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          15,
+          8,
+          6
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            15,
+            0.125,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            15.375,
+            1,
+            15.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            0.125,
+            15.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            15.375,
+            1,
+            15.875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            15,
+            0.125,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            0.125,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

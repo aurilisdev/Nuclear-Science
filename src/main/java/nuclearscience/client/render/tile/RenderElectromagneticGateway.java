@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -38,18 +39,31 @@ public class RenderElectromagneticGateway extends AbstractTileRenderer<TileElect
 	TextureAtlasSprite texture = NuclearScienceClientRegister
 		.getSprite(NuclearScienceClientRegister.TEXTURE_GATEWAYLASER);
 
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.TRANSLUCENT), BOX1,
-		COLOR.rFloat(), COLOR.gFloat(), COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(),
-		texture.getU1(), texture.getV1(), combinedLightIn, FACES);
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.TRANSLUCENT), BOX2,
-		COLOR.rFloat(), COLOR.gFloat(), COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(),
-		texture.getU1(), texture.getV1(), combinedLightIn, FACES);
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.TRANSLUCENT), BOX3,
-		COLOR.rFloat(), COLOR.gFloat(), COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(),
-		texture.getU1(), texture.getV1(), combinedLightIn, FACES);
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.TRANSLUCENT), BOX4,
-		COLOR.rFloat(), COLOR.gFloat(), COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(),
-		texture.getU1(), texture.getV1(), combinedLightIn, FACES);
+	// TODO(1.21.8-open-question): RenderType.TRANSLUCENT (terrain pipeline +
+	// mipmapped block sheet +
+	// TRANSLUCENT_TARGET) is gone in 1.21.8 and Sheets has no translucent *block*
+	// sheet any more.
+	// entityTranslucent over the block atlas is what vanilla's own
+	// SkullBlockRenderer uses for a
+	// translucent BER buffer, so it is the nearest blend/depth/lightmap match here
+	// - same decision as
+	// Electrodynamics' RenderElectrolosisChamber. It swaps the terrain pipeline for
+	// the entity one and
+	// drops mipmapping; visual parity unverified. See PORTING_NOTES_1.21.8.md.
+	RenderType laser = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+
+	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(laser), BOX1, COLOR.rFloat(), COLOR.gFloat(),
+		COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(), texture.getV1(),
+		combinedLightIn, FACES);
+	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(laser), BOX2, COLOR.rFloat(), COLOR.gFloat(),
+		COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(), texture.getV1(),
+		combinedLightIn, FACES);
+	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(laser), BOX3, COLOR.rFloat(), COLOR.gFloat(),
+		COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(), texture.getV1(),
+		combinedLightIn, FACES);
+	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(laser), BOX4, COLOR.rFloat(), COLOR.gFloat(),
+		COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(), texture.getV1(),
+		combinedLightIn, FACES);
 
 	matrix.popPose();
 

@@ -57,3 +57,5 @@ runServer.launch
 *.launch
 
 desktop.ini
+
+run/

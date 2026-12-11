@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelBaker;
+import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.guidebook.ModuleNuclearScience;
@@ -91,21 +91,21 @@ public class NuclearScienceClientRegister {
     // registration and for lookup - rebuilding one at the call site silently
     // resolves to nothing.
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_GASCENTRIFUGECENTER = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/gascentrifugecenter"));
+	    () -> NuclearScience.rl("block/gascentrifugecenter").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_TURBINECASING = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/turbinecasing"));
+	    () -> NuclearScience.rl("block/turbinecasing").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_TURBINEROTORLAYER = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/turbinerotorlayer"));
+	    () -> NuclearScience.rl("block/turbinerotorlayer").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FISSIONCONTROLROD_ROD = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/fissioncontrolrodrod"));
+	    () -> NuclearScience.rl("block/fissioncontrolrodrod").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_MSCONTROLROD_ROD = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/mscontrolrodrod"));
+	    () -> NuclearScience.rl("block/mscontrolrodrod").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FALLOUTSCRUBBER_FAN = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/falloutscrubberfan"));
+	    () -> NuclearScience.rl("block/falloutscrubberfan").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_CONTROLRODMODULE_ROD = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/controlrodmodulerod"));
+	    () -> NuclearScience.rl("block/controlrodmodulerod").toString());
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FISSIONINTERFACE_ROD = new StandaloneModelKey<>(
-	    NuclearScience.rl("block/fissioninterfacerods"));
+	    () -> NuclearScience.rl("block/fissioninterfacerods").toString());
 
     public static final ResourceLocation TEXTURE_JEIBLACKHOLE = NuclearScience
 	    .rl("block/custom/particleaccelerator_dmblackhole");
@@ -128,14 +128,22 @@ public class NuclearScienceClientRegister {
 
     @SubscribeEvent
     public static void onModelEvent(RegisterStandalone event) {
-	event.register(MODEL_GASCENTRIFUGECENTER, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_TURBINECASING, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_TURBINEROTORLAYER, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_FISSIONCONTROLROD_ROD, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_MSCONTROLROD_ROD, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_FALLOUTSCRUBBER_FAN, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_CONTROLRODMODULE_ROD, StandaloneModelBaker.simpleModelWrapper());
-	event.register(MODEL_FISSIONINTERFACE_ROD, StandaloneModelBaker.simpleModelWrapper());
+	event.register(MODEL_GASCENTRIFUGECENTER,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/gascentrifugecenter")));
+	event.register(MODEL_TURBINECASING,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/turbinecasing")));
+	event.register(MODEL_TURBINEROTORLAYER,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/turbinerotorlayer")));
+	event.register(MODEL_FISSIONCONTROLROD_ROD,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/fissioncontrolrodrod")));
+	event.register(MODEL_MSCONTROLROD_ROD,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/mscontrolrodrod")));
+	event.register(MODEL_FALLOUTSCRUBBER_FAN,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/falloutscrubberfan")));
+	event.register(MODEL_CONTROLRODMODULE_ROD,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/controlrodmodulerod")));
+	event.register(MODEL_FISSIONINTERFACE_ROD,
+		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/fissioninterfacerods")));
     }
 
     @SubscribeEvent
