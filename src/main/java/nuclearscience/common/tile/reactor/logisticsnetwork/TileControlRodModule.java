@@ -39,7 +39,7 @@ public class TileControlRodModule extends GenericTileInterfaceBound {
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "redstonesignal", 0))
 	    .onChange((prop, oldVal) -> {
 		Level level = this.level;
-		if (level == null || level.isClientSide || prop.getValue() == oldVal)
+		if (level == null || level.isClientSide() || prop.getValue() == oldVal)
 		    return;
 
 		double perc = (double) prop.getValue() / 15.0;
@@ -131,7 +131,7 @@ public class TileControlRodModule extends GenericTileInterfaceBound {
 	    BlockHitResult hit) {
 	if (player.getItemInHand(hand).is(VoltaicItems.ITEM_WRENCH)) {
 	    if (hasComponent(IComponentType.ContainerProvider)) {
-		if (!level.isClientSide) {
+		if (!level.isClientSide()) {
 		    player.openMenu(this.requireComponent(IComponentType.ContainerProvider));
 		    player.awardStat(Stats.INTERACT_WITH_FURNACE);
 		}

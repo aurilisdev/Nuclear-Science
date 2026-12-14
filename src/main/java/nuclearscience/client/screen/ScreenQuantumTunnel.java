@@ -8,6 +8,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
@@ -141,35 +143,35 @@ public class ScreenQuantumTunnel extends GenericScreen<ContainerQuantumTunnel> {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 	if (slider.isVisible()) {
-	    slider.mouseClicked(mouseX, mouseY, button);
+	    slider.mouseClicked(event, doubleClick);
 	}
-	return super.mouseClicked(mouseX, mouseY, button);
+	return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
 	if (slider.isVisible()) {
-	    slider.mouseReleased(mouseX, mouseY, button);
+	    slider.mouseReleased(event);
 	}
-	return super.mouseReleased(mouseX, mouseY, button);
+	return super.mouseReleased(event);
     }
 
     @Override
-    public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
-	InputConstants.Key mouseKey = InputConstants.getKey(pKeyCode, pScanCode);
+    public boolean keyPressed(KeyEvent event) {
+	InputConstants.Key mouseKey = InputConstants.getKey(event);
 	Minecraft minecraft = this.minecraft;
 	if (minecraft != null && minecraft.options.keyInventory.isActiveAndMatches(mouseKey)
 		&& newFrequencyWrapper.nameEditBox.isFocused())
 	    return false;
-	return super.keyPressed(pKeyCode, pScanCode, pModifiers);
+	return super.keyPressed(event);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+    public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
 	if (slider.isVisible())
-	    return slider.mouseDragged(mouseX, mouseY, button, dragX, dragY);
-	return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+	    return slider.mouseDragged(event, dragX, dragY);
+	return super.mouseDragged(event, dragX, dragY);
     }
 }

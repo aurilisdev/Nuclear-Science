@@ -7,7 +7,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -39,8 +39,8 @@ public class TileTeleporter extends GenericTile {
 	    .setUpdateServer();
     public final SingleProperty<Integer> cooldown = property(
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.INTEGER, "cooldown", 0));
-    public final SingleProperty<ResourceLocation> dimension = property(new SingleProperty<>(getPropertyManager(),
-	    PropertyTypes.RESOURCE_LOCATION, "dimension", Level.OVERWORLD.location())).setUpdateServer();
+    public final SingleProperty<Identifier> dimension = property(new SingleProperty<>(getPropertyManager(),
+	    PropertyTypes.RESOURCE_LOCATION, "dimension", Level.OVERWORLD.identifier())).setUpdateServer();
 
     public TileTeleporter(BlockPos pos, BlockState state) {
 	super(NuclearScienceTiles.TILE_TELEPORTER.get(), pos, state);

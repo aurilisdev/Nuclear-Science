@@ -6,14 +6,14 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nuclearscience.api.quantumtunnel.TunnelFrequency;
 import nuclearscience.common.packet.NetworkHandler;
 
 public class PacketEditFrequency implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_EDITFREQUENCY_PACKETID = NetworkHandler.id("packeteditfrequency");
+    public static final Identifier PACKET_EDITFREQUENCY_PACKETID = NetworkHandler.id("packeteditfrequency");
     public static final Type<PacketEditFrequency> TYPE = new Type<>(PACKET_EDITFREQUENCY_PACKETID);
 
     public static final StreamCodec<ByteBuf, PacketEditFrequency> CODEC = new StreamCodec<>() {

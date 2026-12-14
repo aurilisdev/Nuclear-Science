@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -53,11 +53,11 @@ public class NuclearScienceBlocks {
      * 1.21.4: every Block/Item now requires Properties.setId(...) - the key is
      * consumed inside the base constructors, so a missing id throws
      * "Block id not set" at construction time rather than failing to compile.
-     * DeferredRegister's Function<ResourceLocation, ...> overloads hand the
+     * DeferredRegister's Function<Identifier, ...> overloads hand the
      * namespace-prefixed id to the factory for free, which is how every site below
      * gets one.
      */
-    private static ResourceKey<Block> blockId(ResourceLocation id) {
+    private static ResourceKey<Block> blockId(Identifier id) {
 	return ResourceKey.create(Registries.BLOCK, id);
     }
 

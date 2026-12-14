@@ -7,8 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import voltaic.api.fluid.PropertyFluidTank;
 import nuclearscience.common.inventory.container.ContainerFalloutScrubber;
 import nuclearscience.common.settings.NuclearConfig;
 import nuclearscience.common.tags.NuclearScienceTags;
@@ -74,7 +73,7 @@ public class TileFalloutScrubber extends GenericTile {
 
 	ComponentFluidHandlerMulti multi = requireComponent(IComponentType.FluidHandler);
 
-	FluidTank[] tanks = multi.getInputTanks();
+	PropertyFluidTank[] tanks = multi.getInputTanks();
 
 	if (tanks[0].isEmpty() || tanks[0].getFluidAmount() < FLUID_USAGE_PER_TICK || tanks[1].isEmpty()
 		|| tanks[1].getFluidAmount() < FLUID_USAGE_PER_TICK) {
@@ -84,8 +83,8 @@ public class TileFalloutScrubber extends GenericTile {
 	}
 
 	active.setValue(true);
-	tanks[0].drain(FLUID_USAGE_PER_TICK, IFluidHandler.FluidAction.EXECUTE);
-	tanks[1].drain(FLUID_USAGE_PER_TICK, IFluidHandler.FluidAction.EXECUTE);
+	tanks[0].drain(FLUID_USAGE_PER_TICK, false);
+	tanks[1].drain(FLUID_USAGE_PER_TICK, false);
 	electro.setJoulesStored(
 		electro.getJoulesStored() - NuclearConfig.getInstance().FALLOUT_SCRUBBER_USAGE_PER_TICK.get());
 

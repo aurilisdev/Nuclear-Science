@@ -1,6 +1,6 @@
 package nuclearscience.common.packet;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -41,7 +41,7 @@ public class NetworkHandler {
 
     }
 
-    public static ResourceLocation id(String name) {
+    public static Identifier id(String name) {
 	return NuclearScience.rl(name);
     }
 

@@ -7,14 +7,14 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nuclearscience.api.network.reactorlogistics.Interface;
 import nuclearscience.common.packet.NetworkHandler;
 
 public class PacketSetClientInterfaces implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_SETCLIENTINTERFACES_PACKETID = NetworkHandler
+    public static final Identifier PACKET_SETCLIENTINTERFACES_PACKETID = NetworkHandler
 	    .id("packetsetclientinterfaces");
     public static final Type<PacketSetClientInterfaces> TYPE = new Type<>(PACKET_SETCLIENTINTERFACES_PACKETID);
 

@@ -10,7 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -45,7 +45,7 @@ public class AtomicAssemblerBlacklistProvider implements DataProvider {
 	JsonArray json = new JsonArray();
 
 	addItem(Items.AIR, json);
-	addTag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "air")), json); // dummy tag for demonstration
+	addTag(ItemTags.create(Identifier.fromNamespaceAndPath("c", "air")), json); // dummy tag for demonstration
 											  // purposes
 
 	addItem(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.teleporter), json);

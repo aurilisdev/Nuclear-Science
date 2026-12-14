@@ -6,7 +6,7 @@ import java.util.List;
 import electrodynamics.registers.ElectrodynamicsItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -112,17 +112,17 @@ public class NuclearScienceItems {
      * 1.21.4: Item.<init> consumes the registry key from Properties
      * (effectiveDescriptionId / effectiveModel), so every item needs an id or
      * construction throws "Item id not set". DeferredRegister's
-     * Function<ResourceLocation, ...> overloads inject the namespace-prefixed id,
+     * Function<Identifier, ...> overloads inject the namespace-prefixed id,
      * and these helpers put it on the properties. Block items are exempt: Volt's
      * BlockItemVoltaic derives the item id from the block key itself.
      */
-    private static Item.Properties itemProps(ResourceLocation id) {
+    private static Item.Properties itemProps(Identifier id) {
 	return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id));
     }
 
     // ElectricItemProperties' fluent methods are not covariant, so the cast goes
     // round the head.
-    private static ElectricItemProperties electricProps(ResourceLocation id) {
+    private static ElectricItemProperties electricProps(Identifier id) {
 	return (ElectricItemProperties) new ElectricItemProperties().setId(ResourceKey.create(Registries.ITEM, id));
     }
 

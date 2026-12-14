@@ -220,7 +220,7 @@ public class WrapperBindInterface {
 
     // pos for down, neg for up
     public void handleMouseScroll(int dir) {
-	if (Screen.hasControlDown()) {
+	if (Minecraft.getInstance().hasControlDown()) {
 	    dir *= 4;
 	}
 	int lastRowIndex = lastRowCount - 1;

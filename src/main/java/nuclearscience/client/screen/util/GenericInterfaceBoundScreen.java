@@ -1,5 +1,6 @@
 package nuclearscience.client.screen.util;
 
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import nuclearscience.common.inventory.container.util.GenericInterfaceBoundContainer;
@@ -58,26 +59,26 @@ public abstract class GenericInterfaceBoundScreen<T extends GenericInterfaceBoun
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 	if (binderSlider.isVisible()) {
-	    binderSlider.mouseClicked(mouseX, mouseY, button);
+	    binderSlider.mouseClicked(event, doubleClick);
 	}
-	return super.mouseClicked(mouseX, mouseY, button);
+	return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
 	if (binderSlider.isVisible()) {
-	    binderSlider.mouseReleased(mouseX, mouseY, button);
+	    binderSlider.mouseReleased(event);
 	}
-	return super.mouseReleased(mouseX, mouseY, button);
+	return super.mouseReleased(event);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+    public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
 	if (binderSlider.isVisible())
-	    return binderSlider.mouseDragged(mouseX, mouseY, button, dragX, dragY);
-	return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+	    return binderSlider.mouseDragged(event, dragX, dragY);
+	return super.mouseDragged(event, dragX, dragY);
     }
 
 }

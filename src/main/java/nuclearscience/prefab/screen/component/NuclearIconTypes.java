@@ -1,6 +1,6 @@
 package nuclearscience.prefab.screen.component;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import nuclearscience.NuclearScience;
 import voltaic.api.screen.ITexture;
 
@@ -26,10 +26,10 @@ public enum NuclearIconTypes implements ITexture {
     private final int textHeight;
     private final int imgWidth;
     private final int imgHeight;
-    private final ResourceLocation loc;
+    private final Identifier loc;
 
     private NuclearIconTypes(int textU, int textV, int textWidth, int textHeight, int imgWidth, int imgHeight,
-	    ResourceLocation loc) {
+	    Identifier loc) {
 	this.textU = textU;
 	this.textV = textV;
 	this.textWidth = textWidth;
@@ -40,7 +40,7 @@ public enum NuclearIconTypes implements ITexture {
     }
 
     @Override
-    public ResourceLocation getLocation() {
+    public Identifier getLocation() {
 	return loc;
     }
 

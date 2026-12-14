@@ -9,7 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
@@ -34,7 +34,7 @@ public class ItemFrequencyCard extends ItemVoltaic {
 	Level level = context.getLevel();
 	Player player = context.getPlayer();
 
-	if (level.isClientSide || player == null)
+	if (level.isClientSide() || player == null)
 	    return super.onItemUseFirst(stack, context);
 
 	if (player.isShiftKeyDown()) {
@@ -42,7 +42,7 @@ public class ItemFrequencyCard extends ItemVoltaic {
 	    stack.remove(VoltaicDataComponentTypes.BLOCK_POS);
 	} else {
 	    stack.set(VoltaicDataComponentTypes.BLOCK_POS, context.getClickedPos().above());
-	    stack.set(VoltaicDataComponentTypes.RESOURCE_LOCATION, level.dimension().location());
+	    stack.set(VoltaicDataComponentTypes.RESOURCE_LOCATION, level.dimension().identifier());
 	}
 
 	return InteractionResult.SUCCESS;
@@ -54,12 +54,12 @@ public class ItemFrequencyCard extends ItemVoltaic {
 	    Consumer<Component> tooltips, TooltipFlag tooltipFlag) {
 	super.appendHoverText(stack, context, display, tooltips, tooltipFlag);
 	BlockPos pos = stack.get(VoltaicDataComponentTypes.BLOCK_POS);
-	ResourceLocation location = stack.get(VoltaicDataComponentTypes.RESOURCE_LOCATION);
+	Identifier location = stack.get(VoltaicDataComponentTypes.RESOURCE_LOCATION);
 	if (location != null && pos != null) {
 	    ResourceKey<Level> world = ResourceKey.create(Registries.DIMENSION, location);
 
 	    MutableComponent worldKey = ElectroTextUtils.dimensionExists(world) ? ElectroTextUtils.dimension(world)
-		    : Component.literal(world.location().getPath());
+		    : Component.literal(world.identifier().getPath());
 
 	    tooltips.accept(NuclearTextUtils.tooltip("frequencycard.linked", worldKey.append(pos.toShortString())));
 	} else {

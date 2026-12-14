@@ -6,7 +6,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import nuclearscience.NuclearScience;
@@ -23,7 +23,7 @@ import voltaic.prefab.screen.component.types.wrapper.WrapperInventoryIO;
 import voltaic.prefab.screen.component.utils.AbstractScreenComponentInfo;
 
 public class ScreenFissionReactorCore extends GenericScreen<ContainerFissionReactorCore> {
-    public static final ResourceLocation SCREEN_BACKGROUND = NuclearScience.rl("textures/gui/fissionreactor.png");
+    public static final Identifier SCREEN_BACKGROUND = NuclearScience.rl("textures/gui/fissionreactor.png");
 
     public ScreenFissionReactorCore(ContainerFissionReactorCore container, Inventory playerInventory, Component title) {
 	super(container, playerInventory, title);

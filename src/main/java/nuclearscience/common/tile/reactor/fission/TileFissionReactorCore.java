@@ -275,7 +275,7 @@ public class TileFissionReactorCore extends GenericTile {
 		for (int k = 0; k < STEAM_GEN_DIAMETER; k++) {
 		    boolean isReactor2d = i - STEAM_GEN_DIAMETER / 2 == 0 && k - STEAM_GEN_DIAMETER / 2 == 0;
 		    if (isReactor2d && j == 0) {
-			if (!level.isClientSide
+			if (!level.isClientSide()
 				&& level.random.nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_CALC * 20.0
 					* STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
 			    if (level.getBlockState(worldPosition).hasProperty(BlockStateProperties.WATERLOGGED)) {
@@ -303,7 +303,7 @@ public class TileFissionReactorCore extends GenericTile {
 			continue;
 		    }
 
-		    if (!level.isClientSide) {
+		    if (!level.isClientSide()) {
 			ISteamReceiver turbine = cachedReceivers[i][j][k];
 			if (turbine != null) {
 			    if (turbine.isStillValid()) {
@@ -330,7 +330,7 @@ public class TileFissionReactorCore extends GenericTile {
 				cachedReceivers[i][j][k] = null;
 			    }
 			}
-		    } else if (level.isClientSide
+		    } else if (level.isClientSide()
 			    && level.random.nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_ACTUAL * 3)) {
 			double offsetFX = offsetX
 				+ level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);

@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -20,10 +20,10 @@ import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.guidebook.ModuleNuclearScience;
+import nuclearscience.client.model.SimpleModelStandalone;
 import nuclearscience.client.particle.smoke.ParticleSmoke;
 import nuclearscience.client.render.entity.RenderParticle;
 import nuclearscience.client.render.tile.CherenkovCoolant;
@@ -107,13 +107,13 @@ public class NuclearScienceClientRegister {
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FISSIONINTERFACE_ROD = new StandaloneModelKey<>(
 	    () -> NuclearScience.rl("block/fissioninterfacerods").toString());
 
-    public static final ResourceLocation TEXTURE_JEIBLACKHOLE = NuclearScience
+    public static final Identifier TEXTURE_JEIBLACKHOLE = NuclearScience
 	    .rl("block/custom/particleaccelerator_dmblackhole");
-    public static final ResourceLocation TEXTURE_FUELCELL = NuclearScience.rl("block/custom/fuelcell");
-    public static final ResourceLocation TEXTURE_GATEWAYLASER = NuclearScience.rl("block/custom/gatewaylaser");
+    public static final Identifier TEXTURE_FUELCELL = NuclearScience.rl("block/custom/fuelcell");
+    public static final Identifier TEXTURE_GATEWAYLASER = NuclearScience.rl("block/custom/gatewaylaser");
 
-    private static final HashMap<ResourceLocation, TextureAtlasSprite> CACHED_TEXTUREATLASSPRITES = new HashMap<>();
-    private static final List<ResourceLocation> CUSTOM_TEXTURES = List.of(TEXTURE_FUELCELL, TEXTURE_GATEWAYLASER);
+    private static final HashMap<Identifier, TextureAtlasSprite> CACHED_TEXTUREATLASSPRITES = new HashMap<>();
+    private static final List<Identifier> CUSTOM_TEXTURES = List.of(TEXTURE_FUELCELL, TEXTURE_GATEWAYLASER);
 
     public static void setup() {
 
@@ -129,21 +129,21 @@ public class NuclearScienceClientRegister {
     @SubscribeEvent
     public static void onModelEvent(RegisterStandalone event) {
 	event.register(MODEL_GASCENTRIFUGECENTER,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/gascentrifugecenter")));
+		new SimpleModelStandalone(NuclearScience.rl("block/gascentrifugecenter")));
 	event.register(MODEL_TURBINECASING,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/turbinecasing")));
+		new SimpleModelStandalone(NuclearScience.rl("block/turbinecasing")));
 	event.register(MODEL_TURBINEROTORLAYER,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/turbinerotorlayer")));
+		new SimpleModelStandalone(NuclearScience.rl("block/turbinerotorlayer")));
 	event.register(MODEL_FISSIONCONTROLROD_ROD,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/fissioncontrolrodrod")));
+		new SimpleModelStandalone(NuclearScience.rl("block/fissioncontrolrodrod")));
 	event.register(MODEL_MSCONTROLROD_ROD,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/mscontrolrodrod")));
+		new SimpleModelStandalone(NuclearScience.rl("block/mscontrolrodrod")));
 	event.register(MODEL_FALLOUTSCRUBBER_FAN,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/falloutscrubberfan")));
+		new SimpleModelStandalone(NuclearScience.rl("block/falloutscrubberfan")));
 	event.register(MODEL_CONTROLRODMODULE_ROD,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/controlrodmodulerod")));
+		new SimpleModelStandalone(NuclearScience.rl("block/controlrodmodulerod")));
 	event.register(MODEL_FISSIONINTERFACE_ROD,
-		SimpleUnbakedStandaloneModel.simpleModelWrapper(NuclearScience.rl("block/fissioninterfacerods")));
+		new SimpleModelStandalone(NuclearScience.rl("block/fissioninterfacerods")));
     }
 
     @SubscribeEvent
@@ -214,8 +214,8 @@ public class NuclearScienceClientRegister {
 	// needed.
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ((ItemHazmatArmor) stack.getItem()).getHazmatArmorTexture();
 	    }
 	}, NuclearScienceItems.ITEM_HAZMATHELMET, NuclearScienceItems.ITEM_HAZMATPLATE,
@@ -223,8 +223,8 @@ public class NuclearScienceClientRegister {
 
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public ResourceLocation getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
-		    EquipmentClientInfo.Layer layer, ResourceLocation _default) {
+	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ((ItemHazmatArmor) stack.getItem()).getHazmatArmorTexture();
 	    }
 	}, NuclearScienceItems.ITEM_REINFORCEDHAZMATHELMET, NuclearScienceItems.ITEM_REINFORCEDHAZMATPLATE,
@@ -246,13 +246,13 @@ public class NuclearScienceClientRegister {
     public static void cacheCustomTextureAtlases(TextureAtlasStitchedEvent event) {
 	if (event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) {
 	    CACHED_TEXTUREATLASSPRITES.clear();
-	    for (ResourceLocation loc : CUSTOM_TEXTURES) {
+	    for (Identifier loc : CUSTOM_TEXTURES) {
 		NuclearScienceClientRegister.CACHED_TEXTUREATLASSPRITES.put(loc, event.getAtlas().getSprite(loc));
 	    }
 	}
     }
 
-    public static TextureAtlasSprite getSprite(ResourceLocation sprite) {
+    public static TextureAtlasSprite getSprite(Identifier sprite) {
 	return CACHED_TEXTUREATLASSPRITES.getOrDefault(sprite, VoltaicClientRegister.whiteSprite());
     }
 

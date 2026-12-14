@@ -2,7 +2,7 @@ package nuclearscience.common.recipe.categories.item2item;
 
 import java.util.List;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -19,7 +19,7 @@ import voltaic.common.recipe.recipeutils.ProbableItem;
 public class FissionReactorRecipe extends Item2ItemRecipe {
 
     public static final String RECIPE_GROUP = "fission_reactor_recipe";
-    public static final ResourceLocation RECIPE_ID = NuclearScience.rl(RECIPE_GROUP);
+    public static final Identifier RECIPE_ID = NuclearScience.rl(RECIPE_GROUP);
 
     public FissionReactorRecipe(String group, List<CountableIngredient> inputs, ItemStack output, double experience,
 	    int ticks, double usagePerTick, List<ProbableItem> itemBiproducts, List<ProbableFluid> fluidBiproducts,

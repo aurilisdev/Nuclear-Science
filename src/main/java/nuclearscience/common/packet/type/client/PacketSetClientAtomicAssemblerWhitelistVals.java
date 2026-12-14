@@ -5,7 +5,7 @@ import java.util.HashSet;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -13,7 +13,7 @@ import nuclearscience.common.packet.NetworkHandler;
 
 public class PacketSetClientAtomicAssemblerWhitelistVals implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_SETCLIENTATOMICASSEMBLERBLACKLISTVALS_PACKETID = NetworkHandler
+    public static final Identifier PACKET_SETCLIENTATOMICASSEMBLERBLACKLISTVALS_PACKETID = NetworkHandler
 	    .id("packetsetclientatomicassemblerwhitelistvals");
     public static final CustomPacketPayload.Type<PacketSetClientAtomicAssemblerWhitelistVals> TYPE = new CustomPacketPayload.Type<>(
 	    PACKET_SETCLIENTATOMICASSEMBLERBLACKLISTVALS_PACKETID);

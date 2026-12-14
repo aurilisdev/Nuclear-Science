@@ -5,7 +5,9 @@ import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.tags.FluidTags;
@@ -96,7 +98,7 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 
 	TextureAtlasSprite texture = NuclearScienceClientRegister
 		.getSprite(NuclearScienceClientRegister.TEXTURE_FUELCELL);
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.SOLID), TRITIUM_CELL,
+	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), TRITIUM_CELL,
 		color.rFloat(), color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(),
 		texture.getU1(), texture.getV1(), combinedLightIn, FACES);
 
@@ -126,7 +128,7 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 	default:
 	    break;
 	}
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.SOLID), box, color.rFloat(),
+	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), box, color.rFloat(),
 		color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(),
 		texture.getV1(), combinedLightIn, FACES);
 

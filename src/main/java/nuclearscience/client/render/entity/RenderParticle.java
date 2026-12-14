@@ -2,10 +2,13 @@ package nuclearscience.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import nuclearscience.common.entity.EntityParticle;
 import voltaic.prefab.utilities.RenderingUtils;
 
@@ -39,9 +42,13 @@ public class RenderParticle extends EntityRenderer<EntityParticle, EntityRenderS
 	return false;
     }
 
+    // MC 1.21.11 replaced EntityRenderer#render with submit(...); the collector carries the render
+    // state, so the multi buffer source comes from Minecraft's render buffers (as other 1.21.11 entity
+    // renderers do) and super.submit keeps vanilla's leash and name-tag handling
     @Override
-    public void render(EntityRenderState state, PoseStack matrixStackIn, MultiBufferSource bufferIn,
-	    int packedLightIn) {
+    public void submit(EntityRenderState state, PoseStack matrixStackIn, SubmitNodeCollector collector,
+	    CameraRenderState camera) {
+	super.submit(state, matrixStackIn, collector, camera);
 	matrixStackIn.pushPose();
 	float perc = (500 - System.currentTimeMillis() % 1000) / 500.0F;
 	float scale;
@@ -54,7 +61,8 @@ public class RenderParticle extends EntityRenderer<EntityParticle, EntityRenderS
 	    scale = MIN_SCALE + DELTA_SCALE * perc;
 	}
 	matrixStackIn.scale(scale, scale, scale);
-	RenderingUtils.renderStar(matrixStackIn, bufferIn, state.ageInTicks, 60, 1, 1, 1, 0.3f, true);
+	MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+	RenderingUtils.renderStar(matrixStackIn, buffers, state.ageInTicks, 60, 1, 1, 1, 0.3f, true);
 	matrixStackIn.popPose();
     }
 

@@ -2,7 +2,7 @@ package nuclearscience.common.recipe.categories.fluiditem2item;
 
 import java.util.List;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -20,7 +20,7 @@ import voltaic.common.recipe.recipeutils.ProbableItem;
 public class ChemicalExtractorRecipe extends FluidItem2ItemRecipe {
 
     public static final String RECIPE_GROUP = "chemical_extractor_recipe";
-    public static final ResourceLocation RECIPE_ID = NuclearScience.rl(RECIPE_GROUP);
+    public static final Identifier RECIPE_ID = NuclearScience.rl(RECIPE_GROUP);
 
     public ChemicalExtractorRecipe(String group, List<CountableIngredient> itemInputs,
 	    List<FluidIngredient> fluidInputs, ItemStack itemOutput, double experience, int ticks, double usagePerTick,

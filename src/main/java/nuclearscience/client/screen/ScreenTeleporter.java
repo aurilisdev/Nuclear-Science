@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -42,7 +42,7 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
 		    ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, tile.dimension.getValue());
 		    if (ElectroTextUtils.dimensionExists(dimension))
 			return ElectroTextUtils.dimension(dimension);
-		    return Component.literal(dimension.location().getPath());
+		    return Component.literal(dimension.identifier().getPath());
 		}).orElse(Component.empty())));
 
 	addComponent(new ScreenComponentSimpleLabel(30, 33, 10, Color.TEXT_GRAY, NuclearTextUtils.gui("teleporter.x")));
@@ -65,7 +65,7 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
 		    if (input.isEmpty() || pos == null)
 			return;
 		    tile.destination.setValue(pos);
-		    ResourceLocation dimension = input.get(VoltaicDataComponentTypes.RESOURCE_LOCATION);
+		    Identifier dimension = input.get(VoltaicDataComponentTypes.RESOURCE_LOCATION);
 		    if (dimension != null) {
 			tile.dimension.setValue(dimension);
 		    }
@@ -74,7 +74,7 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
 	addComponent(new ScreenComponentButton<>(30, 100, 120, 20)
 		.setOnPress(button -> container.getSafeHost().ifPresent(tile -> {
 		    tile.destination.setValue(tile.getBlockPos());
-		    tile.dimension.setValue(Level.OVERWORLD.location());
+		    tile.dimension.setValue(Level.OVERWORLD.identifier());
 		    xBox.setValue("" + tile.destination.getValue().getX());
 		    yBox.setValue("" + tile.destination.getValue().getY());
 		    zBox.setValue("" + tile.destination.getValue().getZ());

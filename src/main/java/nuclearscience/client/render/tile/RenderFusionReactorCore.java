@@ -62,8 +62,12 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 
 	Camera camera = minecraft().getEntityRenderDispatcher().camera;
 
-	matrixStackIn.mulPose(new Quaternionf().rotationYXZ((float) Math.toRadians(camera.getYRot()),
-		(float) Math.toRadians(-camera.getXRot()), 0.0F));
+	// MC 1.21.11 removed Camera#getYRot/getXRot; the camera's rotation quaternion is the direct
+	// replacement for this hand-built billboard orientation (rotationYXZ(yaw, -pitch, 0)).
+	// TODO(1.21.11-open-question): confirm billboard facing parity in-game - camera.rotation() should be
+	// equivalent to the old manual construction, but its exact sign convention could not be verified
+	// against a live gate-passed reference.
+	matrixStackIn.mulPose(camera.rotation());
 
 	Matrix4f matrix4f = matrixStackIn.last().pose();
 

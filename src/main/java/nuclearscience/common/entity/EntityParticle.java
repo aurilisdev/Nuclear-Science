@@ -87,7 +87,7 @@ public class EntityParticle extends Entity {
 
 	source = ownerPos;
 
-	if (worldIn.isClientSide) {
+	if (worldIn.isClientSide()) {
 
 	    setViewScale(4);
 
@@ -568,7 +568,7 @@ public class EntityParticle extends Entity {
 	 * 
 	 * 
 	 * 
-	 * BlockEntity tile = level().getBlockEntity(source); if (!level().isClientSide)
+	 * BlockEntity tile = level().getBlockEntity(source); if (!level().isClientSide())
 	 * { if (!(tile instanceof TileParticleInjector)) {
 	 * remove(RemovalReason.DISCARDED); return; } ((TileParticleInjector)
 	 * tile).addParticle(this); if (direction == null) { direction = Direction.UP; }
@@ -578,7 +578,7 @@ public class EntityParticle extends Entity {
 	 * 1, 2, true, 0, blockPosition(), false)); if (direction != null && direction
 	 * != Direction.UP) { int checks = (int) (Math.ceil(speed) * 2); float
 	 * localSpeed = speed / checks; for (int i = 0; i < checks; i++) { if
-	 * (!level().isClientSide) { TileParticleInjector injector =
+	 * (!level().isClientSide()) { TileParticleInjector injector =
 	 * (TileParticleInjector) tile; injector.handleCollision(); } else {
 	 * level().addParticle(new DustParticleOptions(new Vector3f(1, 1, 1), 5),
 	 * getX(), getY(), getZ(), 0, 0, 0); } BlockPos next = blockPosition();
@@ -611,7 +611,7 @@ public class EntityParticle extends Entity {
 	 * removeAfterChangingDimensions(); break; } for (Direction dir : directions) {
 	 * switchte.lastDirection = dir; direction = dir; setPos(positionNow.getX() +
 	 * 0.5, positionNow.getY() + 0.5, positionNow.getZ() + 0.5); } } } } if
-	 * (!level().isClientSide) { BlockPos getPos = blockPosition(); BlockState
+	 * (!level().isClientSide()) { BlockPos getPos = blockPosition(); BlockState
 	 * nextState = level().getBlockState(getPos); if (nextState.getBlock() ==
 	 * Blocks.AIR || nextState.getBlock() ==
 	 * NuclearScienceBlocks.BLOCK_ELECTROMAGNETICSWITCH.get()) { int amount = 0; for

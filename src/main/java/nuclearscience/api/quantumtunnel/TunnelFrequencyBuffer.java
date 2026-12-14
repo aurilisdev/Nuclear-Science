@@ -134,7 +134,7 @@ public class TunnelFrequencyBuffer {
 
     }
 
-    public FluidStack receiveFluid(IFluidHandler.FluidAction action, FluidStack addition) {
+    public FluidStack receiveFluid(boolean execute, FluidStack addition) {
 
 	if (addition.isEmpty())
 	    return FluidStack.EMPTY;
@@ -147,7 +147,7 @@ public class TunnelFrequencyBuffer {
 		check = addition.copyWithAmount(MAX_FLUID_CAP);
 	    }
 
-	    if (action == IFluidHandler.FluidAction.EXECUTE) {
+	    if (execute) {
 
 		fluidBuffer = check.copy();
 	    }
@@ -159,21 +159,21 @@ public class TunnelFrequencyBuffer {
 
 	int accepted = Math.min(MAX_FLUID_CAP - fluidBuffer.getAmount(), addition.getAmount());
 
-	if (action == IFluidHandler.FluidAction.EXECUTE) {
+	if (execute) {
 	    fluidBuffer.grow(accepted);
 	}
 
 	return addition.copyWithAmount(accepted);
     }
 
-    public FluidStack extractFluid(IFluidHandler.FluidAction action, FluidStack extract) {
+    public FluidStack extractFluid(boolean execute, FluidStack extract) {
 
 	if (fluidBuffer.isEmpty() || extract.isEmpty() || !FluidStack.isSameFluidSameComponents(fluidBuffer, extract))
 	    return FluidStack.EMPTY;
 
 	int taken = Math.min(extract.getAmount(), fluidBuffer.getAmount());
 	FluidStack returned = fluidBuffer.copyWithAmount(taken);
-	if (action == IFluidHandler.FluidAction.EXECUTE) {
+	if (execute) {
 	    if (taken >= fluidBuffer.getAmount()) {
 		fluidBuffer = FluidStack.EMPTY;
 	    } else {

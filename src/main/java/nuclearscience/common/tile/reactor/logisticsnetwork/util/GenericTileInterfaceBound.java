@@ -32,7 +32,7 @@ public abstract class GenericTileInterfaceBound extends GenericTileLogisticsMemb
 	    new SingleProperty<>(getPropertyManager(), PropertyTypes.BOOLEAN, "islinked", false))
 	    .onChange((prop, old) -> {
 		Level level = this.level;
-		if (level == null || level.isClientSide)
+		if (level == null || level.isClientSide())
 		    return;
 
 		if (BlockEntityUtils.isLit(this) ^ prop.getValue()) {
@@ -44,7 +44,7 @@ public abstract class GenericTileInterfaceBound extends GenericTileLogisticsMemb
     public final SingleProperty<BlockPos> interfaceLocation = property(new SingleProperty<>(getPropertyManager(),
 	    PropertyTypes.BLOCK_POS, "interfacelocation", BlockEntityUtils.OUT_OF_REACH)).onChange((prop, old) -> {
 		Level level = this.level;
-		if (level == null || level.isClientSide)
+		if (level == null || level.isClientSide())
 		    return;
 
 		onInterfacePropChange(prop, old);

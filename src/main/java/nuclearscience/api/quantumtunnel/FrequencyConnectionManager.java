@@ -49,25 +49,25 @@ public class FrequencyConnectionManager {
     }
 
     public static FluidStack recieveFluid(TunnelFrequency frequency, FluidStack recieve,
-	    IFluidHandler.FluidAction action) {
+	    boolean execute) {
 	ServerLevel level = getOverworld();
 	HashMap<TunnelFrequency, TunnelFrequencyBuffer> map = level.getData(NuclearScienceAttachmentTypes.TUNNEL_MAP);
 	if (!map.containsKey(frequency)) {
 	    map.put(frequency, new TunnelFrequencyBuffer());
 	}
-	FluidStack accepted = map.get(frequency).receiveFluid(action, recieve);
+	FluidStack accepted = map.get(frequency).receiveFluid(execute, recieve);
 	level.setData(NuclearScienceAttachmentTypes.TUNNEL_MAP, map);
 	return accepted;
     }
 
     public static FluidStack extractFluid(TunnelFrequency frequency, FluidStack extract,
-	    IFluidHandler.FluidAction action) {
+	    boolean execute) {
 	ServerLevel level = getOverworld();
 	HashMap<TunnelFrequency, TunnelFrequencyBuffer> map = level.getData(NuclearScienceAttachmentTypes.TUNNEL_MAP);
 	if (!map.containsKey(frequency)) {
 	    map.put(frequency, new TunnelFrequencyBuffer());
 	}
-	FluidStack taken = map.get(frequency).extractFluid(action, extract);
+	FluidStack taken = map.get(frequency).extractFluid(execute, extract);
 	level.setData(NuclearScienceAttachmentTypes.TUNNEL_MAP, map);
 	return taken;
     }

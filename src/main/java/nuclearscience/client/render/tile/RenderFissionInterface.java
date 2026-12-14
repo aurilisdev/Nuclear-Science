@@ -3,7 +3,9 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -435,7 +437,7 @@ public class RenderFissionInterface extends AbstractTileRenderer<TileFissionInte
 
     private static void renderBox(PoseStack matrix, AABB box, Color color, TextureAtlasSprite texture,
 	    MultiBufferSource bufferIn, int combinedLightIn, boolean[] faces) {
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderType.SOLID), box, color.rFloat(),
+	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), box, color.rFloat(),
 		color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(),
 		texture.getV1(), combinedLightIn, faces);
     }

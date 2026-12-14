@@ -8,7 +8,6 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import nuclearscience.client.render.event.levelstage.HandlerCloudChamber;
 import nuclearscience.common.inventory.container.ContainerCloudChamber;
 import nuclearscience.common.settings.NuclearConfig;
@@ -95,8 +94,7 @@ public class TileCloudChamber extends GenericTile {
 
 	electro.setJoulesStored(
 		electro.getJoulesStored() - NuclearConfig.getInstance().CLOUD_CHAMBER_ENERGY_USAGE_PER_TICK.get());
-	fluid.drain(NuclearConfig.getInstance().CLOUD_CHAMBER_FLUID_USAGE_PER_TICK.get(),
-		IFluidHandler.FluidAction.EXECUTE);
+	fluid.drain(NuclearConfig.getInstance().CLOUD_CHAMBER_FLUID_USAGE_PER_TICK.get(), false);
 
 	List<BlockPos> sources = RadiationSystem.getRadiationSources(level);
 

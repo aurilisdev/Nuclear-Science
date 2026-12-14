@@ -2,9 +2,9 @@ package nuclearscience.common.item;
 
 import java.util.EnumMap;
 
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -34,7 +34,7 @@ public class ItemHazmatArmor extends ItemVoltaicArmor implements IHazmatSuit {
     private final double radiationProtection;
     private final double radiationStrengthProtection;
 
-    private final ResourceLocation armorTexture;
+    private final Identifier armorTexture;
 
     public ItemHazmatArmor(ArmorMaterial materialIn, ArmorType slot, Properties properties,
 	    Holder<CreativeModeTab> creativeTab, double radiationProtection, double radiationStrengthRating,
@@ -62,7 +62,7 @@ public class ItemHazmatArmor extends ItemVoltaicArmor implements IHazmatSuit {
     // to the renderer through IClientItemExtensions.getArmorTexture, which is bound
     // to
     // these items in NuclearScienceClientRegister.
-    public ResourceLocation getHazmatArmorTexture() {
+    public Identifier getHazmatArmorTexture() {
 	return armorTexture;
     }
 

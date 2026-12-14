@@ -1,0 +1,76 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :compileJava
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\FrequencyConnectionManager.java:52: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    IFluidHandler.FluidAction action) {
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\FrequencyConnectionManager.java:64: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    IFluidHandler.FluidAction action) {
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:137: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+    public FluidStack receiveFluid(IFluidHandler.FluidAction action, FluidStack addition) {
+                                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:150: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    if (action == IFluidHandler.FluidAction.EXECUTE) {
+	                  ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:162: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	if (action == IFluidHandler.FluidAction.EXECUTE) {
+	              ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:169: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+    public FluidStack extractFluid(IFluidHandler.FluidAction action, FluidStack extract) {
+                                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:176: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	if (action == IFluidHandler.FluidAction.EXECUTE) {
+	              ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:185: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+				IFluidHandler.FluidAction.EXECUTE);
+				^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:246: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+    public IEnergyStorage getFECapability(@Nullable Direction side) {
+           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:505: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+		    IFluidHandler.FluidAction.EXECUTE).getAmount();
+		    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:518: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+		    IFluidHandler.FluidAction.EXECUTE).getAmount();
+		    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:677: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+    private class FEHandler implements IEnergyStorage {
+                                       ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:717: Warnung: [removal] canReceive() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public boolean canReceive() {
+	               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:712: Warnung: [removal] canExtract() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public boolean canExtract() {
+	               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:707: Warnung: [removal] getMaxEnergyStored() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int getMaxEnergyStored() {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:702: Warnung: [removal] getEnergyStored() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int getEnergyStored() {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:694: Warnung: [removal] extractEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int extractEnergy(int toExtract, boolean simulate) {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:686: Warnung: [removal] receiveEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int receiveEnergy(int toReceive, boolean simulate) {
+	           ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+18 Warnungen
+
+[Incubating] Problems report is available at: file:///C:/Users/Bruker/Desktop/Modding%201.21/Nuclear-Science/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 10s
+2 actionable tasks: 1 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

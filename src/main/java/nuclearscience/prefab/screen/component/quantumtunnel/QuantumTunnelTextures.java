@@ -1,6 +1,6 @@
 package nuclearscience.prefab.screen.component.quantumtunnel;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import nuclearscience.NuclearScience;
 import voltaic.api.screen.ITexture;
 
@@ -15,10 +15,10 @@ public enum QuantumTunnelTextures implements ITexture {
     private final int textureV;
     private final int imageWidth;
     private final int imageHeight;
-    private final ResourceLocation loc;
+    private final Identifier loc;
 
     private QuantumTunnelTextures(int textureWidth, int textureHeight, int textureU, int textureV, int imageWidth,
-	    int imageHeight, ResourceLocation loc) {
+	    int imageHeight, Identifier loc) {
 	this.textureWidth = textureWidth;
 	this.textureHeight = textureHeight;
 	this.textureU = textureU;
@@ -29,7 +29,7 @@ public enum QuantumTunnelTextures implements ITexture {
     }
 
     @Override
-    public ResourceLocation getLocation() {
+    public Identifier getLocation() {
 	return loc;
     }
 

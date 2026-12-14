@@ -2,7 +2,7 @@ package nuclearscience.common.recipe.categories.fluiditem2gas;
 
 import java.util.List;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -20,7 +20,7 @@ import voltaic.common.recipe.recipeutils.ProbableItem;
 public class NuclearBoilerRecipe extends FluidItem2GasRecipe {
 
     public static final String RECIPE_GROUP = "nuclear_boiler_recipe";
-    public static final ResourceLocation RECIPE_ID = NuclearScience.rl(RECIPE_GROUP);
+    public static final Identifier RECIPE_ID = NuclearScience.rl(RECIPE_GROUP);
 
     public NuclearBoilerRecipe(String group, List<CountableIngredient> inputItems, List<FluidIngredient> inputFluids,
 	    GasStack outputGas, double experience, int ticks, double usagePerTick, List<ProbableItem> itemBiproducts,

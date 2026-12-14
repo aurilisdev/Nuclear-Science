@@ -3,7 +3,7 @@ package nuclearscience.common.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -19,8 +19,10 @@ import voltaic.registers.VoltaicCapabilities;
 
 public class BlockRadioactiveAir extends AirBlock {
 
-    public BlockRadioactiveAir(ResourceLocation id) {
-	super(Properties.ofFullCopy(Blocks.AIR).noCollission().air().randomTicks()
+    public BlockRadioactiveAir(Identifier id) {
+	// MC 1.21.9 removed Properties#noCollission(); this extends AirBlock and copies
+	// Blocks.AIR, so it is already non-colliding.
+	super(Properties.ofFullCopy(Blocks.AIR).air().randomTicks()
 		.setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
@@ -33,8 +35,8 @@ public class BlockRadioactiveAir extends AirBlock {
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
-	    InsideBlockEffectApplier applier) {
-	if (level.getLevelData().getGameTime() % 10 == 0 && !level.isClientSide
+	    InsideBlockEffectApplier applier, boolean blockOverlap) {
+	if (level.getLevelData().getGameTime() % 10 == 0 && !level.isClientSide()
 		&& entity instanceof LivingEntity living) {
 	    IRadiationRecipient cap = living.getCapability(VoltaicCapabilities.CAPABILITY_RADIATIONRECIPIENT);
 	    if (cap == null)

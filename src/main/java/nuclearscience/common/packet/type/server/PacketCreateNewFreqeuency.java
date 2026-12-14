@@ -7,14 +7,14 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nuclearscience.api.quantumtunnel.FrequencyType;
 import nuclearscience.common.packet.NetworkHandler;
 
 public class PacketCreateNewFreqeuency implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_CREATENEWFREQUENCY_PACKETID = NetworkHandler
+    public static final Identifier PACKET_CREATENEWFREQUENCY_PACKETID = NetworkHandler
 	    .id("packetcreatenewfrequency");
     public static final Type<PacketCreateNewFreqeuency> TYPE = new Type<>(PACKET_CREATENEWFREQUENCY_PACKETID);
 

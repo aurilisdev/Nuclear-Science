@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -37,7 +37,7 @@ public class ScreenComponentReactorFuel extends AbstractScreenComponentGauge {
     }
 
     @Override
-    protected ResourceLocation getTexture() {
+    protected Identifier getTexture() {
 	return IClientFluidTypeExtensions.of(Fluids.LAVA).getStillTexture();
     }
 

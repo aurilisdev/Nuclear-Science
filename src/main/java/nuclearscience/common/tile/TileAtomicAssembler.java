@@ -6,6 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import nuclearscience.common.inventory.container.ContainerAtomicAssembler;
 import nuclearscience.common.reloadlistener.AtomicAssemblerBlacklistRegister;
 import nuclearscience.common.reloadlistener.AtomicAssemblerWhitelistRegister;
@@ -133,7 +134,7 @@ public class TileAtomicAssembler extends GenericTile {
 	if (AtomicAssemblerBlacklistRegister.INSTANCE.isBlacklisted(stack.getItem())
 		|| stack.has(DataComponents.CONTAINER)
 		|| ItemUtils.testItems(stack.getItem(), NuclearScienceItems.ITEM_CELLDARKMATTER.get())
-			&& stack.getCapability(Capabilities.ItemHandler.ITEM) != null)
+			&& !stack.isEmpty() && ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM) != null)
 	    return false;
 
 	return true;

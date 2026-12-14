@@ -3,7 +3,8 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -50,7 +51,7 @@ public class RenderElectromagneticGateway extends AbstractTileRenderer<TileElect
 	// Electrodynamics' RenderElectrolosisChamber. It swaps the terrain pipeline for
 	// the entity one and
 	// drops mipmapping; visual parity unverified. See PORTING_NOTES_1.21.8.md.
-	RenderType laser = RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+	RenderType laser = RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
 
 	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(laser), BOX1, COLOR.rFloat(), COLOR.gFloat(),
 		COLOR.bFloat(), COLOR.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(), texture.getV1(),

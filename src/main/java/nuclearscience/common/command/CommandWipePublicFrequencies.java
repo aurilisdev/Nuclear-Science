@@ -12,7 +12,7 @@ public class CommandWipePublicFrequencies {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 
-	dispatcher.register(Commands.literal(NuclearScience.ID).requires(source -> source.hasPermission(3))
+	dispatcher.register(Commands.literal(NuclearScience.ID).requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
 		.then(Commands.literal("wipepublicfrequencies").executes(source -> {
 
 		    TunnelFrequencyManager.wipePublicFrequencies();

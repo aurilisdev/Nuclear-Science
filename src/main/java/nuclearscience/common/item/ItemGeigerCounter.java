@@ -39,7 +39,7 @@ public class ItemGeigerCounter extends ItemElectric {
     public void inventoryTick(ItemStack stack, ServerLevel worldIn, Entity entityIn, @Nullable EquipmentSlot slot) {
 	super.inventoryTick(stack, worldIn, entityIn, slot);
 
-	if (worldIn.isClientSide)
+	if (worldIn.isClientSide())
 	    return;
 
 	if (entityIn instanceof Player player) {

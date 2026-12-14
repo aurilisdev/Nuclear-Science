@@ -2,7 +2,6 @@ package nuclearscience.client.render.tile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.BlockItem;
@@ -37,8 +36,10 @@ public class RenderAtomicAssembler extends AbstractTileRenderer<TileAtomicAssemb
 		poseStack.scale(0.3f, 0.3f, 0.3f);
 		poseStack.translate(0, -0.5, 0);
 	    }
-	    Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, combinedLightIn,
-		    combinedOverlayIn, poseStack, bufferIn, tile.getLevel(), 0);
+	    // MC 1.21.9+ deleted ItemRenderer#renderStatic; the inherited AbstractTileRenderer#renderItem
+	    // resolves the stack into an immutable render state and submits it through the recorded source
+	    renderItem(stack, ItemDisplayContext.NONE, combinedLightIn, combinedOverlayIn, poseStack, bufferIn,
+		    tile.getLevel(), 0);
 	    poseStack.popPose();
 	}
     }

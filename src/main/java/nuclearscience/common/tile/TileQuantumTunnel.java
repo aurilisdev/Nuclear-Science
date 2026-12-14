@@ -15,10 +15,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import nuclearscience.api.quantumtunnel.FrequencyConnectionManager;
 import nuclearscience.api.quantumtunnel.TunnelFrequency;
 import nuclearscience.api.quantumtunnel.TunnelFrequencyBuffer;
@@ -126,7 +129,7 @@ public class TileQuantumTunnel extends GenericTile {
 	    if (tile == null)
 		return;
 
-	    IItemHandler itemCap = level.getCapability(Capabilities.ItemHandler.BLOCK, tile.getBlockPos(),
+	    ResourceHandler<ItemResource> itemCap = level.getCapability(Capabilities.Item.BLOCK, tile.getBlockPos(),
 		    tile.getBlockState(), tile, relative.getOpposite());
 
 	    if (itemCap != null) {
@@ -134,11 +137,19 @@ public class TileQuantumTunnel extends GenericTile {
 		ItemStack formerBufferedItem = bufferedItem.copy();
 
 		if (!bufferedItem.isEmpty()) {
-		    for (int i = 0; i < itemCap.getSlots(); i++) {
+		    // MC 1.21.9+: the block item capability is a ResourceHandler<ItemResource>; insert runs in
+		    // a committed root transaction and reports how much was taken, so the leftover is shrunk
+		    // off the local stack as it moves across slots
+		    ItemResource resource = ItemResource.of(bufferedItem);
+		    for (int i = 0; i < itemCap.size(); i++) {
+			int inserted;
+			try (Transaction transaction = Transaction.openRoot()) {
+			    inserted = itemCap.insert(i, resource, bufferedItem.getCount(), transaction);
+			    transaction.commit();
+			}
+			bufferedItem.shrink(inserted);
 
-			bufferedItem = itemCap.insertItem(i, bufferedItem, false);
-
-			if (bufferedItem.getCount() <= 0) {
+			if (bufferedItem.isEmpty()) {
 			    break;
 			}
 
@@ -151,18 +162,24 @@ public class TileQuantumTunnel extends GenericTile {
 		}
 	    }
 
-	    IFluidHandler fluidCap = level.getCapability(Capabilities.FluidHandler.BLOCK, tile.getBlockPos(),
+	    ResourceHandler<FluidResource> fluidCap = level.getCapability(Capabilities.Fluid.BLOCK, tile.getBlockPos(),
 		    tile.getBlockState(), tile, relative.getOpposite());
 
 	    if (fluidCap != null) {
 		FluidStack bufferedFluid = FrequencyConnectionManager.getBufferedFluid(frequency.getValue()).copy();
 
 		if (!bufferedFluid.isEmpty()) {
-		    int taken = fluidCap.fill(bufferedFluid, IFluidHandler.FluidAction.EXECUTE);
+		    // MC 1.21.9+: the block fluid capability is a ResourceHandler<FluidResource>; fill runs in a
+		    // committed root transaction and reports how much was accepted
+		    FluidResource resource = FluidResource.of(bufferedFluid);
+		    int taken;
+		    try (Transaction transaction = Transaction.openRoot()) {
+			taken = fluidCap.insert(resource, bufferedFluid.getAmount(), transaction);
+			transaction.commit();
+		    }
 		    if (taken > 0) {
 			bufferedFluid.setAmount(taken);
-			FrequencyConnectionManager.extractFluid(frequency.getValue(), bufferedFluid,
-				IFluidHandler.FluidAction.EXECUTE);
+			FrequencyConnectionManager.extractFluid(frequency.getValue(), bufferedFluid, true);
 		    }
 		}
 	    }
@@ -196,14 +213,21 @@ public class TileQuantumTunnel extends GenericTile {
 		}
 	    }
 
-	    IEnergyStorage feCap = level.getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(),
+	    // MC 1.21.9+: the energy capability is now Capabilities.Energy.BLOCK returning an EnergyHandler;
+	    // there is no canReceive probe, so a committed insert reports what was actually accepted
+	    EnergyHandler feCap = level.getCapability(Capabilities.Energy.BLOCK, tile.getBlockPos(),
 		    tile.getBlockState(), tile, relative.getOpposite());
 
-	    if (feCap != null && feCap.canReceive()) {
+	    if (feCap != null) {
 		TransferPack bufferedEnergy = FrequencyConnectionManager.getBufferedEnergy(frequency.getValue());
 		if (bufferedEnergy.getJoules() > 0
 			&& bufferedEnergy.getVoltage() == VoltaicCapabilities.DEFAULT_VOLTAGE) {
-		    int taken = feCap.receiveEnergy((int) bufferedEnergy.getJoules(), false);
+		    int amount = (int) Math.min(Integer.MAX_VALUE, bufferedEnergy.getJoules());
+		    int taken;
+		    try (Transaction transaction = Transaction.openRoot()) {
+			taken = feCap.insert(amount, transaction);
+			transaction.commit();
+		    }
 		    if (taken > 0) {
 			FrequencyConnectionManager.extractEnergy(frequency.getValue(),
 				TransferPack.joulesVoltage(taken, VoltaicCapabilities.DEFAULT_VOLTAGE), false);
@@ -216,7 +240,7 @@ public class TileQuantumTunnel extends GenericTile {
     }
 
     @Nullable
-    public IEnergyStorage getFECapability(@Nullable Direction side) {
+    public EnergyHandler getFECapability(@Nullable Direction side) {
 	if (side == null || frequency.getValue().equals(TunnelFrequency.NO_FREQUENCY))
 	    return null;
 	return feHandlers[side.ordinal()];
@@ -224,7 +248,7 @@ public class TileQuantumTunnel extends GenericTile {
 
     @Override
     @Nullable
-    public IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<ItemResource> getItemHandlerCapability(@Nullable Direction side) {
 	if (side == null || frequency.getValue().equals(TunnelFrequency.NO_FREQUENCY))
 	    return null;
 	return itemHandlers[side.ordinal()];
@@ -232,7 +256,7 @@ public class TileQuantumTunnel extends GenericTile {
 
     @Override
     @Nullable
-    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+    public ResourceHandler<FluidResource> getFluidHandlerCapability(@Nullable Direction side) {
 	if (side == null || frequency.getValue().equals(TunnelFrequency.NO_FREQUENCY))
 	    return null;
 	return fluidHandlers[side.ordinal()];
@@ -361,7 +385,11 @@ public class TileQuantumTunnel extends GenericTile {
 	};
     }
 
-    private class ItemHandler implements IItemHandler {
+    // MC 1.21.9+: the block item capability is a ResourceHandler<ItemResource>; the legacy IItemHandler
+    // surface (getSlots/insertItem/extractItem with an explicit simulate flag) no longer exists. This
+    // single-index proxy routes to the per-frequency buffer exactly as before: receiver sides accept
+    // items, output sides hand out the buffered stack.
+    private class ItemHandler implements ResourceHandler<ItemResource> {
 
 	private final boolean isReciever;
 
@@ -370,47 +398,65 @@ public class TileQuantumTunnel extends GenericTile {
 	}
 
 	@Override
-	public int getSlots() {
+	public int size() {
 	    return 1;
 	}
 
 	@Override
-	public ItemStack getStackInSlot(int slot) {
-	    return FrequencyConnectionManager.getBufferedItem(frequency.getValue());
+	public ItemResource getResource(int index) {
+	    return ItemResource.of(FrequencyConnectionManager.getBufferedItem(frequency.getValue()));
 	}
 
 	@Override
-	public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-	    return isReciever ? FrequencyConnectionManager.recieveItem(frequency.getValue(), stack, simulate) : stack;
+	public long getAmountAsLong(int index) {
+	    return FrequencyConnectionManager.getBufferedItem(frequency.getValue()).getCount();
 	}
 
 	@Override
-	public ItemStack extractItem(int slot, int amount, boolean simulate) {
-	    if (isReciever || slot != 0 || amount <= 0)
-		return ItemStack.EMPTY;
-
-	    ItemStack buffered = FrequencyConnectionManager.getBufferedItem(frequency.getValue()).copy();
-
-	    if (buffered.isEmpty())
-		return ItemStack.EMPTY;
-
-	    buffered.setCount(Math.min(amount, buffered.getCount()));
-
-	    return FrequencyConnectionManager.extractItem(frequency.getValue(), buffered, simulate);
-	}
-
-	@Override
-	public int getSlotLimit(int slot) {
+	public long getCapacityAsLong(int index, ItemResource resource) {
 	    return TunnelFrequencyBuffer.MAX_ITEM_STACK_SIZE;
 	}
 
 	@Override
-	public boolean isItemValid(int slot, @Nullable ItemStack stack) {
+	public boolean isValid(int index, ItemResource resource) {
 	    return true;
+	}
+
+	@Override
+	public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
+	    if (!isReciever || amount <= 0)
+		return 0;
+
+	    ItemStack incoming = resource.toStack(amount);
+	    if (incoming.isEmpty())
+		return 0;
+
+	    // MC 1.21.9+: recieveItem returns the unaccepted remainder, so report how much was taken
+	    ItemStack remainder = FrequencyConnectionManager.recieveItem(frequency.getValue(), incoming, false);
+	    return amount - remainder.getCount();
+	}
+
+	@Override
+	public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+	    if (isReciever || amount <= 0)
+		return 0;
+
+	    ItemStack buffered = FrequencyConnectionManager.getBufferedItem(frequency.getValue()).copy();
+
+	    if (buffered.isEmpty())
+		return 0;
+
+	    ItemStack toTake = buffered.copy();
+	    toTake.setCount(Math.min(amount, buffered.getCount()));
+
+	    return FrequencyConnectionManager.extractItem(frequency.getValue(), toTake, false).getCount();
 	}
     }
 
-    private class FluidHandler implements IFluidHandler {
+    // MC 1.21.9+: the block fluid capability is a ResourceHandler<FluidResource>; the legacy IFluidHandler
+    // surface (getTanks/fill/drain) no longer exists. This single-index proxy routes to the per-frequency
+    // buffer: receiver sides accept fluid, output sides hand it out.
+    private class FluidHandler implements ResourceHandler<FluidResource> {
 
 	private final boolean isReciever;
 
@@ -419,44 +465,52 @@ public class TileQuantumTunnel extends GenericTile {
 	}
 
 	@Override
-	public int getTanks() {
+	public int size() {
 	    return 1;
 	}
 
 	@Override
-	public FluidStack getFluidInTank(int tank) {
-	    return FrequencyConnectionManager.getBufferedFluid(frequency.getValue());
+	public FluidResource getResource(int index) {
+	    return FluidResource.of(FrequencyConnectionManager.getBufferedFluid(frequency.getValue()));
 	}
 
 	@Override
-	public int getTankCapacity(int tank) {
+	public long getAmountAsLong(int index) {
+	    return FrequencyConnectionManager.getBufferedFluid(frequency.getValue()).getAmount();
+	}
+
+	@Override
+	public long getCapacityAsLong(int index, FluidResource resource) {
 	    return TunnelFrequencyBuffer.MAX_FLUID_CAP;
 	}
 
 	@Override
-	public boolean isFluidValid(int tank, FluidStack stack) {
+	public boolean isValid(int index, FluidResource resource) {
 	    return true;
 	}
 
 	@Override
-	public int fill(FluidStack resource, FluidAction action) {
-	    return isReciever
-		    ? FrequencyConnectionManager.recieveFluid(frequency.getValue(), resource, action).getAmount()
-		    : 0;
+	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	    if (!isReciever || amount <= 0)
+		return 0;
+
+	    FluidStack incoming = resource.toStack(amount);
+	    if (incoming.isEmpty())
+		return 0;
+
+	    return FrequencyConnectionManager.recieveFluid(frequency.getValue(), incoming, true).getAmount();
 	}
 
 	@Override
-	public FluidStack drain(FluidStack resource, FluidAction action) {
-	    return isReciever ? FluidStack.EMPTY
-		    : FrequencyConnectionManager.extractFluid(frequency.getValue(), resource, action);
-	}
+	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	    if (isReciever || amount <= 0)
+		return 0;
 
-	@Override
-	public FluidStack drain(int maxDrain, FluidAction action) {
-	    FluidStack buffered = FrequencyConnectionManager.getBufferedFluid(frequency.getValue());
-	    if (buffered.isEmpty())
-		return FluidStack.EMPTY;
-	    return drain(buffered.copyWithAmount(maxDrain), action);
+	    FluidStack toTake = resource.toStack(amount);
+	    if (toTake.isEmpty())
+		return 0;
+
+	    return FrequencyConnectionManager.extractFluid(frequency.getValue(), toTake, true).getAmount();
 	}
     }
 
@@ -615,7 +669,10 @@ public class TileQuantumTunnel extends GenericTile {
 	}
     }
 
-    private class FEHandler implements IEnergyStorage {
+    // MC 1.21.9+ removed IEnergyStorage in favour of the transfer-API EnergyHandler; this handler is not
+    // registered as a block capability (the quantum capacitor routes energy through the electrodynamic
+    // capability), but it is migrated one-for-one so the legacy receive/extract logic is preserved.
+    private class FEHandler implements EnergyHandler {
 
 	private final boolean isReciever;
 
@@ -624,39 +681,31 @@ public class TileQuantumTunnel extends GenericTile {
 	}
 
 	@Override
-	public int receiveEnergy(int toReceive, boolean simulate) {
-	    return isReciever ? (int) FrequencyConnectionManager
-		    .recieveEnergy(frequency.getValue(),
-			    TransferPack.joulesVoltage(toReceive, VoltaicCapabilities.DEFAULT_VOLTAGE), simulate)
-		    .getJoules() : 0;
+	public int insert(int amount, TransactionContext transaction) {
+	    if (!isReciever || amount <= 0)
+		return 0;
+
+	    return (int) FrequencyConnectionManager.recieveEnergy(frequency.getValue(),
+		    TransferPack.joulesVoltage(amount, VoltaicCapabilities.DEFAULT_VOLTAGE), false).getJoules();
 	}
 
 	@Override
-	public int extractEnergy(int toExtract, boolean simulate) {
-	    return isReciever ? 0
-		    : (int) FrequencyConnectionManager.extractEnergy(frequency.getValue(),
-			    TransferPack.joulesVoltage(toExtract, VoltaicCapabilities.DEFAULT_VOLTAGE), simulate)
-			    .getJoules();
+	public int extract(int amount, TransactionContext transaction) {
+	    if (isReciever || amount <= 0)
+		return 0;
+
+	    return (int) FrequencyConnectionManager.extractEnergy(frequency.getValue(),
+		    TransferPack.joulesVoltage(amount, VoltaicCapabilities.DEFAULT_VOLTAGE), false).getJoules();
 	}
 
 	@Override
-	public int getEnergyStored() {
-	    return (int) FrequencyConnectionManager.getBufferedEnergy(frequency.getValue()).getJoules();
+	public long getAmountAsLong() {
+	    return (long) FrequencyConnectionManager.getBufferedEnergy(frequency.getValue()).getJoules();
 	}
 
 	@Override
-	public int getMaxEnergyStored() {
-	    return (int) TunnelFrequencyBuffer.MAX_JOULES_CAP;
-	}
-
-	@Override
-	public boolean canExtract() {
-	    return !isReciever;
-	}
-
-	@Override
-	public boolean canReceive() {
-	    return isReciever;
+	public long getCapacityAsLong() {
+	    return (long) TunnelFrequencyBuffer.MAX_JOULES_CAP;
 	}
     }
 

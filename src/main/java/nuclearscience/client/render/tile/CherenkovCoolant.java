@@ -12,7 +12,8 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import nuclearscience.NuclearScience;
 
@@ -37,8 +38,8 @@ public final class CherenkovCoolant {
 
     public static void register(RegisterRenderPipelinesEvent event) {
 	event.registerPipeline(PIPELINE);
-	glow = RenderType.create("nuclearscience_cherenkov_coolant", 32 * 4 * 32, PIPELINE,
-		RenderType.CompositeState.builder().createCompositeState(false));
+	glow = RenderType.create("nuclearscience_cherenkov_coolant",
+		RenderSetup.builder(PIPELINE).bufferSize(32 * 4 * 32).createRenderSetup());
     }
 
     public static void render(PoseStack matrix, MultiBufferSource buffers, int alpha) {
@@ -48,7 +49,12 @@ public final class CherenkovCoolant {
 
 	matrix.pushPose();
 	matrix.translate(0.5, 0.5, 0.5);
-	matrix.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+	// MC 1.21.11 removed EntityRenderDispatcher#cameraOrientation; the camera's rotation quaternion from
+	// the game renderer is the direct replacement for orienting this billboard toward the viewer.
+	// TODO(1.21.11-open-question): confirm billboard facing parity in-game - no live gate-passed billboard
+	// reference exists in Voltaic/Electrodynamics, so whether this rotation must be conjugated could not
+	// be verified without rendering the coolant volume.
+	matrix.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
 	PoseStack.Pose pose = matrix.last();
 	VertexConsumer out = buffers.getBuffer(lGlow);
 	// Integrate one smooth radial density field. Depth testing clips each sample

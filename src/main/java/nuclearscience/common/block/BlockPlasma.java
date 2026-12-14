@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.BlockGetter;
@@ -27,8 +27,10 @@ import voltaic.prefab.block.GenericEntityBlock;
 
 public class BlockPlasma extends GenericEntityBlock {
 
-    public BlockPlasma(ResourceLocation id) {
-	super(Properties.ofFullCopy(Blocks.NETHER_PORTAL).noCollission().randomTicks().strength(-1.0F)
+    public BlockPlasma(Identifier id) {
+	// MC 1.21.9 removed Properties#noCollission(); the copied NETHER_PORTAL properties are
+	// already non-colliding, so the block stays pass-through as before.
+	super(Properties.ofFullCopy(Blocks.NETHER_PORTAL).randomTicks().strength(-1.0F)
 		.sound(SoundType.GLASS).setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
@@ -44,7 +46,7 @@ public class BlockPlasma extends GenericEntityBlock {
 
     @Override
     public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn,
-	    InsideBlockEffectApplier effectApplier) {
+	    InsideBlockEffectApplier effectApplier, boolean intersects) {
 	entityIn.hurt(entityIn.damageSources().source(NuclearScienceDamageTypes.PLASMA), 99999);
     }
 

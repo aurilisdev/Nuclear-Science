@@ -18,7 +18,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
@@ -125,8 +125,9 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
 
 	NuclearJeiTextures texture = NuclearJeiTextures.PARTICLEACCELERATOR_DMBLACKHOLE;
 
-	TextureAtlasSprite blackHole = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-		.apply(NuclearScienceClientRegister.TEXTURE_JEIBLACKHOLE);
+	// MC 1.21.9 removed Minecraft#getTextureAtlas; the atlas manager replaces it.
+	TextureAtlasSprite blackHole = Minecraft.getInstance().getAtlasManager()
+		.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(NuclearScienceClientRegister.TEXTURE_JEIBLACKHOLE);
 
 	// the blend lives in BLACK_HOLE_PIPELINE above.
 	graphics.blitSprite(BLACK_HOLE_PIPELINE, blackHole, 28, 28, texture.textureWidth(), texture.textureHeight());

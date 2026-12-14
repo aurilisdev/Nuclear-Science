@@ -1,6 +1,6 @@
 package nuclearscience;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
@@ -34,7 +34,7 @@ public final class NuclearScience {
 
     public NuclearScience(IEventBus bus, ModContainer container) {
 	container.registerConfig(ModConfig.Type.COMMON, NuclearConfig.getInstance().SPEC);
-	if (FMLEnvironment.dist == Dist.CLIENT) {
+	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 	}
 	NuclearScienceBlockStates.init();
@@ -66,8 +66,8 @@ public final class NuclearScience {
 	}
     }
 
-    public static final ResourceLocation rl(String path) {
-	return ResourceLocation.fromNamespaceAndPath(NuclearScience.ID, path);
+    public static final Identifier rl(String path) {
+	return Identifier.fromNamespaceAndPath(NuclearScience.ID, path);
     }
 
 }

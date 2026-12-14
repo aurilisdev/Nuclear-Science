@@ -4,7 +4,7 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
@@ -28,7 +28,7 @@ import voltaic.datagen.utils.client.model.ModelFile;
 
 public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 
-    private static final ResourceLocation STEEL_CASING = Voltaic.rl("block/steelcasing");
+    private static final Identifier STEEL_CASING = Voltaic.rl("block/steelcasing");
 
     private static final Direction[] HORIZONTALS = { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST };
 
@@ -317,8 +317,8 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
      * {@code models().cube(name, down, up, north, south, east, west)}; Volt has no
      * equivalent, so Electrodynamics and Nuclear Science each keep a private copy.
      */
-    private ModelFile cube(String name, ResourceLocation down, ResourceLocation up, ResourceLocation north,
-	    ResourceLocation south, ResourceLocation east, ResourceLocation west) {
+    private ModelFile cube(String name, Identifier down, Identifier up, Identifier north,
+	    Identifier south, Identifier east, Identifier west) {
 	return models.withExistingParent(name, models.mcLoc("block/cube"))//
 		.texture("down", down)//
 		.texture("up", up)//
@@ -334,8 +334,8 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
      * {@code <base>_{bottom,top}_{left,right}{,_open}} plus one variant per state
      * with {@code POWERED} excluded.
      */
-    private void doorBlockWithRenderType(DoorBlock block, ResourceLocation bottom, ResourceLocation top,
-	    ResourceLocation renderType) {
+    private void doorBlockWithRenderType(DoorBlock block, Identifier bottom, Identifier top,
+	    Identifier renderType) {
 	String base = key(block).toString();
 
 	ModelFile bottomLeft = doorModel(base + "_bottom_left", "door_bottom_left", bottom, top, renderType);
@@ -378,8 +378,8 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		    }
     }
 
-    private ModelFile doorModel(String name, String parent, ResourceLocation bottom, ResourceLocation top,
-	    ResourceLocation renderType) {
+    private ModelFile doorModel(String name, String parent, Identifier bottom, Identifier top,
+	    Identifier renderType) {
 	return models.withExistingParent(name, models.mcLoc("block/" + parent))//
 		.texture("bottom", bottom)//
 		.texture("top", top)//
@@ -392,8 +392,8 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
      * the orientable variants, whose parents are the vanilla
      * {@code template_orientable_trapdoor_*} templates.
      */
-    private void trapdoorBlockWithRenderType(TrapDoorBlock block, ResourceLocation texture, boolean orientable,
-	    ResourceLocation renderType) {
+    private void trapdoorBlockWithRenderType(TrapDoorBlock block, Identifier texture, boolean orientable,
+	    Identifier renderType) {
 	String base = key(block).toString();
 	String prefix = orientable ? "template_orientable_trapdoor_" : "trapdoor_";
 
@@ -427,7 +427,7 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		}
     }
 
-    private ModelFile trapdoorModel(String name, String parent, ResourceLocation texture, ResourceLocation renderType) {
+    private ModelFile trapdoorModel(String name, String parent, Identifier texture, Identifier renderType) {
 	return models.withExistingParent(name, models.mcLoc("block/" + parent))//
 		.texture("texture", texture)//
 		.renderType(renderType);

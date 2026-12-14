@@ -6,14 +6,14 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import nuclearscience.api.quantumtunnel.TunnelFrequency;
 import nuclearscience.common.packet.NetworkHandler;
 
 public class PacketDeleteFrequency implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_DELETEFREQUENCY_PACKETID = NetworkHandler.id("packetdeletefrequency");
+    public static final Identifier PACKET_DELETEFREQUENCY_PACKETID = NetworkHandler.id("packetdeletefrequency");
     public static final Type<PacketDeleteFrequency> TYPE = new Type<>(PACKET_DELETEFREQUENCY_PACKETID);
 
     public static final StreamCodec<ByteBuf, PacketDeleteFrequency> CODEC = new StreamCodec<>() {

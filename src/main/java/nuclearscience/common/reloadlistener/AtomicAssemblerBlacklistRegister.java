@@ -22,7 +22,7 @@ import com.google.gson.JsonObject;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -61,17 +61,17 @@ public class AtomicAssemblerBlacklistRegister extends SimplePreparableReloadList
     protected JsonObject prepare(ResourceManager manager, ProfilerFiller profiler) {
 	JsonObject blacklistedItems = new JsonObject();
 
-	List<Entry<ResourceLocation, Resource>> resources = new ArrayList<>(
+	List<Entry<Identifier, Resource>> resources = new ArrayList<>(
 		manager.listResources(FOLDER, AtomicAssemblerBlacklistRegister::isJson).entrySet());
 	Collections.reverse(resources);
 	JsonArray combinedArray = new JsonArray();
-	for (Entry<ResourceLocation, Resource> entry : resources) {
-	    ResourceLocation loc = entry.getKey();
+	for (Entry<Identifier, Resource> entry : resources) {
+	    Identifier loc = entry.getKey();
 	    final String namespace = loc.getNamespace();
 	    final String filePath = loc.getPath();
 	    final String dataPath = filePath.substring(FOLDER.length() + 1, filePath.length() - JSON_EXTENSION_LENGTH);
 
-	    final ResourceLocation jsonFile = ResourceLocation.fromNamespaceAndPath(namespace, dataPath);
+	    final Identifier jsonFile = Identifier.fromNamespaceAndPath(namespace, dataPath);
 
 	    Resource resource = entry.getValue();
 	    try (final InputStream inputStream = resource.open();
@@ -97,9 +97,9 @@ public class AtomicAssemblerBlacklistRegister extends SimplePreparableReloadList
 	ArrayList<String> list = GSON.fromJson(json.get(KEY).getAsJsonArray(), ArrayList.class);
 	list.forEach(key -> {
 	    if (key.charAt(0) == '#') {
-		tags.add(ItemTags.create(ResourceLocation.parse(key.substring(1))));
+		tags.add(ItemTags.create(Identifier.parse(key.substring(1))));
 	    } else {
-		BuiltInRegistries.ITEM.get(ResourceLocation.parse(key))
+		BuiltInRegistries.ITEM.get(Identifier.parse(key))
 			.ifPresent(ref -> blacklistedItems.add(ref.value()));
 	    }
 	});
@@ -147,7 +147,7 @@ public class AtomicAssemblerBlacklistRegister extends SimplePreparableReloadList
 	};
     }
 
-    private static boolean isJson(final ResourceLocation filename) {
+    private static boolean isJson(final Identifier filename) {
 	return filename.getPath().contains(FILE_NAME + JSON_EXTENSION);
     }
 }

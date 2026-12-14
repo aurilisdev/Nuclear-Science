@@ -4,19 +4,21 @@ import javax.annotation.Nullable;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
-import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.ParticleResources;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 
-public class ParticleSmoke extends TextureSheetParticle {
+public class ParticleSmoke extends SingleQuadParticle {
     private final SpriteSet sprites;
 
     public ParticleSmoke(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
 	    ParticleOptionSmoke options, SpriteSet set) {
-	super(level, x, y, z, 0.0, 0.0, 0.0);
+	// MC 1.21.9: the sprite-particle base is SingleQuadParticle; its 8-arg super
+	// takes the starting sprite and initial velocities (first() consumes no randomness).
+	super(level, x, y, z, xSpeed, ySpeed, zSpeed, set.first());
 	friction = 0.96F;
 	gravity = options.gravity;
 	speedUpWhenYMotionIsBlocked = true;
@@ -34,8 +36,9 @@ public class ParticleSmoke extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-	return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public Layer getLayer() {
+	// MC 1.21.8 ParticleRenderType.PARTICLE_SHEET_OPAQUE
+	return Layer.OPAQUE;
     }
 
     @Override
@@ -50,7 +53,7 @@ public class ParticleSmoke extends TextureSheetParticle {
     }
 
     public static class Factory implements ParticleProvider<ParticleOptionSmoke>,
-	    ParticleEngine.SpriteParticleRegistration<ParticleOptionSmoke> {
+	    ParticleResources.SpriteParticleRegistration<ParticleOptionSmoke> {
 
 	private final SpriteSet sprites;
 
@@ -60,7 +63,7 @@ public class ParticleSmoke extends TextureSheetParticle {
 
 	@Override
 	public @Nullable Particle createParticle(ParticleOptionSmoke type, ClientLevel level, double x, double y,
-		double z, double xSpeed, double ySpeed, double zSpeed) {
+		double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
 	    return new ParticleSmoke(level, x, y, z, xSpeed, ySpeed, zSpeed, type, sprites);
 	}
 

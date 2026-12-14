@@ -13,10 +13,13 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.TileCloudChamber;
@@ -44,8 +47,9 @@ public class HandlerCloudChamber extends AbstractLevelStageHandler {
     public void render(Camera camera, Frustum frustum, LevelRenderer levelRenderer, PoseStack poseStack,
 	    Matrix4f matrix4f, Minecraft minecraft, int renderTick, DeltaTracker deltaTracker) {
 	MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
-	VertexConsumer builder = buffer.getBuffer(RenderType.LINES);
-	Vec3 camPos = camera.getPosition();
+	VertexConsumer builder = buffer.getBuffer(RenderTypes.LINES);
+	// MC 1.21.9 renamed Camera#getPosition() to Camera#position().
+	Vec3 camPos = camera.position();
 	Iterator<TileCloudChamber> it = locations.iterator();
 	while (it.hasNext()) {
 	    TileCloudChamber chamber = it.next();
@@ -68,7 +72,11 @@ public class HandlerCloudChamber extends AbstractLevelStageHandler {
 		 * 1.21.4: the static line-box helper moved out of LevelRenderer into
 		 * ShapeRenderer.
 		 */
-		ShapeRenderer.renderLineBox(poseStack, builder, outline, 1.0F, 1.0F, 1.0F, 1.0F);
+		// MC 1.21.9 removed ShapeRenderer.renderLineBox; Block.box reproduces the same
+		// edges and the colour/width arguments replace the old float colour.
+		ShapeRenderer.renderShape(poseStack, builder,
+			Block.box(outline.minX, outline.minY, outline.minZ, outline.maxX, outline.maxY, outline.maxZ),
+			0.0, 0.0, 0.0, ARGB.colorFromFloat(1.0F, 1.0F, 1.0F, 1.0F), 1.0F);
 		poseStack.popPose();
 	    });
 	}

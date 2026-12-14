@@ -1,6 +1,6 @@
 package nuclearscience.compatibility.jei.utils;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.NuclearScienceClientRegister;
 import voltaic.api.screen.ITexture;
@@ -35,10 +35,10 @@ public enum NuclearJeiTextures implements ITexture {
     private final int textureV;
     private final int imageWidth;
     private final int imageHeight;
-    private final ResourceLocation loc;
+    private final Identifier loc;
 
     private NuclearJeiTextures(int textureWidth, int textureHeight, int textureU, int textureV, int imageWidth,
-	    int imageHeight, ResourceLocation loc) {
+	    int imageHeight, Identifier loc) {
 
 	this.textureWidth = textureWidth;
 	this.textureHeight = textureHeight;
@@ -50,7 +50,7 @@ public enum NuclearJeiTextures implements ITexture {
     }
 
     @Override
-    public ResourceLocation getLocation() {
+    public Identifier getLocation() {
 	return loc;
     }
 

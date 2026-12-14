@@ -1,0 +1,47 @@
+package nuclearscience.client.model;
+
+import javax.annotation.Nonnull;
+
+import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
+import net.minecraft.client.resources.model.BlockModelRotation;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
+
+/**
+ * Standalone-model unbaker for the plain {@link SimpleModelWrapper} geometry
+ * that Nuclear Science draws on top of tile entities (gas-centrifuge core,
+ * turbine casing and rotor, control-rod rods, ...). This mirrors the equivalent
+ * unbaker in Electrodynamics.
+ *
+ * <p>
+ * MC 1.21.5 removed {@code StandaloneModelBaker}: {@code ModelEvent.RegisterStandalone}
+ * now takes an {@link UnbakedStandaloneModel} that declares its own dependencies
+ * and returns whatever it bakes, mirroring how vanilla bakes block models. Each
+ * model file here is an ordinary (parented) block model with no block-state
+ * variants, so it is baked once with the identity rotation. The {@code
+ * StandaloneModelKey} under which the result is registered and looked up carries
+ * the same id, so identity matching between registration and lookup is preserved.
+ */
+public record SimpleModelStandalone(Identifier modelId) implements UnbakedStandaloneModel<SimpleModelWrapper> {
+
+	@Override
+	public SimpleModelWrapper bake(@Nonnull ModelBaker baker) {
+		// MC 1.21.9+ widens SimpleModelWrapper.bake to return BlockModelPart, with a
+		// missing-model fallback for unsupported atlases. These standalone models are
+		// plain block-texture files that always bake to the wrapper; keeping the
+		// instanceof preserves the StandaloneModelKey<SimpleModelWrapper> typing, and
+		// anything unexpected fails loudly here instead of as a cast error at render
+		// time.
+		BlockModelPart part = SimpleModelWrapper.bake(baker, modelId, BlockModelRotation.IDENTITY);
+		if (part instanceof SimpleModelWrapper wrapper)
+			return wrapper;
+		throw new IllegalStateException("Standalone model " + modelId + " baked to " + part.getClass().getName());
+	}
+
+	@Override
+	public void resolveDependencies(@Nonnull Resolver resolver) {
+		resolver.markDependency(modelId);
+	}
+}

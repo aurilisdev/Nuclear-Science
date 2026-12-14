@@ -4,7 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -12,7 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import voltaic.api.fluid.PropertyFluidTank;
 import nuclearscience.common.tile.TileNuclearBoiler;
 import voltaic.api.gas.GasStack;
 import voltaic.api.gas.GasTank;
@@ -44,9 +45,9 @@ public class RenderNuclearBoiler extends AbstractTileRenderer<TileNuclearBoiler>
 	 * RenderType.entityTranslucentCull were removed; entity translucent on the
 	 * block atlas is the surviving equivalent (same choice as Electrodynamics).
 	 */
-	VertexConsumer builder = buffer.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
+	VertexConsumer builder = buffer.getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
 
-	FluidTank input = tile.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
+	PropertyFluidTank input = tile.<ComponentFluidHandlerMulti>requireComponent(IComponentType.FluidHandler)
 		.getInputTanks()[0];
 
 	if (!input.isEmpty()) {

@@ -1,0 +1,570 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :compileJava
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\FrequencyConnectionManager.java:52: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    IFluidHandler.FluidAction action) {
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\FrequencyConnectionManager.java:64: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    IFluidHandler.FluidAction action) {
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:137: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+    public FluidStack receiveFluid(IFluidHandler.FluidAction action, FluidStack addition) {
+                                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:150: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    if (action == IFluidHandler.FluidAction.EXECUTE) {
+	                  ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:162: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	if (action == IFluidHandler.FluidAction.EXECUTE) {
+	              ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:169: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+    public FluidStack extractFluid(IFluidHandler.FluidAction action, FluidStack extract) {
+                                   ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:176: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	if (action == IFluidHandler.FluidAction.EXECUTE) {
+	              ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:48: Fehler: Symbol nicht gefunden
+		handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
+		                    ^
+  Symbol: Methode getCamera()
+  Ort: Variable event von Typ AfterTripwireBlocks
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:48: Fehler: Symbol nicht gefunden
+		handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
+		                                       ^
+  Symbol: Methode getFrustum()
+  Ort: Variable event von Typ AfterTripwireBlocks
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:49: Fehler: Symbol nicht gefunden
+			event.getModelViewMatrix(), Minecraft.getInstance(), event.getRenderTick(),
+			                                                          ^
+  Symbol: Methode getRenderTick()
+  Ort: Variable event von Typ AfterTripwireBlocks
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:50: Fehler: Symbol nicht gefunden
+			event.getPartialTick());
+			     ^
+  Symbol: Methode getPartialTick()
+  Ort: Variable event von Typ AfterTripwireBlocks
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\entity\RenderParticle.java:42: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\CherenkovCoolant.java:52: Fehler: Symbol nicht gefunden
+	matrix.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+	                                                                  ^
+  Symbol: Methode cameraOrientation()
+  Ort: Klasse EntityRenderDispatcher
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\RenderAtomicAssembler.java:40: Fehler: Symbol nicht gefunden
+	    Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, combinedLightIn,
+	                                             ^
+  Symbol: Methode renderStatic(ItemStack,ItemDisplayContext,int,int,PoseStack,MultiBufferSource,Level,int)
+  Ort: Klasse ItemRenderer
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileAtomicAssembler.java:136: Fehler: Methode für getCapability(ItemCapability<ResourceHandler<ItemResource>,ItemAccess>) nicht geeignet
+			&& stack.getCapability(Capabilities.Item.ITEM) != null)
+			        ^
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+      (Typvariable(n) T#1,C nicht ableitbar
+        (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+    Methode IItemStackExtension.<T#2>getCapability(ItemCapability<T#2,Void>) ist nicht anwendbar
+      (Typvariable(n) T#2 nicht ableitbar
+        (nicht übereinstimmende Argumente; ItemCapability<ResourceHandler<ItemResource>,ItemAccess> kann nicht in ItemCapability<T#2,Void> konvertiert werden))
+  Dabei sind T#1,C,T#2 Typvariablen:
+    T#1 erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+    C erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+    T#2 erweitert Object, deklariert in Methode <T#2>getCapability(ItemCapability<T#2,Void>)
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\RenderFusionReactorCore.java:65: Fehler: Symbol nicht gefunden
+	matrixStackIn.mulPose(new Quaternionf().rotationYXZ((float) Math.toRadians(camera.getYRot()),
+	                                                                                 ^
+  Symbol: Methode getYRot()
+  Ort: Variable camera von Typ Camera
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\RenderFusionReactorCore.java:66: Fehler: Symbol nicht gefunden
+		(float) Math.toRadians(-camera.getXRot()), 0.0F));
+		                              ^
+  Symbol: Methode getXRot()
+  Ort: Variable camera von Typ Camera
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:129: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+	    IItemHandler itemCap = level.getCapability(Capabilities.Item.BLOCK, tile.getBlockPos(),
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:129: Fehler: Inkompatible Typen: Inferenzvariable T hat inkompatible Grenzwerte
+	    IItemHandler itemCap = level.getCapability(Capabilities.Item.BLOCK, tile.getBlockPos(),
+	                                              ^
+    Gleichheits-Constraints: ResourceHandler<ItemResource>
+    Obere Grenzen: IItemHandler,Object
+  Dabei sind T,C Typvariablen:
+    T erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+    C erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:137: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+		    for (int i = 0; i < itemCap.getSlots(); i++) {
+		                               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:139: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+			bufferedItem = itemCap.insertItem(i, bufferedItem, false);
+			                      ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:154: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    IFluidHandler fluidCap = level.getCapability(Capabilities.Fluid.BLOCK, tile.getBlockPos(),
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:154: Fehler: Inkompatible Typen: Inferenzvariable T hat inkompatible Grenzwerte
+	    IFluidHandler fluidCap = level.getCapability(Capabilities.Fluid.BLOCK, tile.getBlockPos(),
+	                                                ^
+    Gleichheits-Constraints: ResourceHandler<FluidResource>
+    Obere Grenzen: IFluidHandler,Object
+  Dabei sind T,C Typvariablen:
+    T erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+    C erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:161: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+		    int taken = fluidCap.fill(bufferedFluid, IFluidHandler.FluidAction.EXECUTE);
+		                                             ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:161: Warnung: [removal] fill(FluidStack,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+		    int taken = fluidCap.fill(bufferedFluid, IFluidHandler.FluidAction.EXECUTE);
+		                        ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:165: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+				IFluidHandler.FluidAction.EXECUTE);
+				^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:199: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+	    IEnergyStorage feCap = level.getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(),
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:199: Fehler: Symbol nicht gefunden
+	    IEnergyStorage feCap = level.getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(),
+	                                                           ^
+  Symbol: Variable EnergyStorage
+  Ort: Klasse Capabilities
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:202: Warnung: [removal] canReceive() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	    if (feCap != null && feCap.canReceive()) {
+	                              ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:206: Warnung: [removal] receiveEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+		    int taken = feCap.receiveEnergy((int) bufferedEnergy.getJoules(), false);
+		                     ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:219: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+    public IEnergyStorage getFECapability(@Nullable Direction side) {
+           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:227: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+    public IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:227: Fehler: getItemHandlerCapability(Direction) in TileQuantumTunnel kann nicht getItemHandlerCapability(Direction) in GenericTile außer Kraft setzen
+    public IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+                        ^
+  Rückgabetyp IItemHandler ist nicht mit ResourceHandler<ItemResource> kompatibel
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:225: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:235: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:235: Fehler: getFluidHandlerCapability(Direction) in TileQuantumTunnel kann nicht getFluidHandlerCapability(Direction) in GenericTile außer Kraft setzen
+    public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+                         ^
+  Rückgabetyp IFluidHandler ist nicht mit ResourceHandler<FluidResource> kompatibel
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:233: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:364: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+    private class ItemHandler implements IItemHandler {
+                                         ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:408: Warnung: [removal] isItemValid(int,ItemStack) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	public boolean isItemValid(int slot, @Nullable ItemStack stack) {
+	               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:403: Warnung: [removal] getSlotLimit(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	public int getSlotLimit(int slot) {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:388: Warnung: [removal] extractItem(int,int,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	public ItemStack extractItem(int slot, int amount, boolean simulate) {
+	                 ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:383: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+	                 ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:378: Warnung: [removal] getStackInSlot(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	public ItemStack getStackInSlot(int slot) {
+	                 ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:373: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+	public int getSlots() {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:413: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+    private class FluidHandler implements IFluidHandler {
+                                          ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:455: Warnung: [removal] drain(int,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	public FluidStack drain(int maxDrain, FluidAction action) {
+	                  ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:449: Warnung: [removal] drain(FluidStack,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	public FluidStack drain(FluidStack resource, FluidAction action) {
+	                  ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:442: Warnung: [removal] fill(FluidStack,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	public int fill(FluidStack resource, FluidAction action) {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:437: Warnung: [removal] isFluidValid(int,FluidStack) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	public boolean isFluidValid(int tank, FluidStack stack) {
+	               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:432: Warnung: [removal] getTankCapacity(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	public int getTankCapacity(int tank) {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:427: Warnung: [removal] getFluidInTank(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	public FluidStack getFluidInTank(int tank) {
+	                  ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:422: Warnung: [removal] getTanks() in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	public int getTanks() {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:618: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+    private class FEHandler implements IEnergyStorage {
+                                       ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:658: Warnung: [removal] canReceive() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public boolean canReceive() {
+	               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:653: Warnung: [removal] canExtract() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public boolean canExtract() {
+	               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:648: Warnung: [removal] getMaxEnergyStored() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int getMaxEnergyStored() {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:643: Warnung: [removal] getEnergyStored() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int getEnergyStored() {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:635: Warnung: [removal] extractEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int extractEnergy(int toExtract, boolean simulate) {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:627: Warnung: [removal] receiveEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+	public int receiveEnergy(int toReceive, boolean simulate) {
+	           ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockPlasma.java:31: Fehler: Symbol nicht gefunden
+	super(Properties.ofFullCopy(Blocks.NETHER_PORTAL).noCollission().randomTicks().strength(-1.0F)
+	                                                 ^
+  Symbol: Methode noCollission()
+  Ort: Klasse Properties
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockPlasma.java:45: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockRadioactiveAir.java:23: Fehler: Symbol nicht gefunden
+	super(Properties.ofFullCopy(Blocks.AIR).noCollission().air().randomTicks()
+	                                       ^
+  Symbol: Methode noCollission()
+  Ort: Klasse Properties
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockRadioactiveAir.java:34: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+    @Override
+    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\command\CommandWipeAllFrequencies.java:15: Fehler: Symbol nicht gefunden
+	dispatcher.register(Commands.literal(NuclearScience.ID).requires(source -> source.hasPermission(4))
+	                                                                                 ^
+  Symbol: Methode hasPermission(int)
+  Ort: Variable source von Typ CommandSourceStack
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\command\CommandWipePublicFrequencies.java:15: Fehler: Symbol nicht gefunden
+	dispatcher.register(Commands.literal(NuclearScience.ID).requires(source -> source.hasPermission(3))
+	                                                                                 ^
+  Symbol: Methode hasPermission(int)
+  Ort: Variable source von Typ CommandSourceStack
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:35: Warnung: [removal] IFluidHandlerItem in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+	    IFluidHandlerItem cap = stack.getCapability(Capabilities.Fluid.ITEM);
+	    ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:35: Fehler: Methode für getCapability(ItemCapability<ResourceHandler<FluidResource>,ItemAccess>) nicht geeignet
+	    IFluidHandlerItem cap = stack.getCapability(Capabilities.Fluid.ITEM);
+	                                 ^
+    Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+      (Typvariable(n) T#1,C nicht ableitbar
+        (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+    Methode IItemStackExtension.<T#2>getCapability(ItemCapability<T#2,Void>) ist nicht anwendbar
+      (Typvariable(n) T#2 nicht ableitbar
+        (nicht übereinstimmende Argumente; ItemCapability<ResourceHandler<FluidResource>,ItemAccess> kann nicht in ItemCapability<T#2,Void> konvertiert werden))
+  Dabei sind T#1,C,T#2 Typvariablen:
+    T#1 erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+    C erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+    T#2 erweitert Object, deklariert in Methode <T#2>getCapability(ItemCapability<T#2,Void>)
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:40: Warnung: [removal] getFluidInTank(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	    FluidStack fluidStack = cap.getFluidInTank(0);
+	                               ^
+C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:50: Warnung: [removal] getTankCapacity(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+	    double radiationMultiplier = (double) fluidStack.getAmount() / (double) cap.getTankCapacity(0);
+	                                                                               ^
+Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+24 Fehler
+45 Warnungen
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/Bruker/Desktop/Modding%201.21/Nuclear-Science/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileAtomicAssembler.java:136: Fehler: Methode für getCapability(ItemCapability<ResourceHandler<ItemResource>,ItemAccess>) nicht geeignet
+  			&& stack.getCapability(Capabilities.Item.ITEM) != null)
+  			        ^
+      Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+        (Typvariable(n) T#1,C nicht ableitbar
+          (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+      Methode IItemStackExtension.<T#2>getCapability(ItemCapability<T#2,Void>) ist nicht anwendbar
+        (Typvariable(n) T#2 nicht ableitbar
+          (nicht übereinstimmende Argumente; ItemCapability<ResourceHandler<ItemResource>,ItemAccess> kann nicht in ItemCapability<T#2,Void> konvertiert werden))
+    Dabei sind T#1,C,T#2 Typvariablen:
+      T#1 erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+      C erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+      T#2 erweitert Object, deklariert in Methode <T#2>getCapability(ItemCapability<T#2,Void>)
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:35: Fehler: Methode für getCapability(ItemCapability<ResourceHandler<FluidResource>,ItemAccess>) nicht geeignet
+  	    IFluidHandlerItem cap = stack.getCapability(Capabilities.Fluid.ITEM);
+  	                                 ^
+      Methode IItemStackExtension.<T#1,C>getCapability(ItemCapability<T#1,C>,C) ist nicht anwendbar
+        (Typvariable(n) T#1,C nicht ableitbar
+          (Liste der tatsächlichen Argumente hat eine andere Länge als die der formalen Argumente))
+      Methode IItemStackExtension.<T#2>getCapability(ItemCapability<T#2,Void>) ist nicht anwendbar
+        (Typvariable(n) T#2 nicht ableitbar
+          (nicht übereinstimmende Argumente; ItemCapability<ResourceHandler<FluidResource>,ItemAccess> kann nicht in ItemCapability<T#2,Void> konvertiert werden))
+    Dabei sind T#1,C,T#2 Typvariablen:
+      T#1 erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+      C erweitert Object, deklariert in Methode <T#1,C>getCapability(ItemCapability<T#1,C>,C)
+      T#2 erweitert Object, deklariert in Methode <T#2>getCapability(ItemCapability<T#2,Void>)
+  Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:deprecation, um Details zu erhalten.
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:227: Fehler: getItemHandlerCapability(Direction) in TileQuantumTunnel kann nicht getItemHandlerCapability(Direction) in GenericTile außer Kraft setzen
+      public IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+                          ^
+    Rückgabetyp IItemHandler ist nicht mit ResourceHandler<ItemResource> kompatibel
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:235: Fehler: getFluidHandlerCapability(Direction) in TileQuantumTunnel kann nicht getFluidHandlerCapability(Direction) in GenericTile außer Kraft setzen
+      public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+                           ^
+    Rückgabetyp IFluidHandler ist nicht mit ResourceHandler<FluidResource> kompatibel
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:129: Fehler: Inkompatible Typen: Inferenzvariable T hat inkompatible Grenzwerte
+  	    IItemHandler itemCap = level.getCapability(Capabilities.Item.BLOCK, tile.getBlockPos(),
+  	                                              ^
+      Gleichheits-Constraints: ResourceHandler<ItemResource>
+      Obere Grenzen: IItemHandler,Object
+    Dabei sind T,C Typvariablen:
+      T erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+      C erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:154: Fehler: Inkompatible Typen: Inferenzvariable T hat inkompatible Grenzwerte
+  	    IFluidHandler fluidCap = level.getCapability(Capabilities.Fluid.BLOCK, tile.getBlockPos(),
+  	                                                ^
+      Gleichheits-Constraints: ResourceHandler<FluidResource>
+      Obere Grenzen: IFluidHandler,Object
+    Dabei sind T,C Typvariablen:
+      T erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+      C erweitert Object, deklariert in Methode <T,C>getCapability(BlockCapability<T,C>,BlockPos,BlockState,BlockEntity,C)
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:199: Fehler: Symbol nicht gefunden
+  	    IEnergyStorage feCap = level.getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(),
+  	                                                           ^
+    Symbol: Variable EnergyStorage
+    Ort: Klasse Capabilities
+  Hinweis: Wiederholen Sie die Kompilierung mit -Xlint:unchecked, um Details zu erhalten.
+  Hinweis: Einige Eingabedateien verwenden oder überschreiben eine veraltete API.
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\entity\RenderParticle.java:42: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:225: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:233: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockPlasma.java:45: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockRadioactiveAir.java:34: Fehler: Methode überschreibt oder implementiert keine Methode aus einem Supertyp
+      @Override
+      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\FrequencyConnectionManager.java:52: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  	    IFluidHandler.FluidAction action) {
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\FrequencyConnectionManager.java:64: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  	    IFluidHandler.FluidAction action) {
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:137: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+      public FluidStack receiveFluid(IFluidHandler.FluidAction action, FluidStack addition) {
+                                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:150: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  	    if (action == IFluidHandler.FluidAction.EXECUTE) {
+  	                  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:162: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  	if (action == IFluidHandler.FluidAction.EXECUTE) {
+  	              ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:169: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+      public FluidStack extractFluid(IFluidHandler.FluidAction action, FluidStack extract) {
+                                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\api\quantumtunnel\TunnelFrequencyBuffer.java:176: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  	if (action == IFluidHandler.FluidAction.EXECUTE) {
+  	              ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:129: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+  	    IItemHandler itemCap = level.getCapability(Capabilities.Item.BLOCK, tile.getBlockPos(),
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:137: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  		    for (int i = 0; i < itemCap.getSlots(); i++) {
+  		                               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:139: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  			bufferedItem = itemCap.insertItem(i, bufferedItem, false);
+  			                      ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:154: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  	    IFluidHandler fluidCap = level.getCapability(Capabilities.Fluid.BLOCK, tile.getBlockPos(),
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:161: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  		    int taken = fluidCap.fill(bufferedFluid, IFluidHandler.FluidAction.EXECUTE);
+  		                                             ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:161: Warnung: [removal] fill(FluidStack,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  		    int taken = fluidCap.fill(bufferedFluid, IFluidHandler.FluidAction.EXECUTE);
+  		                        ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:165: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  				IFluidHandler.FluidAction.EXECUTE);
+  				^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:199: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+  	    IEnergyStorage feCap = level.getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(),
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:202: Warnung: [removal] canReceive() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  	    if (feCap != null && feCap.canReceive()) {
+  	                              ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:206: Warnung: [removal] receiveEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  		    int taken = feCap.receiveEnergy((int) bufferedEnergy.getJoules(), false);
+  		                     ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:219: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+      public IEnergyStorage getFECapability(@Nullable Direction side) {
+             ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:227: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+      public IItemHandler getItemHandlerCapability(@Nullable Direction side) {
+             ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:235: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+      public IFluidHandler getFluidHandlerCapability(@Nullable Direction side) {
+             ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:364: Warnung: [removal] IItemHandler in net.neoforged.neoforge.items ist veraltet und wurde zum Entfernen markiert
+      private class ItemHandler implements IItemHandler {
+                                           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:408: Warnung: [removal] isItemValid(int,ItemStack) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	public boolean isItemValid(int slot, @Nullable ItemStack stack) {
+  	               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:403: Warnung: [removal] getSlotLimit(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	public int getSlotLimit(int slot) {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:388: Warnung: [removal] extractItem(int,int,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	public ItemStack extractItem(int slot, int amount, boolean simulate) {
+  	                 ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:383: Warnung: [removal] insertItem(int,ItemStack,boolean) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+  	                 ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:378: Warnung: [removal] getStackInSlot(int) in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	public ItemStack getStackInSlot(int slot) {
+  	                 ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:373: Warnung: [removal] getSlots() in IItemHandler ist veraltet und wurde zum Entfernen markiert
+  	public int getSlots() {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:413: Warnung: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+      private class FluidHandler implements IFluidHandler {
+                                            ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:455: Warnung: [removal] drain(int,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	public FluidStack drain(int maxDrain, FluidAction action) {
+  	                  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:449: Warnung: [removal] drain(FluidStack,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	public FluidStack drain(FluidStack resource, FluidAction action) {
+  	                  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:442: Warnung: [removal] fill(FluidStack,FluidAction) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	public int fill(FluidStack resource, FluidAction action) {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:437: Warnung: [removal] isFluidValid(int,FluidStack) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	public boolean isFluidValid(int tank, FluidStack stack) {
+  	               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:432: Warnung: [removal] getTankCapacity(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	public int getTankCapacity(int tank) {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:427: Warnung: [removal] getFluidInTank(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	public FluidStack getFluidInTank(int tank) {
+  	                  ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:422: Warnung: [removal] getTanks() in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	public int getTanks() {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:618: Warnung: [removal] IEnergyStorage in net.neoforged.neoforge.energy ist veraltet und wurde zum Entfernen markiert
+      private class FEHandler implements IEnergyStorage {
+                                         ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:658: Warnung: [removal] canReceive() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  	public boolean canReceive() {
+  	               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:653: Warnung: [removal] canExtract() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  	public boolean canExtract() {
+  	               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:648: Warnung: [removal] getMaxEnergyStored() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  	public int getMaxEnergyStored() {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:643: Warnung: [removal] getEnergyStored() in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  	public int getEnergyStored() {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:635: Warnung: [removal] extractEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  	public int extractEnergy(int toExtract, boolean simulate) {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\tile\TileQuantumTunnel.java:627: Warnung: [removal] receiveEnergy(int,boolean) in IEnergyStorage ist veraltet und wurde zum Entfernen markiert
+  	public int receiveEnergy(int toReceive, boolean simulate) {
+  	           ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:35: Warnung: [removal] IFluidHandlerItem in net.neoforged.neoforge.fluids.capability ist veraltet und wurde zum Entfernen markiert
+  	    IFluidHandlerItem cap = stack.getCapability(Capabilities.Fluid.ITEM);
+  	    ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:40: Warnung: [removal] getFluidInTank(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	    FluidStack fluidStack = cap.getFluidInTank(0);
+  	                               ^
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\item\ItemCanisterLead.java:50: Warnung: [removal] getTankCapacity(int) in IFluidHandler ist veraltet und wurde zum Entfernen markiert
+  	    double radiationMultiplier = (double) fluidStack.getAmount() / (double) cap.getTankCapacity(0);
+  	                                                                               ^
+  Hinweis: Einige Eingabedateien verwenden nicht geprüfte oder unsichere Vorgänge.
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:48: Fehler: Symbol nicht gefunden
+  		handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
+  		                    ^
+    Symbol: Methode getCamera()
+    Ort: Variable event von Typ AfterTripwireBlocks
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:48: Fehler: Symbol nicht gefunden
+  		handler.render(event.getCamera(), event.getFrustum(), event.getLevelRenderer(), event.getPoseStack(),
+  		                                       ^
+    Symbol: Methode getFrustum()
+    Ort: Variable event von Typ AfterTripwireBlocks
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:49: Fehler: Symbol nicht gefunden
+  			event.getModelViewMatrix(), Minecraft.getInstance(), event.getRenderTick(),
+  			                                                          ^
+    Symbol: Methode getRenderTick()
+    Ort: Variable event von Typ AfterTripwireBlocks
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\NuclearScienceClientEvents.java:50: Fehler: Symbol nicht gefunden
+  			event.getPartialTick());
+  			     ^
+    Symbol: Methode getPartialTick()
+    Ort: Variable event von Typ AfterTripwireBlocks
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\CherenkovCoolant.java:52: Fehler: Symbol nicht gefunden
+  	matrix.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+  	                                                                  ^
+    Symbol: Methode cameraOrientation()
+    Ort: Klasse EntityRenderDispatcher
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\RenderAtomicAssembler.java:40: Fehler: Symbol nicht gefunden
+  	    Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, combinedLightIn,
+  	                                             ^
+    Symbol: Methode renderStatic(ItemStack,ItemDisplayContext,int,int,PoseStack,MultiBufferSource,Level,int)
+    Ort: Klasse ItemRenderer
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\RenderFusionReactorCore.java:65: Fehler: Symbol nicht gefunden
+  	matrixStackIn.mulPose(new Quaternionf().rotationYXZ((float) Math.toRadians(camera.getYRot()),
+  	                                                                                 ^
+    Symbol: Methode getYRot()
+    Ort: Variable camera von Typ Camera
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\client\render\tile\RenderFusionReactorCore.java:66: Fehler: Symbol nicht gefunden
+  		(float) Math.toRadians(-camera.getXRot()), 0.0F));
+  		                              ^
+    Symbol: Methode getXRot()
+    Ort: Variable camera von Typ Camera
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockPlasma.java:31: Fehler: Symbol nicht gefunden
+  	super(Properties.ofFullCopy(Blocks.NETHER_PORTAL).noCollission().randomTicks().strength(-1.0F)
+  	                                                 ^
+    Symbol: Methode noCollission()
+    Ort: Klasse Properties
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\block\BlockRadioactiveAir.java:23: Fehler: Symbol nicht gefunden
+  	super(Properties.ofFullCopy(Blocks.AIR).noCollission().air().randomTicks()
+  	                                       ^
+    Symbol: Methode noCollission()
+    Ort: Klasse Properties
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\command\CommandWipeAllFrequencies.java:15: Fehler: Symbol nicht gefunden
+  	dispatcher.register(Commands.literal(NuclearScience.ID).requires(source -> source.hasPermission(4))
+  	                                                                                 ^
+    Symbol: Methode hasPermission(int)
+    Ort: Variable source von Typ CommandSourceStack
+  C:\Users\Bruker\Desktop\Modding 1.21\Nuclear-Science\src\main\java\nuclearscience\common\command\CommandWipePublicFrequencies.java:15: Fehler: Symbol nicht gefunden
+  	dispatcher.register(Commands.literal(NuclearScience.ID).requires(source -> source.hasPermission(3))
+  	                                                                                 ^
+    Symbol: Methode hasPermission(int)
+    Ort: Variable source von Typ CommandSourceStack
+  24 Fehler
+  45 Warnungen
+
+* Try:
+
+> Check your code and dependencies to fix the compilation error(s)
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 9s
+2 actionable tasks: 1 executed, 1 up-to-date

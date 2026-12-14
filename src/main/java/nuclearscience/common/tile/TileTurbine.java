@@ -227,7 +227,7 @@ public class TileTurbine extends GenericTile implements ITickableSound, ISteamRe
     @Override
     public void onBlockDestroyed(Level level) {
 	super.onBlockDestroyed(level);
-	if (level.isClientSide)
+	if (level.isClientSide())
 	    return;
 
 	destroyed = true;
