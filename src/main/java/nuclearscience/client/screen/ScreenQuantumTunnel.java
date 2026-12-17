@@ -42,9 +42,9 @@ public class ScreenQuantumTunnel extends GenericScreen<ContainerQuantumTunnel> {
     public ScreenComponentVerticalSlider slider;
 
     public ScreenQuantumTunnel(ContainerQuantumTunnel container, Inventory playerInventory, Component title) {
-	super(container, playerInventory, title);
-
-	imageHeight += 35;
+	// MC 26.1: imageWidth/imageHeight are final ctor parameters of AbstractContainerScreen;
+	// pass the enlarged panel (default 176x166 + 35) to super instead of assigning after.
+	super(container, playerInventory, title, 176, 166 + 35);
 
 	frequencyWrapper = new WrapperQuantumTunnelFrequencies(this, 0, 0);
 

@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package nuclearscience.prefab.screen.component;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

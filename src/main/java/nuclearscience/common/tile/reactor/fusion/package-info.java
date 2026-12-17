@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package nuclearscience.common.tile.reactor.fusion;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

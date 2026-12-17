@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package nuclearscience.api.network.reactorlogistics;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

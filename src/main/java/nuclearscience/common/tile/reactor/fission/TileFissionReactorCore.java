@@ -2,7 +2,7 @@ package nuclearscience.common.tile.reactor.fission;
 
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -106,7 +106,7 @@ public class TileFissionReactorCore extends GenericTile {
 	}
 	temperature.setValue(Math.max(AIR_TEMPERATURE, temperature.getValue()));
 	if (hasDeuterium.getValue() && fuelCount.getValue() > 0 && getControlRodInsertion(level) > 0
-		&& level.random.nextFloat() < 1 / (500.0 * MELTDOWN_TEMPERATURE_CALC / temperature.getValue())) {
+		&& level.getRandom().nextFloat() < 1 / (500.0 * MELTDOWN_TEMPERATURE_CALC / temperature.getValue())) {
 	    processFissReact(inv);
 	}
     }
@@ -127,7 +127,7 @@ public class TileFissionReactorCore extends GenericTile {
 
     private void operateReactor(Level level, ComponentTickable tickable, ComponentInventory inv, boolean hasWater) {
 	if (level.getRandom().nextFloat() < 0.01F) {
-	    SoundEvent sound = switch (level.random.nextIntBetweenInclusive(1, 6)) {
+	    SoundEvent sound = switch (level.getRandom().nextIntBetweenInclusive(1, 6)) {
 	    case 2 -> NuclearScienceSounds.SOUND_GEIGERCOUNTER_2.get();
 	    case 3 -> NuclearScienceSounds.SOUND_GEIGERCOUNTER_3.get();
 	    case 4 -> NuclearScienceSounds.SOUND_GEIGERCOUNTER_4.get();
@@ -182,7 +182,7 @@ public class TileFissionReactorCore extends GenericTile {
     }
 
     private void damageFuelRods(Level level, ComponentInventory inv, double insertDecimal) {
-	if (level.random.nextFloat() < insertDecimal) {
+	if (level.getRandom().nextFloat() < insertDecimal) {
 	    for (int slot = 0; slot < FUEL_ROD_COUNT; slot++) {
 		ItemStack fuelRod = inv.getItem(slot);
 		fuelRod.setDamageValue((int) (fuelRod.getDamageValue() + 1
@@ -196,9 +196,9 @@ public class TileFissionReactorCore extends GenericTile {
 
     private void updateReactorTemperature(Level level, boolean hasWater, double insertDecimal) {
 	temperature.setValue(temperature.getValue() + (MELTDOWN_TEMPERATURE_CALC * insertDecimal
-		* (0.25 * (fuelCount.getValue() / 2.0) + level.random.nextDouble() / 5.0) - temperature.getValue())
+		* (0.25 * (fuelCount.getValue() / 2.0) + level.getRandom().nextDouble() / 5.0) - temperature.getValue())
 		/ (200 + 20 * (hasWater ? 4.0 : 1)));
-	if (temperature.getValue() > MELTDOWN_TEMPERATURE_ACTUAL + level.random.nextInt(50)
+	if (temperature.getValue() > MELTDOWN_TEMPERATURE_ACTUAL + level.getRandom().nextInt(50)
 		&& fuelCount.getValue() > 0) {
 	    ticksOverheating++;
 	    // Implement some alarm sounds at this time
@@ -254,8 +254,8 @@ public class TileFissionReactorCore extends GenericTile {
 		    BlockState state = level.getBlockState(ppos);
 		    if (state.getBlock().getExplosionResistance(state, level, ppos, actual) < radius) {
 			double distance = Math.sqrt(i * i + j * j + k * k);
-			if (distance < radius && level.random.nextFloat() < 1 - 0.0001 * distance * distance * distance
-				&& level.random.nextFloat() < 0.9) {
+			if (distance < radius && level.getRandom().nextFloat() < 1 - 0.0001 * distance * distance * distance
+				&& level.getRandom().nextFloat() < 0.9) {
 			    state.onBlockExploded(level, ppos, actual);
 			}
 		    }
@@ -276,7 +276,7 @@ public class TileFissionReactorCore extends GenericTile {
 		    boolean isReactor2d = i - STEAM_GEN_DIAMETER / 2 == 0 && k - STEAM_GEN_DIAMETER / 2 == 0;
 		    if (isReactor2d && j == 0) {
 			if (!level.isClientSide()
-				&& level.random.nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_CALC * 20.0
+				&& level.getRandom().nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_CALC * 20.0
 					* STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
 			    if (level.getBlockState(worldPosition).hasProperty(BlockStateProperties.WATERLOGGED)) {
 				level.setBlockAndUpdate(worldPosition,
@@ -315,7 +315,7 @@ public class TileFissionReactorCore extends GenericTile {
 					    / (STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * 20.0
 						    * (MELTDOWN_TEMPERATURE_ACTUAL / temperature.getValue()))));
 			}
-			if (level.random.nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_CALC * 20.0
+			if (level.getRandom().nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_CALC * 20.0
 				* STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
 			    if (level.getBlockState(offpos).is(Blocks.WATER)) {
 				level.setBlockAndUpdate(offpos, Blocks.AIR.defaultBlockState());
@@ -331,16 +331,16 @@ public class TileFissionReactorCore extends GenericTile {
 			    }
 			}
 		    } else if (level.isClientSide()
-			    && level.random.nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_ACTUAL * 3)) {
+			    && level.getRandom().nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_ACTUAL * 3)) {
 			double offsetFX = offsetX
-				+ level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
+				+ level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 			double offsetFY = offsetY
-				+ level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
+				+ level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 			double offsetFZ = offsetZ
-				+ level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
+				+ level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 			level.addParticle(ParticleTypes.BUBBLE, offsetFX + 0.5D, offsetFY + 0.20000000298023224D,
 				offsetFZ + 0.5D, 0.0D, 0.0D, 0.0D);
-			if (level.random.nextInt(3) == 0) {
+			if (level.getRandom().nextInt(3) == 0) {
 			    level.addParticle(ParticleTypes.SMOKE, offsetFX + 0.5D, offsetFY + 0.5D, offsetFZ + 0.5D,
 				    0.0D, 0.0D, 0.0D);
 			}

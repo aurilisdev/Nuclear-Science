@@ -1,6 +1,6 @@
 package nuclearscience.prefab.screen.component.quantumtunnel;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;

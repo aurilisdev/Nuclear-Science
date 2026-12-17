@@ -1,6 +1,6 @@
 package nuclearscience.client.screen;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import nuclearscience.common.inventory.container.ContainerElectromagneticGateway;
@@ -49,8 +49,8 @@ public class ScreenElectromagneticGateway extends GenericScreen<ContainerElectro
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-	super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
 	if (needsUpdate) {
 	    getMenu().getSafeHost()

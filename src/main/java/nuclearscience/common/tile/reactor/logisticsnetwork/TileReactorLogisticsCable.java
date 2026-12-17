@@ -2,7 +2,7 @@ package nuclearscience.common.tile.reactor.logisticsnetwork;
 
 import java.util.Set;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;

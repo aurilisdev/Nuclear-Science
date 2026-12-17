@@ -2,8 +2,8 @@ package nuclearscience.common.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -36,9 +36,9 @@ public class BlockIrradiated extends Block {
 	if (radius <= 0)
 	    return;
 	BlockState other = level.getBlockState(pos);
-	pos = pos.offset(level.random.nextIntBetweenInclusive(-radius, radius),
-		level.random.nextIntBetweenInclusive(-radius, radius),
-		level.random.nextIntBetweenInclusive(-radius, radius));
+	pos = pos.offset(level.getRandom().nextIntBetweenInclusive(-radius, radius),
+		level.getRandom().nextIntBetweenInclusive(-radius, radius),
+		level.getRandom().nextIntBetweenInclusive(-radius, radius));
 	if (isValidPlacement(other)) {
 	    level.setBlockAndUpdate(pos, getIrradiatedBlockstate(other));
 	}

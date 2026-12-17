@@ -1,7 +1,6 @@
 package nuclearscience.client.render.tile;
 
 import org.joml.Matrix4f;
-import org.joml.Quaternionf;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 

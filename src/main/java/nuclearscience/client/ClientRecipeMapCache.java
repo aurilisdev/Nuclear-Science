@@ -2,7 +2,6 @@ package nuclearscience.client;
 
 import net.minecraft.world.item.crafting.RecipeMap;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,7 +19,6 @@ import nuclearscience.prefab.utils.RecipeUtils;
  * start observer reacts to the same event, so this listener runs at HIGHEST
  * priority to guarantee the cache is populated before JEI registers recipes.
  */
-@OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = NuclearScience.ID, value = Dist.CLIENT)
 public class ClientRecipeMapCache {
 

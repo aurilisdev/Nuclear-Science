@@ -2,7 +2,7 @@ package nuclearscience.client.screen;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.Level;
@@ -69,7 +69,7 @@ public class ScreenThermometerModule extends GenericInterfaceBoundScreen<Contain
 
 		if (!tile.linked.getValue() || type == GenericTileInterface.InterfaceType.NONE
 			|| tile.interfaceLocation.getValue().equals(BlockEntityUtils.OUT_OF_REACH)) {
-		    graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
+		    graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
 			    guiHeight + 20, Color.TEXT_GRAY.color(), false);
 		    return;
 		}
@@ -95,7 +95,7 @@ public class ScreenThermometerModule extends GenericInterfaceBoundScreen<Contain
 		};
 
 		if (currTemp == null) {
-		    graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
+		    graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
 			    guiHeight + 20, Color.TEXT_GRAY.color(), false);
 		    return;
 		}
@@ -104,9 +104,9 @@ public class ScreenThermometerModule extends GenericInterfaceBoundScreen<Contain
 		invertButton.setVisible(true);
 		targetTempBox.setVisible(true);
 
-		graphics.renderItem(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
+		graphics.item(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
 
-		graphics.drawString(font,
+		graphics.text(font,
 			NuclearTextUtils.gui("logisticsnetwork.temperature",
 				ChatFormatter.getChatDisplayShort(currTemp, DisplayUnits.TEMPERATURE_CELCIUS)
 					.withStyle(ChatFormatting.GOLD)),
@@ -117,23 +117,23 @@ public class ScreenThermometerModule extends GenericInterfaceBoundScreen<Contain
 		int maxWidth = 68;
 		int offset = (maxWidth - width) / 2;
 
-		graphics.drawString(font, text, guiWidth + 20 + offset, guiHeight + 60, Color.TEXT_GRAY.color(), false);
+		graphics.text(font, text, guiWidth + 20 + offset, guiHeight + 60, Color.TEXT_GRAY.color(), false);
 
 		text = NuclearTextUtils.gui("logisticsnetwork.signalmode");
 		width = font.width(text);
 		offset = (maxWidth - width) / 2;
 
-		graphics.drawString(font, text, guiWidth + 20 + offset + maxWidth, guiHeight + 60,
+		graphics.text(font, text, guiWidth + 20 + offset + maxWidth, guiHeight + 60,
 			Color.TEXT_GRAY.color(), false);
 
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.targettemp"), guiWidth + 20,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.targettemp"), guiWidth + 20,
 			guiHeight + 100, Color.TEXT_GRAY.color(), false);
 
-		graphics.drawString(font,
+		graphics.text(font,
 			DisplayUnits.TEMPERATURE_CELCIUS.getSymbol().copy().withStyle(ChatFormatting.WHITE),
 			guiWidth + 20 + 120 + 2, guiHeight + 113, Color.TEXT_GRAY.color(), false);
 
-		graphics.drawString(font,
+		graphics.text(font,
 			NuclearTextUtils.gui("logisticsnetwork.signalstrength",
 				Component.literal("" + tile.redstoneSignal.getValue()).withStyle(ChatFormatting.WHITE)),
 			guiWidth + 20, guiHeight + 135, Color.TEXT_GRAY.color(), false);
@@ -185,8 +185,8 @@ public class ScreenThermometerModule extends GenericInterfaceBoundScreen<Contain
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-	super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
 	if (needsUpdate) {
 	    getMenu().getSafeHost().ifPresent(module -> {

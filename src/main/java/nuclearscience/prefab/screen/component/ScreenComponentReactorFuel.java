@@ -7,8 +7,6 @@ import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import nuclearscience.common.tile.reactor.moltensalt.TileMSReactorCore;
 import voltaic.api.electricity.formatting.ChatFormatter;
 import voltaic.prefab.inventory.container.types.GenericContainerBlockEntity;
@@ -25,7 +23,10 @@ public class ScreenComponentReactorFuel extends AbstractScreenComponentGauge {
 
     @Override
     protected Color applyColor() {
-	return new Color(IClientFluidTypeExtensions.of(Fluids.LAVA).getTintColor());
+	// MC 26.1 removed IClientFluidTypeExtensions#getTintColor/getStillTexture. NeoForge's own
+	// 1.21.11 lava client-extension registered no tint override (default 0xFFFFFFFF), so the
+	// gauge stayed an untinted multiply over the lava still texture - preserved here.
+	return new Color(0xFFFFFFFF);
     }
 
     @Override
@@ -38,7 +39,8 @@ public class ScreenComponentReactorFuel extends AbstractScreenComponentGauge {
 
     @Override
     protected Identifier getTexture() {
-	return IClientFluidTypeExtensions.of(Fluids.LAVA).getStillTexture();
+	// Same literal NeoForge's 1.21.11 lava client-extension used for the still texture.
+	return Identifier.withDefaultNamespace("block/lava_still");
     }
 
     @Override

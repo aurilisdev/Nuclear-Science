@@ -191,7 +191,7 @@ public class TileParticleInjector extends GenericTile {
 			inv.setItem(2, new ItemStack(NuclearScienceItems.ITEM_CELLDARKMATTER.get()));
 			cellStack.shrink(1);
 		    }
-		} else if (speedOfMax > level.random.nextDouble()) {
+		} else if (speedOfMax > level.getRandom().nextDouble()) {
 		    if (resultStack.getItem() == NuclearScienceItems.ITEM_CELLANTIMATTERSMALL.get()) {
 			resultStack.setCount(resultStack.getCount() + 1);
 			cellStack.shrink(1);

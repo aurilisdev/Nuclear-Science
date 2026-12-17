@@ -1,9 +1,9 @@
 package nuclearscience.prefab.screen.component.logisticsnetwork;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import nuclearscience.api.network.reactorlogistics.Interface;
 import nuclearscience.client.screen.util.GenericInterfaceBoundScreen;
@@ -27,7 +27,7 @@ public class ButtonInterfaceType extends ScreenComponentButton<ButtonInterfaceTy
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
+    public void renderBackground(GuiGraphicsExtractor graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
 	if (!isVisible())
 	    return;
 
@@ -58,7 +58,7 @@ public class ButtonInterfaceType extends ScreenComponentButton<ButtonInterfaceTy
 	if (parBound == null)
 	    return;
 
-	graphics.renderItem(GenericTileInterface.getItemFromType(parBound.type()), guiWidth + xLocation + 2,
+	graphics.item(GenericTileInterface.getItemFromType(parBound.type()), guiWidth + xLocation + 2,
 		guiHeight + yLocation + 2);
 
 	Font font = screen.getFontRenderer();
@@ -86,7 +86,7 @@ public class ButtonInterfaceType extends ScreenComponentButton<ButtonInterfaceTy
 
 	graphics.pose().scale(scale, scale);
 
-	graphics.drawString(font, text.getVisualOrderText(), (int) (xOffset / scale), (int) (7.0F / scale + addY),
+	graphics.text(font, text.getVisualOrderText(), (int) (xOffset / scale), (int) (7.0F / scale + addY),
 		Color.TEXT_GRAY.color(), false);
 
 	graphics.pose().popMatrix();

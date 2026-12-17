@@ -1,7 +1,7 @@
 package nuclearscience.client.screen;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import nuclearscience.common.inventory.container.ContainerMoltenSaltSupplier;
@@ -28,7 +28,7 @@ public class ScreenMoltenSaltSupplier extends GenericScreen<ContainerMoltenSaltS
 			.orElse(0.0),
 		77, 35) {
 	    @Override
-	    public void renderForeground(GuiGraphics graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
+	    public void renderForeground(GuiGraphicsExtractor graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
 		if (!isHoveredOrFocused())
 		    return;
 		menu.getSafeHost()

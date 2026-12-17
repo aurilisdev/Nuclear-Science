@@ -1,10 +1,15 @@
 package nuclearscience.registers;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -153,31 +158,38 @@ public class NuclearScienceBlocks {
 	private static final Color INPUT = new Color(167, 223, 248, 255);
 	private static final Color OUTPUT = new Color(255, 120, 46, 255);
 
+	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource now;
+	// the model's tint indices 0-6 map to list order, so layer 0 stays white and
+	// layers 1-6 keep their per-direction input/output colours (quantumcapacitor.json).
 	@SubscribeEvent
-	public static void registerColoredBlocks(RegisterColorHandlersEvent.Block event) {
+	public static void registerColoredBlocks(RegisterColorHandlersEvent.BlockTintSources event) {
 	    Block block = BLOCKS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.quantumcapacitor);
 
-	    event.register((state, level, pos, tintIndex) -> {
-		if (tintIndex >= 1 && level != null && pos != null) {
-
-		    BlockEntity tile = level.getBlockEntity(pos);
-
-		    if (tile instanceof TileQuantumTunnel tunnel) {
-
-			Direction dir = getDirFromIndex(tintIndex);
-
-			if (tunnel.readInputDirections().contains(dir)) {
-			    return INPUT.color();
-			} else if (tunnel.readOutputDirections().contains(dir)) {
-			    return OUTPUT.color();
-			} else {
-			}
-
+	    List<BlockTintSource> sources = new ArrayList<>(7);
+	    sources.add(state -> Color.WHITE.color());
+	    for (int index = 1; index <= 6; index++) {
+		Direction dir = getDirFromIndex(index);
+		sources.add(new BlockTintSource() {
+		    @Override
+		    public int color(BlockState state) {
+			return NONE.color();
 		    }
-		    return NONE.color();
-		}
-		return Color.WHITE.color();
-	    }, block);
+
+		    @Override
+		    public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+			BlockEntity tile = level.getBlockEntity(pos);
+			if (tile instanceof TileQuantumTunnel tunnel) {
+			    if (tunnel.readInputDirections().contains(dir)) {
+				return INPUT.color();
+			    } else if (tunnel.readOutputDirections().contains(dir)) {
+				return OUTPUT.color();
+			    }
+			}
+			return NONE.color();
+		    }
+		});
+	    }
+	    event.register(sources, block);
 	}
     }
 

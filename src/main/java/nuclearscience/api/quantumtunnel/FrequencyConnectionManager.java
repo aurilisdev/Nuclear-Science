@@ -5,7 +5,6 @@ import java.util.HashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import nuclearscience.registers.NuclearScienceAttachmentTypes;
 import voltaic.api.gas.GasAction;

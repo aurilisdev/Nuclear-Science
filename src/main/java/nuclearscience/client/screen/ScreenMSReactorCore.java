@@ -49,34 +49,34 @@ public class ScreenMSReactorCore extends GenericScreen<ContainerMSReactorCore> {
 	    TileFreezePlug plug = core.getFreezePlug().orElse(null);
 	    double temperature = core.temperature.getValue();
 
-	    graphics.drawString(font, NuclearTextUtils.gui("msreactor.status"), titleLabelX, titleLabelY + 14,
+	    graphics.text(font, NuclearTextUtils.gui("msreactor.status"), titleLabelX, titleLabelY + 14,
 		    Color.BLACK.color(), false);
 
 	    if (plug == null) {
-		graphics.drawString(font, NuclearTextUtils.gui("msreactor.status.nofreezeplug"), titleLabelX + 5,
+		graphics.text(font, NuclearTextUtils.gui("msreactor.status.nofreezeplug"), titleLabelX + 5,
 			titleLabelY + 24, Color.TEXT_GRAY.color(), false);
 	    } else if (core.wasteIsFull.getValue()) {
-		graphics.drawString(font, NuclearTextUtils.gui("msreactor.status.wastefull"), titleLabelX + 5,
+		graphics.text(font, NuclearTextUtils.gui("msreactor.status.wastefull"), titleLabelX + 5,
 			titleLabelY + 24, Color.TEXT_GRAY.color(), false);
 	    } else {
-		graphics.drawString(font, NuclearTextUtils.gui("msreactor.status.good").withStyle(ChatFormatting.GREEN),
+		graphics.text(font, NuclearTextUtils.gui("msreactor.status.good").withStyle(ChatFormatting.GREEN),
 			titleLabelX + 5, titleLabelY + 24, Color.WHITE.color(), false);
 	    }
 
-	    graphics.drawString(font, NuclearTextUtils.gui("msreactor.warning"), titleLabelX, titleLabelY + 38,
+	    graphics.text(font, NuclearTextUtils.gui("msreactor.warning"), titleLabelX, titleLabelY + 38,
 		    0xFF000000, false);
 
 	    if (temperature > TileMSReactorCore.MELTDOWN_TEMPERATURE) {
 		int colour = System.currentTimeMillis() % 1000 < 500 ? WARNING_COLOR.color() : Color.TEXT_GRAY.color();
 
-		graphics.drawString(font, NuclearTextUtils.gui("msreactor.warning.overheat"), titleLabelX + 5,
+		graphics.text(font, NuclearTextUtils.gui("msreactor.warning.overheat"), titleLabelX + 5,
 			titleLabelY + 48, colour, false);
 	    } else if (plug != null && !plug.isFrozen()) {
-		graphics.drawString(font,
+		graphics.text(font,
 			NuclearTextUtils.gui("msreactor.warning.freezeoff").withStyle(ChatFormatting.YELLOW),
 			titleLabelX + 5, titleLabelY + 48, Color.WHITE.color(), false);
 	    } else {
-		graphics.drawString(font,
+		graphics.text(font,
 			NuclearTextUtils.gui("msreactor.warning.none").withStyle(ChatFormatting.GREEN), titleLabelX + 5,
 			titleLabelY + 48, Color.WHITE.color(), false);
 	    }

@@ -3,7 +3,7 @@ package nuclearscience.api.quantumtunnel;
 import java.util.Objects;
 import java.util.UUID;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

@@ -66,10 +66,10 @@ public class TileChemicalExtractor extends GenericTile {
 
     private void tickClient(Level level, ComponentTickable tickable) {
 	if (this.<ComponentProcessor>requireComponent(IComponentType.Processor).isActive(0)
-		&& level.random.nextDouble() < 0.15) {
-	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.random.nextDouble(),
-		    worldPosition.getY() + level.random.nextDouble() * 0.8 + 0.5,
-		    worldPosition.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+		&& level.getRandom().nextDouble() < 0.15) {
+	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
+		    worldPosition.getY() + level.getRandom().nextDouble() * 0.8 + 0.5,
+		    worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 	}
     }
 

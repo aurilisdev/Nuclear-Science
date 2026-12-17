@@ -2,7 +2,6 @@ package nuclearscience.compatibility.jei.utils;
 
 import net.minecraft.resources.Identifier;
 import nuclearscience.NuclearScience;
-import nuclearscience.client.NuclearScienceClientRegister;
 import voltaic.api.screen.ITexture;
 
 public enum NuclearJeiTextures implements ITexture {
@@ -27,7 +26,8 @@ public enum NuclearJeiTextures implements ITexture {
 	    NuclearScience.rl("textures/screen/jei/particleaccelerator_dmarrowon_right.png")),
     PARTICLEACCELERATOR_DMATOM(16, 16, 0, 0, 16, 16,
 	    NuclearScience.rl("textures/screen/jei/particleaccelerator_dmatom.png")),
-    PARTICLEACCELERATOR_DMBLACKHOLE(77, 76, 0, 0, 77, 76, NuclearScienceClientRegister.TEXTURE_JEIBLACKHOLE);
+    PARTICLEACCELERATOR_DMBLACKHOLE(77, 76, 0, 0, 77, 76,
+	    NuclearScience.rl("textures/screen/jei/particleaccelerator_dmblackhole.png"));
 
     private final int textureWidth;
     private final int textureHeight;

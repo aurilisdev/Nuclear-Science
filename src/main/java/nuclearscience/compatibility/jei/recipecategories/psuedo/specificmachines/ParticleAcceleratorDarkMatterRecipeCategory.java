@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DestFactor;
 import com.mojang.blaze3d.platform.SourceFactor;
@@ -15,14 +16,10 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.data.AtlasIds;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
-import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.block.subtype.SubtypeNuclearMachine;
 import nuclearscience.common.settings.NuclearConfig;
 import nuclearscience.compatibility.jei.utils.NuclearJeiTextures;
@@ -47,21 +44,16 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
      * 1.21.5 dropped RenderSystem.blendFuncSeparate/disableBlend - the blend
      * function now belongs to the render pipeline. This is the same inverted colour
      * blend the old imperative calls set up, built on the GUI texturing snippet
-     * with the texture state vanilla's guiTextured uses for an atlas blit, so the
+     * with the standard GUI texture state, so the
      * icon still draws over the background instead of replacing it.
      */
     private static final RenderPipeline BLACK_HOLE_PIPELINE = RenderPipeline
 	    .builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
 	    .withLocation(NuclearScience.rl("pipeline/jei_particle_accelerator_black_hole"))
-	    .withBlend(new BlendFunction(SourceFactor.ONE_MINUS_SRC_COLOR, DestFactor.ONE_MINUS_SRC_ALPHA,
-		    SourceFactor.ONE, DestFactor.ZERO))
+	    // MC 26.1: RenderPipeline.Builder lost withBlend; blending lives in ColorTargetState.
+	    .withColorTargetState(new ColorTargetState(new BlendFunction(SourceFactor.ONE_MINUS_SRC_COLOR,
+		    DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO)))
 	    .build();
-
-    // 1.21.8: blitSprite takes a RenderPipeline instead of a render type factory,
-    // and GuiGraphics binds the
-    // sprite's own atlas location for the blit. The TextureStateShard wrapper that
-    // used to pin the texture is
-    // therefore redundant - the pipeline alone carries the blend.
 
     public static final ScreenObject ATOM_TOP = new ScreenObject(NuclearJeiTextures.PARTICLEACCELERATOR_DMATOM, 60, 16);
     public static final ScreenObject ATOM_BOTTOM = new ScreenObject(NuclearJeiTextures.PARTICLEACCELERATOR_DMATOM, 55,
@@ -119,18 +111,15 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
     }
 
     @Override
-    public void drawPre(GuiGraphics graphics, PsuedoItem2ItemRecipe recipe) {
+    public void drawPre(GuiGraphicsExtractor graphics, PsuedoItem2ItemRecipe recipe) {
 
 	graphics.pose().pushMatrix();
 
 	NuclearJeiTextures texture = NuclearJeiTextures.PARTICLEACCELERATOR_DMBLACKHOLE;
 
-	// MC 1.21.9 removed Minecraft#getTextureAtlas; the atlas manager replaces it.
-	TextureAtlasSprite blackHole = Minecraft.getInstance().getAtlasManager()
-		.getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(NuclearScienceClientRegister.TEXTURE_JEIBLACKHOLE);
-
-	// the blend lives in BLACK_HOLE_PIPELINE above.
-	graphics.blitSprite(BLACK_HOLE_PIPELINE, blackHole, 28, 28, texture.textureWidth(), texture.textureHeight());
+	// This GUI-only texture must not limit the block atlas mip level.
+	graphics.blit(BLACK_HOLE_PIPELINE, texture.getLocation(), 28, 28, texture.textureU(), texture.textureV(),
+		texture.textureWidth(), texture.textureHeight(), texture.imageWidth(), texture.imageHeight());
 
 	graphics.pose().popMatrix();
 

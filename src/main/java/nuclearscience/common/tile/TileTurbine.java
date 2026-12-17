@@ -1,6 +1,6 @@
 package nuclearscience.common.tile;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import electrodynamics.prefab.utilities.ElectricityUtils;
 import net.minecraft.core.BlockPos;

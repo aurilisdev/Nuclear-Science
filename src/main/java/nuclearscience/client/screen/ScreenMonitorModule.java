@@ -66,7 +66,7 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 		    new Color(112, 112, 112, 255).color());
 	    if (!tile.linked.getValue() || type == GenericTileInterface.InterfaceType.NONE
 		    || tile.interfaceLocation.getValue().equals(BlockEntityUtils.OUT_OF_REACH)) {
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
 			guiHeight + 20, Color.TEXT_GRAY.color(), false);
 		return;
 	    }
@@ -77,12 +77,12 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 			? fissionInterface.getReactor(TileFissionReactorCore.class).orElse(null)
 			: null;
 		if (fissionCore == null) {
-		    graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
+		    graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
 			    guiHeight + 20, Color.TEXT_GRAY.color(), false);
 		    return;
 		}
-		graphics.renderItem(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
-		graphics.drawString(font,
+		graphics.item(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
+		graphics.text(font,
 			NuclearTextUtils
 				.gui("logisticsnetwork.temperature",
 					ChatFormatter
@@ -92,7 +92,7 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 							DisplayUnits.TEMPERATURE_CELCIUS)
 						.withStyle(ChatFormatting.GOLD)),
 			guiWidth + 20, guiHeight + 45, Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.fuel"), guiWidth + 20, guiHeight + 65,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.fuel"), guiWidth + 20, guiHeight + 65,
 			Color.TEXT_GRAY.color(), false);
 		ComponentInventory inventory = fissionCore.requireComponent(IComponentType.Inventory);
 		List<ItemStack> fuels = inventory.getItems().subList(0, 4);
@@ -106,12 +106,12 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 				EMPTY_FUEL.imageWidth(), EMPTY_FUEL.imageHeight());
 			empty++;
 		    } else {
-			graphics.renderItem(item, guiWidth + 20 + i * 20, guiHeight + 75);
-			graphics.renderItemDecorations(font, item, guiWidth + 20 + i * 20, guiHeight + 75);
+			graphics.item(item, guiWidth + 20 + i * 20, guiHeight + 75);
+			graphics.itemDecorations(font, item, guiWidth + 20 + i * 20, guiHeight + 75);
 		    }
 		    i++;
 		}
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.other"), guiWidth + 110,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.other"), guiWidth + 110,
 			guiHeight + 65, Color.TEXT_GRAY.color(), false);
 		ItemStack deuterium = inventory.getItem(TileFissionReactorCore.DUETERIUM_SLOT);
 		if (deuterium.isEmpty()) {
@@ -119,8 +119,8 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 			    guiHeight + 75 + 2, EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(), EMPTY_FUEL.textureWidth(),
 			    EMPTY_FUEL.textureHeight(), EMPTY_FUEL.imageWidth(), EMPTY_FUEL.imageHeight());
 		} else {
-		    graphics.renderItem(deuterium, guiWidth + 110, guiHeight + 75);
-		    graphics.renderItemDecorations(font, deuterium, guiWidth + 110, guiHeight + 75);
+		    graphics.item(deuterium, guiWidth + 110, guiHeight + 75);
+		    graphics.itemDecorations(font, deuterium, guiWidth + 110, guiHeight + 75);
 		}
 		ItemStack tritium = inventory.getOutputContents().get(0);
 		if (tritium.isEmpty()) {
@@ -128,8 +128,8 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 			    guiHeight + 75 + 2, EMPTY_FUEL.textureU(), EMPTY_FUEL.textureV(), EMPTY_FUEL.textureWidth(),
 			    EMPTY_FUEL.textureHeight(), EMPTY_FUEL.imageWidth(), EMPTY_FUEL.imageHeight());
 		} else {
-		    graphics.renderItem(tritium, guiWidth + 130, guiHeight + 75);
-		    graphics.renderItemDecorations(font, tritium, guiWidth + 130, guiHeight + 75);
+		    graphics.item(tritium, guiWidth + 130, guiHeight + 75);
+		    graphics.itemDecorations(font, tritium, guiWidth + 130, guiHeight + 75);
 		}
 		Component status = NuclearTextUtils.gui("logisticsnetwork.statusgood").withStyle(ChatFormatting.GREEN);
 		if (empty == 4) {
@@ -138,7 +138,7 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 		    status = NuclearTextUtils.gui("logisticsnetwork.statusoverheat").withStyle(ChatFormatting.RED,
 			    ChatFormatting.BOLD);
 		}
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.status", status), guiWidth + 20,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.status", status), guiWidth + 20,
 			guiHeight + 105, Color.TEXT_GRAY.color(), false);
 		break;
 	    case MS:
@@ -146,26 +146,26 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 			? msInterface.getReactor(TileMSReactorCore.class).orElse(null)
 			: null;
 		if (msCore == null) {
-		    graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
+		    graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
 			    guiHeight + 20, Color.TEXT_GRAY.color(), false);
 		    return;
 		}
-		graphics.renderItem(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
-		graphics.drawString(font,
+		graphics.item(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
+		graphics.text(font,
 			NuclearTextUtils.gui("logisticsnetwork.temperature",
 				ChatFormatter.getChatDisplayShort(msCore.temperature.getValue(),
 					DisplayUnits.TEMPERATURE_CELCIUS).withStyle(ChatFormatting.GOLD)),
 			guiWidth + 20, guiHeight + 45, Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.fuel"), guiWidth + 20, guiHeight + 65,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.fuel"), guiWidth + 20, guiHeight + 65,
 			Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, VoltaicTextUtils.ratio(
+		graphics.text(font, VoltaicTextUtils.ratio(
 			ChatFormatter.getChatDisplayShort(msCore.currentFuel.getValue() / 1000.0, DisplayUnits.BUCKETS),
 			ChatFormatter.getChatDisplayShort(TileMSReactorCore.FUEL_CAPACITY / 1000.0,
 				DisplayUnits.BUCKETS)),
 			guiWidth + 30, guiHeight + 75, Color.WHITE.color(), false);
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.waste"), guiWidth + 20, guiHeight + 90,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.waste"), guiWidth + 20, guiHeight + 90,
 			Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, VoltaicTextUtils.ratio(
+		graphics.text(font, VoltaicTextUtils.ratio(
 			ChatFormatter.getChatDisplayShort(msCore.currentWaste.getValue() / 1000.0,
 				DisplayUnits.BUCKETS),
 			ChatFormatter.getChatDisplayShort(TileMSReactorCore.WASTE_CAP / 1000.0, DisplayUnits.BUCKETS)),
@@ -182,7 +182,7 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 		    status = NuclearTextUtils.gui("logisticsnetwork.statusoverheat").withStyle(ChatFormatting.RED,
 			    ChatFormatting.BOLD);
 		}
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.status", status), guiWidth + 20,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.status", status), guiWidth + 20,
 			guiHeight + 115, Color.TEXT_GRAY.color(), false);
 		break;
 	    case FUSION:
@@ -190,27 +190,27 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 			? fusionInterface.getReactor(TileFusionReactorCore.class).orElse(null)
 			: null;
 		if (fusionCore == null) {
-		    graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
+		    graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.unlinked"), guiWidth + 20,
 			    guiHeight + 20, Color.TEXT_GRAY.color(), false);
 		    return;
 		}
 		ComponentElectrodynamic electro = fusionCore.requireComponent(IComponentType.Electrodynamic);
-		graphics.renderItem(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.deuterium"), guiWidth + 20,
+		graphics.item(GenericTileInterface.getItemFromType(type), guiWidth + 80, guiHeight + 20);
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.deuterium"), guiWidth + 20,
 			guiHeight + 45, Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font,
+		graphics.text(font,
 			VoltaicTextUtils.ratio(Component.literal(fusionCore.deuterium.getValue() + ""),
 				Component.literal(NuclearConfig.getInstance().FUSIONREACTOR_MAXSTORAGE.get() + "")),
 			guiWidth + 30, guiHeight + 55, Color.WHITE.color(), false);
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.tritium"), guiWidth + 20,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.tritium"), guiWidth + 20,
 			guiHeight + 70, Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font,
+		graphics.text(font,
 			VoltaicTextUtils.ratio(Component.literal(fusionCore.tritium.getValue() + ""),
 				Component.literal(NuclearConfig.getInstance().FUSIONREACTOR_MAXSTORAGE.get() + "")),
 			guiWidth + 30, guiHeight + 80, Color.WHITE.color(), false);
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.power"), guiWidth + 20, guiHeight + 95,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.power"), guiWidth + 20, guiHeight + 95,
 			Color.TEXT_GRAY.color(), false);
-		graphics.drawString(font, ChatFormatter.getChatDisplayShort(
+		graphics.text(font, ChatFormatter.getChatDisplayShort(
 			Math.min(1.0,
 				electro.getJoulesStored()
 					/ NuclearConfig.getInstance().FUSIONREACTOR_USAGE_PER_TICK.get())
@@ -222,7 +222,7 @@ public class ScreenMonitorModule extends GenericInterfaceBoundScreen<ContainerMo
 		} else if (electro.getJoulesStored() < NuclearConfig.getInstance().FUSIONREACTOR_USAGE_PER_TICK.get()) {
 		    status = NuclearTextUtils.gui("logisticsnetwork.statusnopower").withStyle(ChatFormatting.YELLOW);
 		}
-		graphics.drawString(font, NuclearTextUtils.gui("logisticsnetwork.status", status), guiWidth + 20,
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.status", status), guiWidth + 20,
 			guiHeight + 120, Color.TEXT_GRAY.color(), false);
 		break;
 	    default:
