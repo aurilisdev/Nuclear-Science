@@ -105,7 +105,7 @@ public class TileSupplyModule extends GenericTileInterfaceBound {
 	BlockPos supplyPos = newInvalid ? BlockEntityUtils.OUT_OF_REACH : getBlockPos();
 
 	getNetworkCable(TileReactorLogisticsCable.class).map(TileReactorLogisticsCable::getNetwork)
-		.map(network -> network.getInterface(interfacePos))
+		.<GenericTileInterface>map(network -> network.getInterface(interfacePos))
 		.ifPresent(inter -> inter.supplyModuleLocation.setValue(supplyPos));
     }
 
@@ -116,7 +116,7 @@ public class TileSupplyModule extends GenericTileInterfaceBound {
 	    return;
 
 	getNetworkCable(TileReactorLogisticsCable.class).map(TileReactorLogisticsCable::getNetwork)
-		.map(network -> network.getInterface(interfaceLocation.getValue()))
+		.<GenericTileInterface>map(network -> network.getInterface(interfaceLocation.getValue()))
 		.ifPresent(inter -> inter.supplyModuleLocation.setValue(BlockEntityUtils.OUT_OF_REACH));
     }
 }

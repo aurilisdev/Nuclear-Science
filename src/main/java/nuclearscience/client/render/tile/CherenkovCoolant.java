@@ -1,9 +1,12 @@
 package nuclearscience.client.render.tile;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import nuclearscience.NuclearScience;
 
@@ -27,8 +30,11 @@ public final class CherenkovCoolant {
 	    .builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
 	    .withLocation(NuclearScience.rl("pipeline/cherenkov_coolant"))
 	    .withVertexShader(NuclearScience.rl("core/cherenkov_coolant"))
-	    .withFragmentShader(NuclearScience.rl("core/cherenkov_coolant")).withBlend(BlendFunction.LIGHTNING)
-	    .withCull(false).withDepthWrite(false)
+	    .withFragmentShader(NuclearScience.rl("core/cherenkov_coolant"))
+	    // MC 26.1: withBlend/withDepthWrite are gone; blending lives in ColorTargetState and
+	    // depth writes in DepthStencilState (vanilla's default depth test is LESS_THAN_OR_EQUAL).
+	    .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING)).withCull(false)
+	    .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
 	    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS).build();
 
     // The pipeline is only compiled once it has been registered, so the RenderType

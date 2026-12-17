@@ -34,10 +34,9 @@ import voltaic.prefab.utilities.math.Color;
 public class ScreenParticleInjector extends GenericScreen<ContainerParticleInjector> {
 
     public ScreenParticleInjector(ContainerParticleInjector container, Inventory playerInventory, Component title) {
-	super(container, playerInventory, title);
-
-	imageHeight += 10;
-	inventoryLabelY += 10;
+	// MC 26.1: imageWidth/imageHeight are final ctor parameters of AbstractContainerScreen;
+	// pass the enlarged panel (default 176x166 + 10) to super instead of assigning after.
+	super(container, playerInventory, title, 176, 166 + 10);
 
 	addComponent(new ScreenComponentGeneric(NuclearArrows.PARTICLE_INJECTOR_ARROWS, 44, 24));
 	addComponent(new ScreenComponentSimpleLabel(titleLabelX, titleLabelY + 20, 10, Color.TEXT_GRAY,

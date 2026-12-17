@@ -3,10 +3,10 @@ package nuclearscience.client;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
+
+import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -42,7 +42,9 @@ public class NuclearScienceClientEvents {
      * PORTING_NOTES_1.21.8.md.
      */
     @SubscribeEvent
-    public static void handleRenderAfterTripwireBlocks(RenderLevelStageEvent.AfterTripwireBlocks event) {
+    // MC 26.1: the AFTER_TRIPWIRE_BLOCKS stage was dropped; AfterTranslucentParticles is
+    // the next stage after translucent blocks (same substitution as Electrodynamics).
+    public static void handleRenderAfterTripwireBlocks(RenderLevelStageEvent.AfterTranslucentParticles event) {
 	// MC 1.21.11 removed the camera, culling frustum, render tick and delta tracker from
 	// RenderLevelStageEvent. The camera comes from the game renderer; the culling frustum is
 	// rebuilt with vanilla's view-rotation and projection matrices, widened to the options
@@ -50,13 +52,13 @@ public class NuclearScienceClientEvents {
 	// frustum. The render tick passes world game time; no current handler reads the tick or
 	// delta tracker. Same pattern as ElectrodynamicsClientEvents.
 	PoseStack poseStack = event.getPoseStack();
-	if (poseStack == null)
-	    return;
 	Minecraft minecraft = Minecraft.getInstance();
 	Camera camera = minecraft.gameRenderer.getMainCamera();
+	// MC 26.1: GameRenderer#getProjectionMatrix is gone, but the render state carries the
+	// frame's actual projection matrix, which is exactly what the frustum needs (no
+	// options-FOV widening required - same substitution as Electrodynamics).
 	Frustum frustum = new Frustum(new Matrix4f().rotation(camera.rotation().conjugate(new Quaternionf())),
-		minecraft.gameRenderer
-			.getProjectionMatrix(Math.max(minecraft.options.fov().get().floatValue() * 1.5F, 90.0F)));
+			new Matrix4f(event.getLevelRenderState().cameraRenderState.projectionMatrix));
 	Vec3 cameraPosition = camera.position();
 	frustum.prepare(cameraPosition.x, cameraPosition.y, cameraPosition.z);
 	LEVEL_STAGE_RENDER_HANDLERS.forEach(handler -> {
@@ -69,9 +71,12 @@ public class NuclearScienceClientEvents {
 		// but visual parity is
 		// unverified (a fresh world has no cloud chamber to exercise it). See
 		// PORTING_NOTES_1.21.8.md.
+		// MC 26.1: getModelViewMatrix() returns the immutable Matrix4fc; the handler
+		// contract takes a mutable Matrix4f, so copy the snapshot (same as
+		// ElectrodynamicsClientEvents#renderLevelStage).
 		handler.render(camera, frustum, event.getLevelRenderer(), poseStack,
-			event.getModelViewMatrix(), minecraft, (int) event.getLevelRenderState().gameTime,
-			minecraft.getDeltaTracker());
+			new Matrix4f(event.getModelViewMatrix()), minecraft,
+			(int) event.getLevelRenderState().gameTime, minecraft.getDeltaTracker());
 	    }
 	});
     }

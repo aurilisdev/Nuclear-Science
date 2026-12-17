@@ -56,10 +56,10 @@ public class TileSteamFunnel extends GenericTile implements ISteamReceiver {
 	ComponentGasHandlerSimple handler = requireComponent(IComponentType.GasHandler);
 	BlockPos above = getBlockPos().above();
 	if (!handler.isEmpty() && level.getBlockEntity(above) instanceof ISteamReceiver
-		&& level.random.nextInt(3) == 0) {
-	    double offsetFX = above.getX() + level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
-	    double offsetFY = above.getY() + level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
-	    double offsetFZ = above.getZ() + level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
+		&& level.getRandom().nextInt(3) == 0) {
+	    double offsetFX = above.getX() + level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
+	    double offsetFY = above.getY() + level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
+	    double offsetFZ = above.getZ() + level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 
 	    level.addParticle(ParticleTypes.SMOKE, offsetFX + 0.5D, offsetFY + 0.5D, offsetFZ + 0.5D, 0.0D, 0.0D, 0.0D);
 	}

@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package nuclearscience.common.recipe.categories.fluiditem2item.specificmachines;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;

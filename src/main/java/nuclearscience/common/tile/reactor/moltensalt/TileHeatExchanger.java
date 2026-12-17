@@ -78,7 +78,7 @@ public class TileHeatExchanger extends GenericTile {
 		for (int k = 0; k < STEAM_GEN_DIAMETER; k++) {
 		    boolean isReactor2d = i - STEAM_GEN_DIAMETER / 2 == 0 && k - STEAM_GEN_DIAMETER / 2 == 0;
 		    if (isReactor2d && j == 0) {
-			if (!level.isClientSide() && level.random.nextFloat() < temperature.getValue()
+			if (!level.isClientSide() && level.getRandom().nextFloat() < temperature.getValue()
 				/ (TileMSReactorCore.MELTDOWN_TEMPERATURE * 20.0 * STEAM_GEN_DIAMETER
 					* STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
 			    if (level.getBlockState(worldPosition).hasProperty(BlockStateProperties.WATERLOGGED)) {
@@ -120,7 +120,7 @@ public class TileHeatExchanger extends GenericTile {
 							    / temperature.getValue()))),
 				    temperature.getValue().intValue());
 			}
-			if (level.random.nextFloat() < temperature.getValue() / (TileMSReactorCore.MELTDOWN_TEMPERATURE
+			if (level.getRandom().nextFloat() < temperature.getValue() / (TileMSReactorCore.MELTDOWN_TEMPERATURE
 				* 20.0 * STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
 			    if (level.getBlockState(offpos).is(Blocks.WATER)) {
 				level.setBlockAndUpdate(offpos, Blocks.AIR.defaultBlockState());
@@ -135,17 +135,17 @@ public class TileHeatExchanger extends GenericTile {
 				cachedReceivers[i][j][k] = null;
 			    }
 			}
-		    } else if (level.isClientSide() && level.random.nextFloat() < temperature.getValue()
+		    } else if (level.isClientSide() && level.getRandom().nextFloat() < temperature.getValue()
 			    / (TileMSReactorCore.MELTDOWN_TEMPERATURE * 3)) {
 			double offsetFX = offsetX
-				+ level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
+				+ level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 			double offsetFY = offsetY
-				+ level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
+				+ level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 			double offsetFZ = offsetZ
-				+ level.random.nextDouble() / 2.0 * (level.random.nextBoolean() ? -1 : 1);
+				+ level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 			level.addParticle(ParticleTypes.BUBBLE, offsetFX + 0.5D, offsetFY + 0.20000000298023224D,
 				offsetFZ + 0.5D, 0.0D, 0.0D, 0.0D);
-			if (level.random.nextInt(3) == 0) {
+			if (level.getRandom().nextInt(3) == 0) {
 			    level.addParticle(ParticleTypes.SMOKE, offsetFX + 0.5D, offsetFY + 0.5D, offsetFZ + 0.5D,
 				    0.0D, 0.0D, 0.0D);
 			}

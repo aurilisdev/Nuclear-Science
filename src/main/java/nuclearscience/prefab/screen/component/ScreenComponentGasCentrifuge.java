@@ -2,7 +2,7 @@ package nuclearscience.prefab.screen.component;
 
 import java.util.function.DoubleSupplier;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import nuclearscience.NuclearScience;
@@ -30,7 +30,7 @@ public class ScreenComponentGasCentrifuge extends ScreenComponentGeneric {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, final int xAxis, final int yAxis, final int guiWidth,
+    public void renderBackground(GuiGraphicsExtractor graphics, final int xAxis, final int yAxis, final int guiWidth,
 	    final int guiHeight) {
 	super.renderBackground(graphics, xAxis, yAxis, guiWidth, guiHeight);
 

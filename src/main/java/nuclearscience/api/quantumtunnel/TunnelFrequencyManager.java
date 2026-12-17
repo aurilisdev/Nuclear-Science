@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.UUID;
 
+import org.jspecify.annotations.Nullable;
+
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import nuclearscience.common.settings.NuclearConfig;
@@ -14,6 +16,8 @@ public class TunnelFrequencyManager {
 
     public static void addPlayerFrequency(UUID player, TunnelFrequency frequency) {
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return;
 	HashMap<UUID, HashSet<TunnelFrequency>> map = level.getData(NuclearScienceAttachmentTypes.CHANNEL_MAP);
 	if (!map.containsKey(player)) {
 	    map.put(player, new HashSet<>());
@@ -30,6 +34,8 @@ public class TunnelFrequencyManager {
 	if (!frequency.getCreatorId().equals(requester))
 	    return;
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return;
 	HashMap<UUID, HashSet<TunnelFrequency>> map = level.getData(NuclearScienceAttachmentTypes.CHANNEL_MAP);
 	if (!map.containsKey(player))
 	    return;
@@ -43,6 +49,8 @@ public class TunnelFrequencyManager {
 
     public static boolean isValidTunnelID(UUID proposedFrequencyID) {
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return false;
 	HashMap<UUID, HashSet<TunnelFrequency>> map = level.getData(NuclearScienceAttachmentTypes.CHANNEL_MAP);
 	for (Map.Entry<UUID, HashSet<TunnelFrequency>> entry : map.entrySet()) {
 	    if (entry.getValue().size() > NuclearConfig.getInstance().QUANTUM_TUNNEL_FREQUENCY_CAP_PER_PLAYER.get())
@@ -57,6 +65,8 @@ public class TunnelFrequencyManager {
 
     public static boolean doesFrequencyExist(TunnelFrequency tunnelFrequency) {
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return false;
 	HashMap<UUID, HashSet<TunnelFrequency>> map = level.getData(NuclearScienceAttachmentTypes.CHANNEL_MAP);
 	for (Map.Entry<UUID, HashSet<TunnelFrequency>> entry : map.entrySet()) {
 	    for (TunnelFrequency id : entry.getValue()) {
@@ -71,6 +81,8 @@ public class TunnelFrequencyManager {
 	if (!frequency.getCreatorId().equals(requester))
 	    return;
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return;
 	HashMap<UUID, HashSet<TunnelFrequency>> map = level.getData(NuclearScienceAttachmentTypes.CHANNEL_MAP);
 	if (!map.containsKey(player)) {
 	    map.put(player, new HashSet<>());
@@ -95,6 +107,8 @@ public class TunnelFrequencyManager {
     public static HashMap<UUID, HashSet<TunnelFrequency>> getFrequenciesForPlayerClient(UUID playerID) {
 	HashMap<UUID, HashSet<TunnelFrequency>> values = new HashMap<>();
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return new HashMap<>();
 	HashMap<UUID, HashSet<TunnelFrequency>> map = level.getData(NuclearScienceAttachmentTypes.CHANNEL_MAP);
 
 	values.put(TunnelFrequency.PUBLIC_ID, map.getOrDefault(TunnelFrequency.PUBLIC_ID, new HashSet<>()));
@@ -107,6 +121,8 @@ public class TunnelFrequencyManager {
     public static void wipeAllFrequencies() {
 
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return;
 
 	level.setData(NuclearScienceAttachmentTypes.CHANNEL_MAP, new HashMap<>());
 	level.setData(NuclearScienceAttachmentTypes.TUNNEL_MAP, new HashMap<>());
@@ -116,6 +132,8 @@ public class TunnelFrequencyManager {
     public static void wipePublicFrequencies() {
 
 	ServerLevel level = getOverworld();
+	if (level == null)
+	    return;
 
 	HashMap<UUID, HashSet<TunnelFrequency>> map = level.getData(NuclearScienceAttachmentTypes.CHANNEL_MAP);
 	HashMap<TunnelFrequency, TunnelFrequencyBuffer> connectionMap = level
@@ -137,8 +155,9 @@ public class TunnelFrequencyManager {
 
     }
 
-    private static ServerLevel getOverworld() {
-	return ServerLifecycleHooks.getCurrentServer().overworld();
+    private static @Nullable ServerLevel getOverworld() {
+	var server = ServerLifecycleHooks.getCurrentServer();
+	return server == null ? null : server.overworld();
     }
 
 }

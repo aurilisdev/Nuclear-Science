@@ -1,8 +1,8 @@
 package nuclearscience.prefab.screen.component.quantumtunnel;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -26,7 +26,7 @@ public class ButtonTunnelFrequency extends ScreenComponentButton<ButtonTunnelFre
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
+    public void renderBackground(GuiGraphicsExtractor graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
 	if (!isVisible())
 	    return;
 
@@ -53,12 +53,12 @@ public class ButtonTunnelFrequency extends ScreenComponentButton<ButtonTunnelFre
 	if (parFrequency == null)
 	    return;
 
-	graphics.drawString(screen.getFontRenderer(), Component.literal(parFrequency.getName()),
+	graphics.text(screen.getFontRenderer(), Component.literal(parFrequency.getName()),
 		guiWidth + xLocation + 5, guiHeight + yLocation + 5, Color.WHITE.color(), false);
 
 	Player player = level.getPlayerByUUID(parFrequency.getCreatorId());
 
-	graphics.drawString(screen.getFontRenderer(),
+	graphics.text(screen.getFontRenderer(),
 		player != null ? player.getName() : Component.literal(parFrequency.getCreatorFallbackName()),
 		guiWidth + xLocation + 5, guiHeight + yLocation + 15, Color.TEXT_GRAY.color(), false);
 

@@ -3,15 +3,18 @@ package nuclearscience.client;
 import java.util.HashMap;
 import java.util.List;
 
-import net.minecraft.client.renderer.block.model.SimpleModelWrapper;
+import org.jspecify.annotations.Nullable;
+
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -107,13 +110,16 @@ public class NuclearScienceClientRegister {
     public static final StandaloneModelKey<SimpleModelWrapper> MODEL_FISSIONINTERFACE_ROD = new StandaloneModelKey<>(
 	    () -> NuclearScience.rl("block/fissioninterfacerods").toString());
 
-    public static final Identifier TEXTURE_JEIBLACKHOLE = NuclearScience
-	    .rl("block/custom/particleaccelerator_dmblackhole");
     public static final Identifier TEXTURE_FUELCELL = NuclearScience.rl("block/custom/fuelcell");
     public static final Identifier TEXTURE_GATEWAYLASER = NuclearScience.rl("block/custom/gatewaylaser");
 
     private static final HashMap<Identifier, TextureAtlasSprite> CACHED_TEXTUREATLASSPRITES = new HashMap<>();
     private static final List<Identifier> CUSTOM_TEXTURES = List.of(TEXTURE_FUELCELL, TEXTURE_GATEWAYLASER);
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+	event.enqueueWork(NuclearScienceClientRegister::setup);
+    }
 
     public static void setup() {
 
@@ -214,7 +220,7 @@ public class NuclearScienceClientRegister {
 	// needed.
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+	    public @Nullable Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
 		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ((ItemHazmatArmor) stack.getItem()).getHazmatArmorTexture();
 	    }
@@ -223,7 +229,7 @@ public class NuclearScienceClientRegister {
 
 	event.registerItem(new IClientItemExtensions() {
 	    @Override
-	    public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
+	    public @Nullable Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type,
 		    EquipmentClientInfo.Layer layer, Identifier _default) {
 		return ((ItemHazmatArmor) stack.getItem()).getHazmatArmorTexture();
 	    }

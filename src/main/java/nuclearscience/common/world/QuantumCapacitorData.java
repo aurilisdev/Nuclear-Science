@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.UUID;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -33,7 +33,11 @@ public class QuantumCapacitorData extends SavedData {
 	    .group(Codec.list(CapacitorEntry.CODEC).fieldOf("list").forGetter(QuantumCapacitorData::writeEntries))
 	    .apply(instance, QuantumCapacitorData::readEntries));
 
-    public static final SavedDataType<QuantumCapacitorData> TYPE = new SavedDataType<>(DATANAME,
+    // MC 26.1: SavedDataType is a record keyed by an Identifier (the String-taking
+    // overloads are gone). Namespaced with the mod id; no released 26.1 worlds exist,
+    // so there is no legacy save-file name to preserve.
+    public static final SavedDataType<QuantumCapacitorData> TYPE = new SavedDataType<QuantumCapacitorData>(
+	    net.minecraft.resources.Identifier.fromNamespaceAndPath(nuclearscience.NuclearScience.ID, DATANAME),
 	    QuantumCapacitorData::new, CODEC);
 
     public HashMap<UUID, HashMap<Integer, Double>> powermapping = new HashMap<>();

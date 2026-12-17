@@ -88,7 +88,7 @@ public class TileMSReactorCore extends GenericTile {
 	currentWaste.setValue(currentWaste.getValue() + wasteProduced);
 	currentFuel.setValue(currentFuel.getValue() - fuelUse);
 	temperature.setValue(
-		temperature.getValue() + (MELTDOWN_TEMPERATURE * insertDecimal * (1.2 + level.random.nextDouble() / 5.0)
+		temperature.getValue() + (MELTDOWN_TEMPERATURE * insertDecimal * (1.2 + level.getRandom().nextDouble() / 5.0)
 			- temperature.getValue()) / 600.0);
 
 	if (level.getBlockEntity(worldPosition.above()) instanceof TileMoltenSaltPipe pipe && !pipe.isRemoved()) {

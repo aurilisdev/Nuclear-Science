@@ -52,10 +52,10 @@ public class TileMSRFuelPreProcessor extends GenericTile {
     protected void tickClient(Level level, ComponentTickable tickable) {
 	boolean running = this.<ComponentProcessor>requireComponent(IComponentType.Processor).isActive(0);
 	if (running) {
-	    if (level.random.nextDouble() < 0.15) {
-		level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.random.nextDouble(),
-			worldPosition.getY() + level.random.nextDouble() * 0.4 + 0.5,
-			worldPosition.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+	    if (level.getRandom().nextDouble() < 0.15) {
+		level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextDouble(),
+			worldPosition.getY() + level.getRandom().nextDouble() * 0.4 + 0.5,
+			worldPosition.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
 	    }
 	    clientTicks++;
 	}

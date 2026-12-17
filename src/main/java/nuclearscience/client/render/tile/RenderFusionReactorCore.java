@@ -1,7 +1,6 @@
 package nuclearscience.client.render.tile;
 
 import org.joml.Matrix4f;
-import org.joml.Quaternionf;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -54,13 +53,15 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 
     public void renderFloatingText(PoseStack matrixStackIn, MultiBufferSource bufferIn, Component text, float x,
 	    float y, float z, int color, int combinedLightIn) {
+	Camera camera = minecraft().getEntityRenderDispatcher().camera;
+	if (camera == null)
+	    return;
+
 	matrixStackIn.pushPose();
 
 	matrixStackIn.translate(x, y, z);
 
 	matrixStackIn.scale(-0.025F, -0.025F, 0.025F);
-
-	Camera camera = minecraft().getEntityRenderDispatcher().camera;
 
 	// MC 1.21.11 removed Camera#getYRot/getXRot; the camera's rotation quaternion is the direct
 	// replacement for this hand-built billboard orientation (rotationYXZ(yaw, -pitch, 0)).

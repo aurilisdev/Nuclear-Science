@@ -31,22 +31,23 @@ public class TileFissionInterface extends GenericTileInterface implements IFissi
     @Override
     public void tickServer(Level level, ComponentTickable tickable) {
 	super.tickServer(level, tickable);
-	ReactorLogisticsNetwork network = getNetworkCable(TileReactorLogisticsCable.class)
-		.map(TileReactorLogisticsCable::getNetwork).filter(ReactorLogisticsNetwork::isControllerActive)
-		.orElse(null);
+	var networkOpt = getNetworkCable(TileReactorLogisticsCable.class)
+		.map(TileReactorLogisticsCable::getNetwork).filter(ReactorLogisticsNetwork::isControllerActive);
 
-	if (network == null) {
+	if (networkOpt.isEmpty()) {
 	    insertion.setValue(0);
 	    return;
 	}
 
+	ReactorLogisticsNetwork network = networkOpt.orElseThrow();
 	TileControlRodModule controlRod = network.getControlRod(controlRodLocation.getValue());
 	insertion.setValue(controlRod == null ? 0 : controlRod.insertion.getValue());
 
 	TileSupplyModule supplyModule = network.getSupplyModule(supplyModuleLocation.getValue());
-	TileFissionReactorCore core = getReactor(TileFissionReactorCore.class).orElse(null);
-	if (supplyModule == null || core == null)
+	var coreOpt = getReactor(TileFissionReactorCore.class);
+	if (supplyModule == null || coreOpt.isEmpty())
 	    return;
+	TileFissionReactorCore core = coreOpt.orElseThrow();
 
 	ComponentInventory coreInv = core.requireComponent(IComponentType.Inventory);
 	ComponentInventory supplyInv = supplyModule.requireComponent(IComponentType.Inventory);

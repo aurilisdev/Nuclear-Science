@@ -12,7 +12,10 @@ import nuclearscience.api.quantumtunnel.TunnelFrequencyManager;
 public class ServerBarrierMethods {
     public static void createNewPacket(UUID creator, FrequencyType type, String name) {
 
-	Level world = ServerLifecycleHooks.getCurrentServer().overworld();
+	var server = ServerLifecycleHooks.getCurrentServer();
+	if (server == null)
+	    return;
+	Level world = server.overworld();
 
 	Player player = world.getPlayerByUUID(creator);
 

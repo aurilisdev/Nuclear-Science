@@ -37,12 +37,14 @@ public class RenderQuantumTunnel extends AbstractTileRenderer<TileQuantumTunnel>
 	matrixStackIn.scale(scale, scale, scale);
 	float distance = (float) Math.sqrt(1 + player.distanceToSqr(tileEntityIn.getBlockPos().getX() + 0.5,
 		tileEntityIn.getBlockPos().getY() + 0.5, tileEntityIn.getBlockPos().getZ() + 0.5));
-	RenderingUtils.renderStar(matrixStackIn, bufferIn, level.getLevelData().getDayTime() + partialTicks,
-		(int) (250 / distance), level.random.nextFloat() * 0.2f + 0.1f, 0, 0, 1f, false);
-	RenderingUtils.renderStar(matrixStackIn, bufferIn, level.getLevelData().getDayTime() + 20f + partialTicks,
-		(int) (250 / distance), level.random.nextFloat() * 0.1f + 0.3f, 0, 0, 0.6f, false);
-	RenderingUtils.renderStar(matrixStackIn, bufferIn, level.getLevelData().getDayTime() + 40f + partialTicks,
-		(int) (250 / distance), level.random.nextFloat() * 0.3f + 0.5f, 0, 0, 0.2f, false);
+	// MC 26.1 removed LevelData#getDayTime(); the mod-24000 gameTime is the same day time
+	// (same substitution as Electrodynamics' solar panels).
+	RenderingUtils.renderStar(matrixStackIn, bufferIn, (level.getLevelData().getGameTime() % 24000L) + partialTicks,
+		(int) (250 / distance), level.getRandom().nextFloat() * 0.2f + 0.1f, 0, 0, 1f, false);
+	RenderingUtils.renderStar(matrixStackIn, bufferIn, (level.getLevelData().getGameTime() % 24000L) + 20f + partialTicks,
+		(int) (250 / distance), level.getRandom().nextFloat() * 0.1f + 0.3f, 0, 0, 0.6f, false);
+	RenderingUtils.renderStar(matrixStackIn, bufferIn, (level.getLevelData().getGameTime() % 24000L) + 40f + partialTicks,
+		(int) (250 / distance), level.getRandom().nextFloat() * 0.3f + 0.5f, 0, 0, 0.2f, false);
 	matrixStackIn.popPose();
     }
 

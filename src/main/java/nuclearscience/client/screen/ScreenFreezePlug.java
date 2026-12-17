@@ -21,7 +21,7 @@ public class ScreenFreezePlug extends GenericScreen<ContainerFreezePlug> {
 		.wattage(NuclearConfig.getInstance().FREEZEPLUG_USAGE_PER_TICK.get() * 20));
 	addComponent(new ScreenComponentMultiLabel(0, 0, graphics -> menu.getSafeHost().ifPresent(plug -> {
 	    if (plug.isFrozen()) {
-		graphics.drawString(font,
+		graphics.text(font,
 			NuclearTextUtils
 				.gui("freezeplug.status",
 					NuclearTextUtils.gui("freezeplug.frozen").withStyle(ChatFormatting.GREEN))
@@ -29,11 +29,11 @@ public class ScreenFreezePlug extends GenericScreen<ContainerFreezePlug> {
 			40, 30, 0, false);
 
 	    } else {
-		graphics.drawString(font, NuclearTextUtils
+		graphics.text(font, NuclearTextUtils
 			.gui("freezeplug.status", NuclearTextUtils.gui("freezeplug.off").withStyle(ChatFormatting.RED))
 			.withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText(), 40, 30, 0, false);
 	    }
-	    graphics.drawString(font, NuclearTextUtils
+	    graphics.text(font, NuclearTextUtils
 		    .gui("freezeplug.saltbonus",
 			    ChatFormatter.getChatDisplayShort(plug.getSaltBonus() * 100.0, DisplayUnits.PERCENTAGE)
 				    .withStyle(ChatFormatting.BLACK))

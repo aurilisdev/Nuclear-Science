@@ -3,6 +3,7 @@ package nuclearscience.common.tile.reactor.logisticsnetwork.interfaces;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import nuclearscience.common.tile.reactor.logisticsnetwork.TileControlRodModule;
 import net.minecraft.world.level.block.state.BlockState;
 import nuclearscience.common.network.ReactorLogisticsNetwork;
 import nuclearscience.common.tile.reactor.logisticsnetwork.TileReactorLogisticsCable;
@@ -27,7 +28,7 @@ public class TileMSInterface extends GenericTileInterface implements IMSControlR
 
 	insertion.setValue(getNetworkCable(TileReactorLogisticsCable.class).map(TileReactorLogisticsCable::getNetwork)
 		.filter(ReactorLogisticsNetwork::isControllerActive)
-		.map(network -> network.getControlRod(controlRodLocation.getValue()))
+		.<TileControlRodModule>map(network -> network.getControlRod(controlRodLocation.getValue()))
 		.map(controlRod -> controlRod.insertion.getValue()).orElse(0));
     }
 

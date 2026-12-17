@@ -14,6 +14,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.Identifier;
@@ -49,9 +50,11 @@ import nuclearscience.compatibility.jei.utils.psuedorecipes.PsuedoGasCentrifugeR
 import nuclearscience.prefab.utils.RecipeUtils;
 import nuclearscience.registers.NuclearScienceFluids;
 import nuclearscience.registers.NuclearScienceGases;
+import nuclearscience.registers.NuclearScienceItems;
 import nuclearscience.registers.NuclearScienceRecipies;
 import voltaic.api.gas.Gas;
 import voltaic.api.gas.GasStack;
+import voltaic.compatibility.jei.VoltaicJEIPlugin;
 import voltaic.compatibility.jei.utils.ingredients.VoltaicJeiTypes;
 import voltaic.registers.VoltaicGases;
 
@@ -63,6 +66,11 @@ public class NuclearSciencePlugin implements IModPlugin {
     @Override
     public Identifier getPluginUid() {
 	return ID;
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+	VoltaicJEIPlugin.registerItemVariants(registration, NuclearScienceItems.ITEM_GEIGERCOUNTER.get());
     }
 
     @Override

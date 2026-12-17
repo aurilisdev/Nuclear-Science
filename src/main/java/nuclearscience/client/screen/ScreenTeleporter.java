@@ -1,12 +1,12 @@
 package nuclearscience.client.screen;
 
 import electrodynamics.prefab.utilities.ElectroTextUtils;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -33,9 +33,9 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
     private boolean needsUpdate = true;
 
     public ScreenTeleporter(ContainerTeleporter container, Inventory inv, Component title) {
-	super(container, inv, title);
-	imageHeight += 50;
-	inventoryLabelY += 50;
+	// MC 26.1: imageWidth/imageHeight are final ctor parameters of AbstractContainerScreen;
+	// pass the enlarged panel (default 176x166 + 50) to super instead of assigning after.
+	super(container, inv, title, 176, 166 + 50);
 
 	addComponent(
 		new ScreenComponentSimpleLabel(30, 20, 10, Color.TEXT_GRAY, () -> container.getSafeHost().map(tile -> {
@@ -164,8 +164,8 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-	super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 	if (needsUpdate) {
 	    menu.getSafeHost().ifPresent(safeHost -> {
 		needsUpdate = false;

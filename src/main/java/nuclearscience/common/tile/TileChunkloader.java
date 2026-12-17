@@ -29,10 +29,10 @@ public class TileChunkloader extends GenericTile {
 
 	int offset = 1;
 	ChunkPos currChunkPos = world.getChunk(pos).getPos();
-	int lowerXOffset = currChunkPos.x - offset;
-	int lowerZOffset = currChunkPos.z - offset;
+	int lowerXOffset = currChunkPos.x() - offset;
+	int lowerZOffset = currChunkPos.z() - offset;
 
-	int delta = currChunkPos.x + offset - lowerXOffset;
+	int delta = currChunkPos.x() + offset - lowerXOffset;
 
 	BlockPos[][] ownerPos = new BlockPos[delta + 1][delta + 1];
 

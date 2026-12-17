@@ -2,7 +2,7 @@ package nuclearscience.common.item;
 
 import java.util.function.Function;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -58,18 +58,19 @@ public class ItemGeigerCounter extends ItemElectric {
 	    if (slot == EquipmentSlot.MAINHAND
 		    || player.getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof ItemGeigerCounter) {
 		if (noPower) {
-		    player.displayClientMessage(NuclearTextUtils.chatMessage("geigercounter.nopower"), true);
+		    // MC 26.1 removed Player#displayClientMessage; the action-bar variant is gone.
+		    player.sendSystemMessage(NuclearTextUtils.chatMessage("geigercounter.nopower"));
 		} else {
-		    player.displayClientMessage(
-			    ChatFormatter.getChatDisplay(recievedRads.amount(), DisplayUnits.RAD, 3, true), true);
+		    player.sendSystemMessage(
+			    ChatFormatter.getChatDisplay(recievedRads.amount(), DisplayUnits.RAD, 3, true));
 		}
 
 	    }
 
 	    if (!noPower && recievedRads.amount() > 0
-		    && worldIn.random.nextFloat() * 50 * 60.995 / 3 < recievedRads.amount()) {
+		    && worldIn.getRandom().nextFloat() * 50 * 60.995 / 3 < recievedRads.amount()) {
 
-		SoundEvent sound = switch (worldIn.random.nextIntBetweenInclusive(1, 6)) {
+		SoundEvent sound = switch (worldIn.getRandom().nextIntBetweenInclusive(1, 6)) {
 		case 2 -> NuclearScienceSounds.SOUND_GEIGERCOUNTER_2.get();
 		case 3 -> NuclearScienceSounds.SOUND_GEIGERCOUNTER_3.get();
 		case 4 -> NuclearScienceSounds.SOUND_GEIGERCOUNTER_4.get();

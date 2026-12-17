@@ -49,15 +49,15 @@ public class ScreenRadioisotopeGenerator extends GenericScreen<ContainerRadioiso
 	    TransferPack transfer = TransferPack.ampsVoltage(
 		    currentOutput / NuclearConfig.getInstance().RADIOISOTOPEGENERATOR_VOLTAGE.get(),
 		    NuclearConfig.getInstance().RADIOISOTOPEGENERATOR_VOLTAGE.get());
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    NuclearTextUtils.gui("machine.current",
 			    ChatFormatter.getChatDisplayShort(transfer.getAmps(), DisplayUnits.AMPERE)),
 		    inventoryLabelX + 60, inventoryLabelY - 48, Color.TEXT_GRAY.color(), false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    NuclearTextUtils.gui("machine.output",
 			    ChatFormatter.getChatDisplayShort(transfer.getWatts(), DisplayUnits.WATT)),
 		    inventoryLabelX + 60, inventoryLabelY - 35, Color.TEXT_GRAY.color(), false);
-	    graphics.drawString(font,
+	    graphics.text(font,
 		    NuclearTextUtils.gui("machine.voltage",
 			    ChatFormatter.getChatDisplayShort(transfer.getVoltage(), DisplayUnits.VOLTAGE)),
 		    inventoryLabelX + 60, inventoryLabelY - 22, Color.TEXT_GRAY.color(), false);

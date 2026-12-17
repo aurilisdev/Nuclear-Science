@@ -62,7 +62,7 @@ public class TileThermometerModule extends GenericTileInterfaceBound {
 
 	double temp = getNetworkCable(TileReactorLogisticsCable.class).map(TileReactorLogisticsCable::getNetwork)
 		.filter(ReactorLogisticsNetwork::isControllerActive)
-		.map(network -> network.getInterface(interfaceLocation.getValue()))
+		.<GenericTileInterface>map(network -> network.getInterface(interfaceLocation.getValue()))
 		.filter(inter -> inter.getInterfaceType() == type).flatMap(GenericTileInterface::getReactor)
 		.map(reactor -> {
 		    if (reactor instanceof TileFissionReactorCore core) {

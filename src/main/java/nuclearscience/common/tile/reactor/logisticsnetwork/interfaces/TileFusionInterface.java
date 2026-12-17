@@ -24,16 +24,17 @@ public class TileFusionInterface extends GenericTileInterface {
     @Override
     public void tickServer(Level level, ComponentTickable tickable) {
 	super.tickServer(level, tickable);
-	ReactorLogisticsNetwork network = getNetworkCable(TileReactorLogisticsCable.class)
-		.map(TileReactorLogisticsCable::getNetwork).filter(ReactorLogisticsNetwork::isControllerActive)
-		.orElse(null);
-	if (network == null)
+	var networkOpt = getNetworkCable(TileReactorLogisticsCable.class)
+		.map(TileReactorLogisticsCable::getNetwork).filter(ReactorLogisticsNetwork::isControllerActive);
+	if (networkOpt.isEmpty())
 	    return;
 
+	ReactorLogisticsNetwork network = networkOpt.orElseThrow();
 	TileSupplyModule supplyModule = network.getSupplyModule(supplyModuleLocation.getValue());
-	TileFusionReactorCore core = getReactor(TileFusionReactorCore.class).orElse(null);
-	if (supplyModule == null || core == null)
+	var coreOpt = getReactor(TileFusionReactorCore.class);
+	if (supplyModule == null || coreOpt.isEmpty())
 	    return;
+	TileFusionReactorCore core = coreOpt.orElseThrow();
 
 	ComponentInventory supplyInv = supplyModule.requireComponent(IComponentType.Inventory);
 

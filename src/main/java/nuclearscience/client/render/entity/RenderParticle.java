@@ -8,7 +8,8 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
+// MC 26.1: CameraRenderState moved to the level renderer state subpackage.
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import nuclearscience.common.entity.EntityParticle;
 import voltaic.prefab.utilities.RenderingUtils;
 

@@ -7,7 +7,6 @@ import java.util.List;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -42,9 +41,9 @@ public class ScreenQuantumTunnel extends GenericScreen<ContainerQuantumTunnel> {
     public ScreenComponentVerticalSlider slider;
 
     public ScreenQuantumTunnel(ContainerQuantumTunnel container, Inventory playerInventory, Component title) {
-	super(container, playerInventory, title);
-
-	imageHeight += 35;
+	// MC 26.1: imageWidth/imageHeight are final ctor parameters of AbstractContainerScreen;
+	// pass the enlarged panel (default 176x166 + 35) to super instead of assigning after.
+	super(container, playerInventory, title, 176, 166 + 35);
 
 	frequencyWrapper = new WrapperQuantumTunnelFrequencies(this, 0, 0);
 
@@ -161,8 +160,7 @@ public class ScreenQuantumTunnel extends GenericScreen<ContainerQuantumTunnel> {
     @Override
     public boolean keyPressed(KeyEvent event) {
 	InputConstants.Key mouseKey = InputConstants.getKey(event);
-	Minecraft minecraft = this.minecraft;
-	if (minecraft != null && minecraft.options.keyInventory.isActiveAndMatches(mouseKey)
+	if (minecraft.options.keyInventory.isActiveAndMatches(mouseKey)
 		&& newFrequencyWrapper.nameEditBox.isFocused())
 	    return false;
 	return super.keyPressed(event);

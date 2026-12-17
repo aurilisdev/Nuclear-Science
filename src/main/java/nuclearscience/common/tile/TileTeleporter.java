@@ -2,12 +2,12 @@ package nuclearscience.common.tile;
 
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -110,10 +110,13 @@ public class TileTeleporter extends GenericTile {
     }
 
     private @Nullable ServerLevel getDestinationLevel() {
-	ServerLevel level = ServerLifecycleHooks.getCurrentServer()
+	var server = ServerLifecycleHooks.getCurrentServer();
+	if (server == null)
+	    return null;
+	ServerLevel level = server
 		.getLevel(ResourceKey.create(Registries.DIMENSION, dimension.getValue()));
 	if (level == null)
-	    return (ServerLevel) getLevel();
+	    return getLevel() instanceof ServerLevel current ? current : null;
 	return level;
     }
 

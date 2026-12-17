@@ -56,25 +56,28 @@ public class NuclearScienceRecipies {
     // O2O
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FissionReactorRecipe>> FISSION_REACTOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(FissionReactorRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<>(FissionReactorRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<FissionReactorRecipe>(FissionReactorRecipe::new).toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FuelReprocessorRecipe>> FUEL_REPROCESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(FuelReprocessorRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<>(FuelReprocessorRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<FuelReprocessorRecipe>(FuelReprocessorRecipe::new).toSerializer());
 
     // FLUIDITEM2GAS
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NuclearBoilerRecipe>> NUCLEAR_BOILER_SERIALIZER = RECIPE_SERIALIZER
 	    .register(NuclearBoilerRecipe.RECIPE_GROUP,
-		    () -> new FluidItem2GasRecipeSerializer<>(NuclearBoilerRecipe::new));
+		    () -> new FluidItem2GasRecipeSerializer<NuclearBoilerRecipe>(NuclearBoilerRecipe::new).toSerializer());
 
     // FLUIDITEM2ITEM
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ChemicalExtractorRecipe>> CHEMICAL_EXTRACTOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(ChemicalExtractorRecipe.RECIPE_GROUP,
-		    () -> new FluidItem2ItemRecipeSerializer<>(ChemicalExtractorRecipe::new));
+		    () -> new FluidItem2ItemRecipeSerializer<ChemicalExtractorRecipe>(ChemicalExtractorRecipe::new)
+			    .toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<RadioactiveProcessorRecipe>> RADIOACTIVE_PROCESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(RadioactiveProcessorRecipe.RECIPE_GROUP,
-		    () -> new FluidItem2ItemRecipeSerializer<>(RadioactiveProcessorRecipe::new));
+		    () -> new FluidItem2ItemRecipeSerializer<RadioactiveProcessorRecipe>(RadioactiveProcessorRecipe::new)
+			    .toSerializer());
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MSRFuelPreProcessorRecipe>> MSR_FUEL_PREPROCESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(MSRFuelPreProcessorRecipe.RECIPE_GROUP,
-		    () -> new FluidItem2ItemRecipeSerializer<>(MSRFuelPreProcessorRecipe::new));
+		    () -> new FluidItem2ItemRecipeSerializer<MSRFuelPreProcessorRecipe>(MSRFuelPreProcessorRecipe::new)
+			    .toSerializer());
 
 }
