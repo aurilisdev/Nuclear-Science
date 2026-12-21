@@ -10,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -75,7 +74,8 @@ public class TileTeleporter extends GenericTile {
 
 	AABB entityCheckArea = AABB.encapsulatingFullBlocks(getBlockPos(), getBlockPos().offset(1, 2, 1));
 
-	List<Player> players = level.getEntities(EntityType.PLAYER, entityCheckArea, en -> true);
+	// MC 26.2: EntityType.PLAYER is gone; the class-typed query is the surviving equivalent.
+	List<Player> players = level.getEntitiesOfClass(Player.class, entityCheckArea, en -> true);
 
 	if (players.isEmpty()) {
 	    cooldown.setValue(5);

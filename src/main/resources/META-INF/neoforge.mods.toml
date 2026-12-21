@@ -16,7 +16,7 @@ displayName="${mod_name}" #mandatory
 
 displayURL="https://github.com/aurilisdev/Nuclear-Science" #optional
 
-logoFile="nuclearscience.png" #optional
+iconFile="nuclearscience.png" #optional
 
 credits="Thanks to all contributors" #optional
 

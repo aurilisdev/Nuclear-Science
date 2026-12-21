@@ -3,7 +3,7 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -33,7 +33,7 @@ public class RenderNuclearBoiler extends AbstractTileRenderer<TileNuclearBoiler>
     }
 
     @Override
-    public void render(TileNuclearBoiler tile, float partialTicks, PoseStack matrix, MultiBufferSource buffer,
+    public void render(TileNuclearBoiler tile, float partialTicks, PoseStack matrix, GeometryBufferSource buffer,
 	    int light, int overlay, Vec3 cameraPos) {
 
 	matrix.pushPose();

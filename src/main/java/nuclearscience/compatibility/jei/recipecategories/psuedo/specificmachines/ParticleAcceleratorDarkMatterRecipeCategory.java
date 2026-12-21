@@ -6,8 +6,8 @@ import java.util.List;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.DestFactor;
-import com.mojang.blaze3d.platform.SourceFactor;
+// MC 26.2: SourceFactor/DestFactor were consolidated into a single BlendFactor type.
+import com.mojang.blaze3d.platform.BlendFactor;
 
 import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.types.PsuedoItem2ItemRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -51,8 +51,8 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
 	    .builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
 	    .withLocation(NuclearScience.rl("pipeline/jei_particle_accelerator_black_hole"))
 	    // MC 26.1: RenderPipeline.Builder lost withBlend; blending lives in ColorTargetState.
-	    .withColorTargetState(new ColorTargetState(new BlendFunction(SourceFactor.ONE_MINUS_SRC_COLOR,
-		    DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO)))
+	    .withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.ONE_MINUS_SRC_COLOR,
+		    BlendFactor.ONE_MINUS_SRC_ALPHA, BlendFactor.ONE, BlendFactor.ZERO)))
 	    .build();
 
     public static final ScreenObject ATOM_TOP = new ScreenObject(NuclearJeiTextures.PARTICLEACCELERATOR_DMATOM, 60, 16);

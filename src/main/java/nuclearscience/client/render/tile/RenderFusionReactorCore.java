@@ -7,9 +7,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import nuclearscience.client.render.NSWorldText;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -28,7 +28,7 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 
     @Override
     public void render(TileFusionReactorCore tileEntityIn, float partialTicks, PoseStack matrixStackIn,
-	    MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	BlockPos pos = tileEntityIn.getBlockPos();
 	LocalPlayer player = Minecraft.getInstance().player;
 	if (player == null)
@@ -51,7 +51,7 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 	}
     }
 
-    public void renderFloatingText(PoseStack matrixStackIn, MultiBufferSource bufferIn, Component text, float x,
+    public void renderFloatingText(PoseStack matrixStackIn, GeometryBufferSource bufferIn, Component text, float x,
 	    float y, float z, int color, int combinedLightIn) {
 	Camera camera = minecraft().getEntityRenderDispatcher().camera;
 	if (camera == null)
@@ -78,8 +78,9 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 
 	float xOffset = -font.width(text) / 2f;
 
-	font.drawInBatch(text, xOffset, 0, color, false, matrix4f, bufferIn, DisplayMode.NORMAL, backgroundColor,
-		combinedLightIn);
+	// MC 26.2: Font#drawInBatch is gone; see NSWorldText for the prepareText pipeline (the old
+	// backgroundColor argument maps onto prepareText's background colour).
+	NSWorldText.drawInBatch(font, text, xOffset, 0, color, matrix4f, bufferIn, backgroundColor, combinedLightIn);
 
 	matrixStackIn.popPose();
     }

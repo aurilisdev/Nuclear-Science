@@ -4,9 +4,8 @@ import java.util.List;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -23,7 +22,7 @@ public class RenderTeleporter extends AbstractTileRenderer<TileTeleporter> {
     }
 
     @Override
-    public void render(TileTeleporter tileEntityIn, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
+    public void render(TileTeleporter tileEntityIn, float partialTicks, PoseStack stack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	Level level = tileEntityIn.getLevel();
 	if (level == null)
@@ -38,7 +37,8 @@ public class RenderTeleporter extends AbstractTileRenderer<TileTeleporter> {
 	    AABB bb = AABB.encapsulatingFullBlocks(tileEntityIn.getBlockPos(),
 		    tileEntityIn.getBlockPos().offset(1, 2, 1));
 
-	    List<Player> player = level.getEntities(EntityType.PLAYER, bb, en -> true);
+	    // MC 26.2: EntityType.PLAYER is gone; the class-typed query is the surviving equivalent.
+	    List<Player> player = level.getEntitiesOfClass(Player.class, bb, en -> true);
 	    if (!player.isEmpty()) {
 
 		stack.pushPose();

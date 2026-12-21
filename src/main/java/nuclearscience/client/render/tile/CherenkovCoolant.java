@@ -2,6 +2,7 @@ package nuclearscience.client.render.tile;
 
 import org.jspecify.annotations.Nullable;
 
+import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
@@ -10,11 +11,10 @@ import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderPipelines;
+import voltaic.client.render.GeometryBufferSource;
+import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
@@ -26,16 +26,21 @@ public final class CherenkovCoolant {
 
     // RenderType binds the vanilla matrices and Globals blocks; GameTime lives in
     // Globals.
-    private static final RenderPipeline PIPELINE = RenderPipeline
-	    .builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+    // MC 26.2: RenderPipelines.MATRICES_PROJECTION_SNIPPET/GLOBALS_SNIPPET are gone; the snippet
+    // constants are replaced by explicit bind group layouts (the vsh/fsh imports below still pull
+    // in dynamictransforms.glsl, projection.glsl and globals.glsl). withVertexFormat(Mode) is gone
+    // too: vertex format is now a per-binding call and the primitive type its own.
+    private static final RenderPipeline PIPELINE = RenderPipeline.builder()
+	    .withBindGroupLayout(BindGroupLayouts.GLOBALS)
+	    .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
 	    .withLocation(NuclearScience.rl("pipeline/cherenkov_coolant"))
 	    .withVertexShader(NuclearScience.rl("core/cherenkov_coolant"))
 	    .withFragmentShader(NuclearScience.rl("core/cherenkov_coolant"))
-	    // MC 26.1: withBlend/withDepthWrite are gone; blending lives in ColorTargetState and
-	    // depth writes in DepthStencilState (vanilla's default depth test is LESS_THAN_OR_EQUAL).
+	    // 26.2 uses reversed depth. Clip the slices against opaque blocks without writing depth.
 	    .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING)).withCull(false)
-	    .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
-	    .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS).build();
+	    .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+	    .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+	    .withPrimitiveTopology(PrimitiveTopology.QUADS).build();
 
     // The pipeline is only compiled once it has been registered, so the RenderType
     // is built in that
@@ -44,11 +49,11 @@ public final class CherenkovCoolant {
 
     public static void register(RegisterRenderPipelinesEvent event) {
 	event.registerPipeline(PIPELINE);
-	glow = RenderType.create("nuclearscience_cherenkov_coolant",
-		RenderSetup.builder(PIPELINE).bufferSize(32 * 4 * 32).createRenderSetup());
+	// MC 26.2: RenderSetup.Builder#bufferSize is gone; buffer sizing is implicit now.
+	glow = RenderType.create("nuclearscience_cherenkov_coolant", RenderSetup.builder(PIPELINE).createRenderSetup());
     }
 
-    public static void render(PoseStack matrix, MultiBufferSource buffers, int alpha) {
+    public static void render(PoseStack matrix, GeometryBufferSource buffers, int alpha) {
 	RenderType lGlow = glow;
 	if (lGlow == null)
 	    return;
@@ -60,7 +65,8 @@ public final class CherenkovCoolant {
 	// TODO(1.21.11-open-question): confirm billboard facing parity in-game - no live gate-passed billboard
 	// reference exists in Voltaic/Electrodynamics, so whether this rotation must be conjugated could not
 	// be verified without rendering the coolant volume.
-	matrix.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
+	// MC 26.2: GameRenderer#getMainCamera is now mainCamera.
+	matrix.mulPose(Minecraft.getInstance().gameRenderer.mainCamera().rotation());
 	PoseStack.Pose pose = matrix.last();
 	VertexConsumer out = buffers.getBuffer(lGlow);
 	// Integrate one smooth radial density field. Depth testing clips each sample

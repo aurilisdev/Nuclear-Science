@@ -4,7 +4,7 @@ import java.util.Random;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.BlockPos;
@@ -24,7 +24,7 @@ public class RenderFalloutScrubber extends AbstractTileRenderer<TileFalloutScrub
     }
 
     @Override
-    public void render(TileFalloutScrubber tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
+    public void render(TileFalloutScrubber tile, float partialTicks, PoseStack stack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	stack.pushPose();

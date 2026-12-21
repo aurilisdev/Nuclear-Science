@@ -140,8 +140,8 @@ configurations {
 
 dependencies {
     // Voltaic and Electrodynamics resolve against the 26.1 builds published to mavenLocal.
-    implementation "voltaic:Voltaic:26.1-1.2.4"
-    implementation "electrodynamics:Electrodynamics:26.1-1.1.1"
+    implementation "voltaic:Voltaic:26.2-1.2.4"
+    implementation "electrodynamics:Electrodynamics:26.2-1.1.1"
 
     // NeoForge is supplied by the ModDevGradle `neoForge { version }` block, not an explicit dep.
     compileOnly libs.bundles.jeiApi

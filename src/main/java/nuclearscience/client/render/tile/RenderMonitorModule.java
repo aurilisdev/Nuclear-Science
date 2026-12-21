@@ -6,7 +6,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
+import nuclearscience.client.render.NSWorldText;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -23,7 +24,7 @@ public class RenderMonitorModule extends AbstractTileRenderer<TileMonitorModule>
     }
 
     @Override
-    public void render(TileMonitorModule tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
+    public void render(TileMonitorModule tile, float partialTicks, PoseStack stack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	if (!tile.linked.getValue())
@@ -58,8 +59,8 @@ public class RenderMonitorModule extends AbstractTileRenderer<TileMonitorModule>
 
 	float textX = -width / 2.0f;
 
-	font.drawInBatch(transfer, textX, 0, Color.WHITE.color(), false, matrix4f, bufferIn, Font.DisplayMode.NORMAL, 0,
-		combinedLightIn);
+	// MC 26.2: Font#drawInBatch is gone; see NSWorldText for the prepareText pipeline.
+	NSWorldText.drawInBatch(font, transfer, textX, 0, Color.WHITE.color(), matrix4f, bufferIn, combinedLightIn);
 
 	stack.popPose();
 

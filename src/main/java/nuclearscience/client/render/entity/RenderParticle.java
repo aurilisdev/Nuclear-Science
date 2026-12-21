@@ -2,14 +2,13 @@ package nuclearscience.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 // MC 26.1: CameraRenderState moved to the level renderer state subpackage.
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import nuclearscience.client.render.RecordedBuffers;
 import nuclearscience.common.entity.EntityParticle;
 import voltaic.prefab.utilities.RenderingUtils;
 
@@ -62,8 +61,12 @@ public class RenderParticle extends EntityRenderer<EntityParticle, EntityRenderS
 	    scale = MIN_SCALE + DELTA_SCALE * perc;
 	}
 	matrixStackIn.scale(scale, scale, scale);
-	MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+	// MC 26.2: entity renderers no longer receive a MultiBufferSource; the star is recorded through
+	// RecordedBuffers (pre-transformed values, same as Voltaic's recording mechanism) and replayed
+	// through this renderer's own submit collector while the scaling pose is still on the stack.
+	RecordedBuffers buffers = new RecordedBuffers();
 	RenderingUtils.renderStar(matrixStackIn, buffers, state.ageInTicks, 60, 1, 1, 1, 0.3f, true);
+	buffers.submit(collector, matrixStackIn);
 	matrixStackIn.popPose();
     }
 

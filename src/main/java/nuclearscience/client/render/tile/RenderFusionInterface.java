@@ -2,7 +2,7 @@ package nuclearscience.client.render.tile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -35,7 +35,7 @@ public class RenderFusionInterface extends AbstractTileRenderer<TileFusionInterf
     }
 
     @Override
-    public void render(TileFusionInterface tile, float partialTicks, PoseStack matrix, MultiBufferSource bufferIn,
+    public void render(TileFusionInterface tile, float partialTicks, PoseStack matrix, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	if (tile.getReactor(TileFusionReactorCore.class).isEmpty())
 	    return;
@@ -145,7 +145,7 @@ public class RenderFusionInterface extends AbstractTileRenderer<TileFusionInterf
     }
 
     private static void renderBox(PoseStack matrix, AABB box, Color color, TextureAtlasSprite texture,
-	    MultiBufferSource bufferIn, int combinedLightIn, boolean[] faces) {
+	    GeometryBufferSource bufferIn, int combinedLightIn, boolean[] faces) {
 	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), box, color.rFloat(),
 		color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(),
 		texture.getV1(), combinedLightIn, faces);

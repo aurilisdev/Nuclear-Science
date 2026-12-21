@@ -2,7 +2,7 @@ package nuclearscience.client.render.tile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Direction;
@@ -23,7 +23,7 @@ public class RenderMSInterface extends AbstractTileRenderer<TileMSInterface> {
     }
 
     @Override
-    public void render(TileMSInterface tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
+    public void render(TileMSInterface tile, float partialTicks, PoseStack stack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	stack.pushPose();

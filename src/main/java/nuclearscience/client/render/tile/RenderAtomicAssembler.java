@@ -2,7 +2,7 @@ package nuclearscience.client.render.tile;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -21,7 +21,7 @@ public class RenderAtomicAssembler extends AbstractTileRenderer<TileAtomicAssemb
     }
 
     @Override
-    public void render(TileAtomicAssembler tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn,
+    public void render(TileAtomicAssembler tile, float partialTicks, PoseStack poseStack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	ComponentInventory inv = tile.requireComponent(IComponentType.Inventory);
 	ItemStack stack = inv.getItem(6);

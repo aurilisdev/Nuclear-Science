@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -51,7 +51,7 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
     }
 
     @Override
-    public void render(TileFissionReactorCore tile, float partialTicks, PoseStack matrix, MultiBufferSource bufferIn,
+    public void render(TileFissionReactorCore tile, float partialTicks, PoseStack matrix, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	matrix.pushPose();
 	ComponentInventory inv = tile.requireComponent(IComponentType.Inventory);
@@ -91,7 +91,7 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 	return new AABB(tile.getBlockPos()).inflate(CherenkovCoolant.RADIUS - 0.5F);
     }
 
-    private static void renderDeuteriumCell(Color color, PoseStack matrix, MultiBufferSource bufferIn,
+    private static void renderDeuteriumCell(Color color, PoseStack matrix, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn) {
 	matrix.pushPose();
 
@@ -104,7 +104,7 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 	matrix.popPose();
     }
 
-    private static void renderFuelCell(int cellSlot, ItemStack stack, PoseStack matrix, MultiBufferSource bufferIn,
+    private static void renderFuelCell(int cellSlot, ItemStack stack, PoseStack matrix, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn) {
 	TextureAtlasSprite texture = NuclearScienceClientRegister
 		.getSprite(NuclearScienceClientRegister.TEXTURE_FUELCELL);

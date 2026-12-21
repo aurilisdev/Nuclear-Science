@@ -3,7 +3,7 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -21,7 +21,7 @@ public class RenderCloudChamber extends AbstractTileRenderer<TileCloudChamber> {
     }
 
     @Override
-    public void render(TileCloudChamber tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
+    public void render(TileCloudChamber tile, float partialTicks, PoseStack stack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	ClientLevel level = level();
 	if (level == null || !tile.active.getValue())

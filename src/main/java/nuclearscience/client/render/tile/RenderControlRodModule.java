@@ -6,7 +6,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
+import nuclearscience.client.render.NSWorldText;
+import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.core.Direction;
@@ -31,7 +32,7 @@ public class RenderControlRodModule extends AbstractTileRenderer<TileControlRodM
     }
 
     @Override
-    public void render(TileControlRodModule tile, float partialTicks, PoseStack stack, MultiBufferSource bufferIn,
+    public void render(TileControlRodModule tile, float partialTicks, PoseStack stack, GeometryBufferSource bufferIn,
 	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 	stack.pushPose();
 
@@ -83,8 +84,8 @@ public class RenderControlRodModule extends AbstractTileRenderer<TileControlRodM
 
 	float textX = -font.width(transfer) / 2.0f;
 
-	font.drawInBatch(transfer, textX, 0, Color.WHITE.color(), false, matrix4f, bufferIn, Font.DisplayMode.NORMAL, 0,
-		combinedLightIn);
+	// MC 26.2: Font#drawInBatch is gone; see NSWorldText for the prepareText pipeline.
+	NSWorldText.drawInBatch(font, transfer, textX, 0, Color.WHITE.color(), matrix4f, bufferIn, combinedLightIn);
 
 	stack.popPose();
     }

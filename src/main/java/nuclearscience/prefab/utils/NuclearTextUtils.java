@@ -12,7 +12,8 @@ import static electrodynamics.prefab.utilities.ElectroTextUtils.JEI_INFO_ITEM;
 import static electrodynamics.prefab.utilities.ElectroTextUtils.MESSAGE_BASE;
 import static electrodynamics.prefab.utilities.ElectroTextUtils.TOOLTIP_BASE;
 
-import net.minecraft.client.resources.language.I18n;
+// MC 26.2: I18n#exists is gone; Language exposes the same check as has(...).
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
@@ -93,7 +94,7 @@ public class NuclearTextUtils {
     }
 
     public static boolean translationExists(String base, String key) {
-	return I18n.exists(base + "." + NuclearScience.ID + "." + key);
+	return Language.getInstance().has(base + "." + NuclearScience.ID + "." + key);
     }
 
 }

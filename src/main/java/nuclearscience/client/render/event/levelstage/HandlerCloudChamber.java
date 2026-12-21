@@ -6,21 +6,16 @@ import java.util.Iterator;
 import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.util.ARGB;
+import net.minecraft.gizmos.GizmoStyle;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.TileCloudChamber;
 import voltaic.client.event.AbstractLevelStageHandler;
 
@@ -42,42 +37,34 @@ public class HandlerCloudChamber extends AbstractLevelStageHandler {
 	return true;
     }
 
+    // MC 26.2: LevelRenderer no longer hands out a raw line buffer at level stages and the old
+    // ShapeRenderer.renderLineBox path is gone, so each chamber's source outlines are drawn through
+    // the per-frame gizmo pipeline instead (world-space cuboid strokes). Gizmos drop the camera
+    // translation because they are already world-space; the white 1 px stroke matches the previous
+    // ARGB white box. Per-source frustum culling is kept.
     @Override
     public void render(Camera camera, Frustum frustum, LevelRenderer levelRenderer, PoseStack poseStack,
 	    Matrix4f matrix4f, Minecraft minecraft, int renderTick, DeltaTracker deltaTracker) {
-	MultiBufferSource.BufferSource buffer = minecraft.renderBuffers().bufferSource();
-	VertexConsumer builder = buffer.getBuffer(RenderTypes.LINES);
-	// MC 1.21.9 renamed Camera#getPosition() to Camera#position().
-	Vec3 camPos = camera.position();
-	Iterator<TileCloudChamber> it = locations.iterator();
-	while (it.hasNext()) {
-	    TileCloudChamber chamber = it.next();
-	    if (chamber == null || chamber.isRemoved()) {
-		it.remove();
-		continue;
+	try (var ignored = levelRenderer.collectPerFrameRenderThreadGizmos()) {
+	    Iterator<TileCloudChamber> it = locations.iterator();
+	    while (it.hasNext()) {
+		TileCloudChamber chamber = it.next();
+		if (chamber == null || chamber.isRemoved()) {
+		    it.remove();
+		    continue;
+		}
+		Level level = chamber.getLevel();
+		if (level == null || !level.isLoaded(chamber.getBlockPos()) || !chamber.active.getValue()) {
+		    it.remove();
+		    continue;
+		}
+		chamber.sources.getValue().forEach(source -> {
+		    AABB outline = new AABB(source);
+		    if (!frustum.isVisible(outline))
+			return;
+		    Gizmos.cuboid(outline, GizmoStyle.stroke(0xFFFFFFFF, 1.0F));
+		});
 	    }
-	    Level level = chamber.getLevel();
-	    if (level == null || !level.isLoaded(chamber.getBlockPos()) || !chamber.active.getValue()) {
-		it.remove();
-		continue;
-	    }
-	    chamber.sources.getValue().forEach(source -> {
-		AABB outline = new AABB(source);
-		if (!frustum.isVisible(outline))
-		    return;
-		poseStack.pushPose();
-		poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
-		/*
-		 * 1.21.4: the static line-box helper moved out of LevelRenderer into
-		 * ShapeRenderer.
-		 */
-		// MC 1.21.9 removed ShapeRenderer.renderLineBox; Block.box reproduces the same
-		// edges and the colour/width arguments replace the old float colour.
-		ShapeRenderer.renderShape(poseStack, builder,
-			Block.box(outline.minX, outline.minY, outline.minZ, outline.maxX, outline.maxY, outline.maxZ),
-			0.0, 0.0, 0.0, ARGB.colorFromFloat(1.0F, 1.0F, 1.0F, 1.0F), 1.0F);
-		poseStack.popPose();
-	    });
 	}
     }
 

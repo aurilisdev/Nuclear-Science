@@ -53,7 +53,7 @@ public class NuclearScienceClientEvents {
 	// delta tracker. Same pattern as ElectrodynamicsClientEvents.
 	PoseStack poseStack = event.getPoseStack();
 	Minecraft minecraft = Minecraft.getInstance();
-	Camera camera = minecraft.gameRenderer.getMainCamera();
+	Camera camera = minecraft.gameRenderer.mainCamera();
 	// MC 26.1: GameRenderer#getProjectionMatrix is gone, but the render state carries the
 	// frame's actual projection matrix, which is exactly what the frustum needs (no
 	// options-FOV widening required - same substitution as Electrodynamics).
