@@ -3,7 +3,7 @@ package nuclearscience.datagen.server.recipe.custom.fluiditem2fluid;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
 import electrodynamics.datagen.server.recipe.types.custom.fluiditem2fluid.ElectrodynamicsChemicalMixerRecipes;
 import electrodynamics.registers.ElectrodynamicsFluids;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -18,7 +18,7 @@ public class NuclearScienceChemicalMixerRecipes extends ElectrodynamicsChemicalM
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new FluidStack(ElectrodynamicsFluids.FLUIDS_SULFATE.getValue(SubtypeSulfateFluid.iron), 1000), 0,
 		CHEMICALMIXER_REQUIRED_TICKS, CHEMICALMIXER_USAGE_PER_TICK, "ironsulfate_from_ironblock", modID,

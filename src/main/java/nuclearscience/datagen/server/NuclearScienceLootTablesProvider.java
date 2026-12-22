@@ -2,7 +2,7 @@ package nuclearscience.datagen.server;
 
 import java.util.List;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -19,8 +19,11 @@ import voltaic.datagen.utils.server.loottable.BaseLootTablesProvider;
 
 public class NuclearScienceLootTablesProvider extends BaseLootTablesProvider {
 
-    public NuclearScienceLootTablesProvider(HolderLookup.Provider provider) {
-	super(NuclearScience.ID, provider);
+    // MC 26.3: the loot sub provider receives the LootTableSubProvider.Context directly
+    // (wired via GatherDataRegistryEntriesEvent.lootTable(...) in DataGenerators); Volt's
+    // BaseLootTablesProvider keeps the (modID, context) external contract.
+    public NuclearScienceLootTablesProvider(LootTableSubProvider.Context context) {
+	super(NuclearScience.ID, context);
     }
 
     @Override

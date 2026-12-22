@@ -1,5 +1,6 @@
 package nuclearscience.client.render.tile;
 
+import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import voltaic.client.render.GeometryBufferSource;
@@ -30,8 +31,8 @@ public class RenderAtomicAssembler extends AbstractTileRenderer<TileAtomicAssemb
 	    poseStack.translate(0.5, 1 / 16.0 + (stack.getItem() instanceof BlockItem ? 0.48 : 0.39), 0.5);
 	    poseStack.scale(0.35f, 0.35f, 0.35f);
 	    if (!(stack.getItem() instanceof BlockItem)) {
-		poseStack.mulPose(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN));
-		// matrixStackIn.mulPose(Vector3f.XN.rotationDegrees(90));
+		poseStack.mulPose(new Matrix4f().set(MathUtils.rotVectorQuaternionDeg(90, MathUtils.XN)));
+		// matrixStackIn.mulPose(new Matrix4f().set(Vector3f.XN.rotationDegrees(90)));
 	    } else {
 		poseStack.scale(0.3f, 0.3f, 0.3f);
 		poseStack.translate(0, -0.5, 0);

@@ -62,8 +62,4 @@ public class BlockReactorLogisticsCable extends AbstractRefreshingConnectBlock<T
 	return new TileReactorLogisticsCable(blockPos, blockState);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
 }

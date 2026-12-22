@@ -1,5 +1,6 @@
 package nuclearscience.client.render.tile;
 
+import org.joml.Matrix4f;
 import java.util.Random;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -40,15 +41,15 @@ public class RenderFalloutScrubber extends AbstractTileRenderer<TileFalloutScrub
 	}
 
 	if (facing == Direction.EAST) {
-	    stack.mulPose(MathUtils.rotQuaternionDeg(-roat, 0, 0));
+	    stack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(-roat, 0, 0)));
 	} else if (facing == Direction.WEST) {
-	    stack.mulPose(MathUtils.rotQuaternionDeg(roat, 0, 0));
+	    stack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(roat, 0, 0)));
 	} else if (facing == Direction.NORTH) {
-	    stack.mulPose(MathUtils.rotQuaternionDeg(0, 90, 0));
-	    stack.mulPose(MathUtils.rotQuaternionDeg(-roat, 0, 0));
+	    stack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, 90, 0)));
+	    stack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(-roat, 0, 0)));
 	} else if (facing == Direction.SOUTH) {
-	    stack.mulPose(MathUtils.rotQuaternionDeg(0, 90, 0));
-	    stack.mulPose(MathUtils.rotQuaternionDeg(roat, 0, 0));
+	    stack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, 90, 0)));
+	    stack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(roat, 0, 0)));
 	}
 
 	BlockPos pos = tile.getBlockPos();

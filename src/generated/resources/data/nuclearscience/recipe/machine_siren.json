@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "N": "minecraft:note_block",
     "P": "#c:plates/bronze"

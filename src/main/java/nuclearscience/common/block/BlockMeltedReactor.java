@@ -28,8 +28,4 @@ public class BlockMeltedReactor extends GenericEntityBlockWaterloggable {
 	return new TileMeltedReactor(pos, state);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
 }

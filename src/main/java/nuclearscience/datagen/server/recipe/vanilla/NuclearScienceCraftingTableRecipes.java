@@ -5,7 +5,7 @@ import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.block.subtype.SubtypeWire;
 import electrodynamics.common.item.subtype.SubtypeCeramic;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -26,7 +26,7 @@ import voltaic.datagen.utils.server.recipe.ShapelessCraftingRecipeBuilder;
 public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator {
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	ShapelessCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_ANTIDOTE.get(), 3, registries)
 		//
@@ -382,7 +382,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 
     }
 
-    public void addGear(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addGear(RecipeOutput output, BootstrapContextAccess registries) {
 	ShapedCraftingRecipeBuilder.start(NuclearScienceItems.ITEM_CANISTERLEAD.get(), 1, registries)
 		//
 		.addPattern("VLV")
@@ -553,7 +553,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 
     }
 
-    public void addMachines(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addMachines(RecipeOutput output, BootstrapContextAccess registries) {
 
 	ShapedCraftingRecipeBuilder
 		.start(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.atomicassembler), 1,

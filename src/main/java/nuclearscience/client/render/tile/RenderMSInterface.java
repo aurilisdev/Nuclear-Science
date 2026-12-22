@@ -1,5 +1,6 @@
 package nuclearscience.client.render.tile;
 
+import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import voltaic.client.render.GeometryBufferSource;
@@ -38,7 +39,7 @@ public class RenderMSInterface extends AbstractTileRenderer<TileMSInterface> {
 	    sign = -1;
 	}
 
-	stack.mulPose(MathUtils.rotQuaternionDeg(0, facing.toYRot() + sign * 90, 0));
+	stack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, facing.toYRot() + sign * 90, 0)));
 
 	double insertion = tile.insertion.getValue() / (double) TileControlRod.MAX_EXTENSION;
 

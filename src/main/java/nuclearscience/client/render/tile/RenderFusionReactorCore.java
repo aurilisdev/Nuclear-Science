@@ -68,7 +68,7 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 	// TODO(1.21.11-open-question): confirm billboard facing parity in-game - camera.rotation() should be
 	// equivalent to the old manual construction, but its exact sign convention could not be verified
 	// against a live gate-passed reference.
-	matrixStackIn.mulPose(camera.rotation());
+	matrixStackIn.mulPose(new Matrix4f().set(camera.rotation()));
 
 	Matrix4f matrix4f = matrixStackIn.last().pose();
 

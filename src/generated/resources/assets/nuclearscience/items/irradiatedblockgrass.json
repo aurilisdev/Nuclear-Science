@@ -1,6 +1,13 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "nuclearscience:item/irradiatedblockgrass"
+    "model": "nuclearscience:item/irradiatedblockgrass",
+    "tints": [
+      {
+        "type": "minecraft:grass",
+        "temperature": 0.5,
+        "downfall": 1.0
+      }
+    ]
   }
 }

@@ -1,11 +1,8 @@
 package nuclearscience.datagen.server.recipe;
 
-import java.util.concurrent.CompletableFuture;
-
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
 import nuclearscience.datagen.server.recipe.custom.NuclearScienceChemicalReactorRecipes;
 import nuclearscience.datagen.server.recipe.custom.fluid2item.NuclearScienceChemicalCrystalizerRecipes;
 import nuclearscience.datagen.server.recipe.custom.fluiditem2fluid.NuclearScienceChemicalMixerRecipes;
@@ -19,54 +16,31 @@ import nuclearscience.datagen.server.recipe.vanilla.NuclearScienceCraftingTableR
 import voltaic.datagen.utils.server.recipe.BaseRecipeProvider;
 
 /**
- * MC 1.21.4 port.
+ * MC 26.3 port (mirrors electrodynamics.datagen...ElectrodynamicsRecipeProvider).
  *
- * RecipeProvider is no longer a DataProvider, so DataGenerators can no longer
- * hand it to DataGenerator.addProvider directly. RecipeProvider.Runner is the
- * DataProvider now: it owns the PackOutput and creates the real provider once
- * the registry lookup future completes. This mirrors NeoForge's own
- * NeoForgeRecipeProvider.Runner and the Electrodynamics/Voltaic ports.
- *
- * The generator list moved into the inner provider, because it is the inner
- * provider that owns registries/output and therefore the
- * AbstractRecipeGenerator instances that need them.
+ * RecipeProvider.Runner is gone and providers are no longer DataProviders - the datapack
+ * registry gatherer builds this one via .recipe(...) with the recipe and advancement
+ * bootstrap contexts, wired in nuclearscience.datagen.DataGenerators. The generator list
+ * lives directly in addRecipes(), exactly like Voltaic's and Electrodynamics' ports.
  */
-public class NuclearScienceRecipeProvider extends RecipeProvider.Runner {
+public class NuclearScienceRecipeProvider extends BaseRecipeProvider {
 
-    public NuclearScienceRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	super(output, lookupProvider);
-    }
-
-    @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-	return new NuclearScienceRecipes(registries, output);
-    }
-
-    @Override
-    public String getName() {
-	return "Nuclear Science Recipes";
-    }
-
-    private static class NuclearScienceRecipes extends BaseRecipeProvider {
-
-	protected NuclearScienceRecipes(HolderLookup.Provider registries, RecipeOutput output) {
-	    super(registries, output);
+	public NuclearScienceRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+		super(recipes, advancements);
 	}
 
 	@Override
 	public void addRecipes() {
-	    generators.add(new NuclearScienceCraftingTableRecipes());
-	    generators.add(new NuclearScienceChemicalMixerRecipes());
-	    generators.add(new NuclearScienceNuclaerBoilerRecipes());
-	    generators.add(new NuclearScienceChemicalExtractorRecipes());
-	    generators.add(new NuclearScienceMSRFuelPreprocessorRecipes());
-	    generators.add(new NuclearScienceRadioactiveProcessorRecipes());
-	    generators.add(new NuclearScienceFissionReactorRecipes());
-	    generators.add(new NuclearScienceFuelReprocessorRecipes());
-	    generators.add(new NuclearScienceChemicalCrystalizerRecipes());
-	    generators.add(new NuclearScienceChemicalReactorRecipes());
+		generators.add(new NuclearScienceCraftingTableRecipes());
+		generators.add(new NuclearScienceChemicalMixerRecipes());
+		generators.add(new NuclearScienceNuclaerBoilerRecipes());
+		generators.add(new NuclearScienceChemicalExtractorRecipes());
+		generators.add(new NuclearScienceMSRFuelPreprocessorRecipes());
+		generators.add(new NuclearScienceRadioactiveProcessorRecipes());
+		generators.add(new NuclearScienceFissionReactorRecipes());
+		generators.add(new NuclearScienceFuelReprocessorRecipes());
+		generators.add(new NuclearScienceChemicalCrystalizerRecipes());
+		generators.add(new NuclearScienceChemicalReactorRecipes());
 	}
-
-    }
 
 }

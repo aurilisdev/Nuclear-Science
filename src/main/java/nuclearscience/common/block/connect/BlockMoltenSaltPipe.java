@@ -62,8 +62,4 @@ public class BlockMoltenSaltPipe extends AbstractRefreshingConnectBlock<TileMolt
 	return connection;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
 }

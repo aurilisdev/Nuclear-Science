@@ -1,5 +1,6 @@
 package nuclearscience.client.render.tile;
 
+import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import voltaic.client.render.GeometryBufferSource;
@@ -26,8 +27,8 @@ public class RenderGasCentrifuge extends AbstractTileRenderer<TileGasCentrifuge>
 		.getStandaloneModel(NuclearScienceClientRegister.MODEL_GASCENTRIFUGECENTER);
 	poseStack.translate(0.5, 0.5, 0.5);
 	double daytime = System.currentTimeMillis() / 5.0 * (tile.spinSpeed.getValue() / 20.0);
-	poseStack.mulPose(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360), 0));
-	// poseStack.mulPose(new Quaternion(0, (float) (daytime * 20 % 360), 0, true));
+	poseStack.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360), 0)));
+	// poseStack.mulPose(new Matrix4f().set(new Quaternion(0, (float) (daytime * 20 % 360), 0, true)));
 	RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, poseStack, bufferIn, combinedLightIn,
 		combinedOverlayIn);
     }

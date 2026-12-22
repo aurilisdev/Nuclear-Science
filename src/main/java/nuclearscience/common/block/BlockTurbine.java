@@ -78,11 +78,6 @@ public class BlockTurbine extends GenericEntityBlockWaterloggable {
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	throw new UnsupportedOperationException("Need to implement CODEC");
-    }
-
-    @Override
     public RenderShape getRenderShape(BlockState state) {
 	if (!state.getValue(RENDER))
 	    return RenderShape.INVISIBLE;

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "nuclearscience:hazmatboots",
     "L": "#c:plates/lead",

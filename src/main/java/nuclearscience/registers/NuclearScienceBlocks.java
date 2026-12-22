@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -190,6 +191,12 @@ public class NuclearScienceBlocks {
 		});
 	    }
 	    event.register(sources, block);
+
+	    // Irradiated grass tints its up face (tintindex 0 in irradiatedblockgrass.json)
+	    // with the same biome grass colour vanilla uses; without a registered source
+	    // the tinted face would render untinted.
+	    event.register(List.of(BlockTintSources.grassBlock()),
+		    BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.grass));
 	}
     }
 

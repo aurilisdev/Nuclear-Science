@@ -2,7 +2,7 @@ package nuclearscience.datagen.server.recipe.custom.item2item;
 
 import electrodynamics.common.item.subtype.SubtypeIngot;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
@@ -31,7 +31,7 @@ public class NuclearScienceFuelReprocessorRecipes extends AbstractRecipeGenerato
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_FISSILEDUST.get()), 0.0F, FUELREPROCESSOR_REQUIRED_TICKS,
 		FUELREPROCESSOR_USAGE_PER_TICK, "fissile_dust", modID, registries)
@@ -75,7 +75,7 @@ public class NuclearScienceFuelReprocessorRecipes extends AbstractRecipeGenerato
     }
 
     public Item2ItemBuilder<FuelReprocessorRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group, HolderLookup.Provider registries) {
+	    String name, String group, BootstrapContextAccess registries) {
 	return new Item2ItemBuilder<>(FuelReprocessorRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
 		modID, "fuel_reprocessor/" + name, group, xp, ticks, usagePerTick, registries);
     }

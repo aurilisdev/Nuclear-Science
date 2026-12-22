@@ -1,6 +1,6 @@
 package nuclearscience.datagen.server.recipe.custom.fluiditem2gas;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.recipe.categories.fluiditem2gas.NuclearBoilerRecipe;
@@ -28,7 +28,7 @@ public class NuclearScienceNuclaerBoilerRecipes extends AbstractRecipeGenerator 
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new GasStack(NuclearScienceGases.URANIUM_HEXAFLUORIDE.get(), 2000, 350, 1), 0,
 		CHEMICALBOILER_REQUIRED_TICKS, CHEMICALBOILER_USAGE_PER_TICK, "uraniumhexafluoride_from_uraniumpellets",
@@ -53,7 +53,7 @@ public class NuclearScienceNuclaerBoilerRecipes extends AbstractRecipeGenerator 
     }
 
     public FluidItem2GasBuilder<NuclearBoilerRecipe> newRecipe(GasStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group, HolderLookup.Provider registries) {
+	    String name, String group, BootstrapContextAccess registries) {
 	return new FluidItem2GasBuilder<>(NuclearBoilerRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_GAS, modID, "nuclear_boiler/" + name, group, xp, ticks,
 		usagePerTick, registries);

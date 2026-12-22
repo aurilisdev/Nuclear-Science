@@ -128,7 +128,7 @@ public class RenderNuclearBoiler extends AbstractTileRenderer<TileNuclearBoiler>
 
 	TextureAtlasSprite sprite = VoltaicClientRegister.getSprite(VoltaicClientRegister.TEXTURE_GAS);
 
-	float[] colors = new Color(sprite.getPixelRGBA(0, 10, 10)).colorFloatArr();
+	float[] colors = new Color(sprite.getPixelARGB(0, 10, 10)).colorFloatArr();
 
 	RenderingUtils.renderFilledBox(stack, builder, box, colors[0], colors[1], colors[2], colors[3], sprite.getU0(),
 		sprite.getV0(), sprite.getU1(), sprite.getV1(), light, overlay, RenderingUtils.ALL_FACES);

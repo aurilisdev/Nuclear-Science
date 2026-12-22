@@ -123,7 +123,7 @@ public class TileQuantumTunnel extends GenericTile {
 
 	    Direction relative = BlockEntityUtils.getRelativeSide(getFacing(), direction);
 
-	    BlockPos targetPos = new BlockPos(worldPosition).relative(relative);
+	    BlockPos targetPos = worldPosition.relative(relative);
 	    BlockEntity tile = level.getBlockEntity(targetPos);
 
 	    if (tile == null)

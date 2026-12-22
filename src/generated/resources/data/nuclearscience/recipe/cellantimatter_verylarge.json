@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "#c:cells/anti_matter_large",
     "#c:cells/anti_matter_large",

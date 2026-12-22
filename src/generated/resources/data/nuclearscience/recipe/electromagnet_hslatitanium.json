@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "H": "#c:plates/hslasteel",
     "M": "electrodynamics:motor",

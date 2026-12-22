@@ -2,6 +2,9 @@ package nuclearscience.datagen.client;
 
 import org.jspecify.annotations.Nullable;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
@@ -80,25 +83,23 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		modLoc("block/irradiatedblockpetrifiedwood"), modLoc("block/irradiatedblockpetrifiedwoodtop"), true);
 
 	Block block = NuclearScienceBlocks.BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.grass);
-	ModelFile builder = cube(
-		//
-		name(NuclearScienceBlocks.BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.grass)),
-		//
-		modLoc("block/irradiatedblocksoil"),
-		//
-		modLoc("block/irradiatedblockgrass"),
-		//
-		modLoc("block/irradiatedblockgrassside"),
-		//
-		modLoc("block/irradiatedblockgrassside"),
-		//
-		modLoc("block/irradiatedblockgrassside"),
-		//
-		modLoc("block/irradiatedblockgrassside")
-	//
-	).texture("particle", modLoc("block/irradiatedblocksoil"));
+	// 26.3: a plain cube() model cannot carry per-face tint indices, and the old
+	// mapColor copy no longer tints anything, so the top face is tinted by biome
+	// through an explicit elements model plus the grassBlock() source registered in
+	// NuclearScienceBlocks.ColorHandlerInternal. The item preview needs its own
+	// data-driven tint, since block colour handlers never apply to items.
+	ModelFile builder = irradiatedGrassModel(
+		name(NuclearScienceBlocks.BLOCKS_IRRADIATED.getValue(SubtypeIrradiatedBlock.grass)));
 	models.blockstate(block).variant().model(builder).end();
 	blockItem(block, builder);
+
+	JsonObject grassTint = new JsonObject();
+	grassTint.addProperty("type", "minecraft:grass");
+	grassTint.addProperty("temperature", 0.5);
+	grassTint.addProperty("downfall", 1.0);
+	JsonArray grassTints = new JsonArray();
+	grassTints.add(grassTint);
+	models.clientItemTints("irradiatedblockgrass", grassTints);
 
 	simpleBlock(NuclearScienceBlocks.BLOCK_MELTEDREACTOR, existingBlock(NuclearScienceBlocks.BLOCK_MELTEDREACTOR),
 		true);
@@ -326,6 +327,70 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		.texture("south", south)//
 		.texture("east", east)//
 		.texture("west", west);
+    }
+
+    /**
+     * The irradiated grass block as a vanilla-style {@code elements} model parented
+     * to {@code minecraft:block/block}, shaped like vanilla's own grass_block: one
+     * full cube whose up face carries {@code tintindex: 0}. MC 26.3 only tints a
+     * face when the model declares an index and the block has a registered
+     * BlockTintSource list, so this pairs with
+     * NuclearScienceBlocks.ColorHandlerInternal registering grassBlock(). The sides
+     * keep their pre-drawn fringe texture and stay untinted.
+     */
+    private ModelFile irradiatedGrassModel(String name) {
+	Identifier down = modLoc("block/irradiatedblocksoil");
+	Identifier up = modLoc("block/irradiatedblockgrass");
+	Identifier side = modLoc("block/irradiatedblockgrassside");
+
+	JsonArray elements = new JsonArray();
+	JsonObject faces = new JsonObject();
+	faces.add("down", cubeFace("down", "#down"));
+	faces.add("east", cubeFace("east", "#east"));
+	faces.add("north", cubeFace("north", "#north"));
+	faces.add("south", cubeFace("south", "#south"));
+	JsonObject upFace = cubeFace("up", "#up");
+	upFace.addProperty("tintindex", 0);
+	faces.add("up", upFace);
+	faces.add("west", cubeFace("west", "#west"));
+
+	JsonArray from = new JsonArray();
+	JsonArray to = new JsonArray();
+	for (int axis = 0; axis < 3; axis++) {
+	    from.add(0);
+	    to.add(16);
+	}
+
+	JsonObject element = new JsonObject();
+	element.add("faces", faces);
+	element.add("from", from);
+	element.add("to", to);
+	elements.add(element);
+
+	return models.withExistingParent(name, models.mcLoc("block/block"))//
+		.texture("down", down)//
+		.texture("up", up)//
+		.texture("north", side)//
+		.texture("south", side)//
+		.texture("east", side)//
+		.texture("west", side)//
+		.texture("particle", down)//
+		.property("elements", elements);
+    }
+
+    /** A single full-face cube side: uv covering the whole texture, that face culled. */
+    private static JsonObject cubeFace(String face, String slot) {
+	JsonArray uv = new JsonArray();
+	uv.add(0);
+	uv.add(0);
+	uv.add(16);
+	uv.add(16);
+
+	JsonObject json = new JsonObject();
+	json.add("uv", uv);
+	json.addProperty("texture", slot);
+	json.addProperty("cullface", face);
+	return json;
     }
 
     /**

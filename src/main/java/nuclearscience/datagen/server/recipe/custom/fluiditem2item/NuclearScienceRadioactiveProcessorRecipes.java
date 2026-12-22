@@ -1,6 +1,6 @@
 package nuclearscience.datagen.server.recipe.custom.fluiditem2item;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +32,7 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new ItemStack(NuclearScienceItems.ITEM_PLUTONIUMOXIDE.get()), 0.0F,
 		RADIOACTIVEPROCESSOR_REQUIRED_TICKS, RADIOACTIVEPROCESSOR_USAGE_PER_TICK, "plutonium_oxide", modID,
@@ -86,7 +86,7 @@ public class NuclearScienceRadioactiveProcessorRecipes extends AbstractRecipeGen
     }
 
     public FluidItem2ItemBuilder<RadioactiveProcessorRecipe> newRecipe(ItemStack stack, float xp, int ticks,
-	    double usagePerTick, String name, String group, HolderLookup.Provider registries) {
+	    double usagePerTick, String name, String group, BootstrapContextAccess registries) {
 	return new FluidItem2ItemBuilder<>(RadioactiveProcessorRecipe::new, stack,
 		BaseRecipeBuilder.RecipeCategory.FLUID_ITEM_2_ITEM, modID, "radioactive_processor/" + name, group, xp,
 		ticks, usagePerTick, registries);

@@ -30,7 +30,8 @@ public final class NuclearScience {
     public static final String NAME = "Nuclear Science";
 
     public NuclearScience(IEventBus bus, ModContainer container) {
-	container.registerConfig(ModConfig.Type.COMMON, NuclearConfig.getInstance().SPEC);
+	// 26.3: COMMON removed; LOCAL keeps both-sides loading without sync. Historical filename preserved on purpose.
+	container.registerConfig(ModConfig.Type.LOCAL, NuclearConfig.getInstance().SPEC, "nuclearscience-local.toml");
 	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 	}
