@@ -254,7 +254,8 @@ public class TileFissionReactorCore extends GenericTile {
 		    BlockState state = level.getBlockState(ppos);
 		    if (state.getBlock().getExplosionResistance(state, level, ppos, actual) < radius) {
 			double distance = Math.sqrt(i * i + j * j + k * k);
-			if (distance < radius && level.getRandom().nextFloat() < 1 - 0.0001 * distance * distance * distance
+			if (distance < radius
+				&& level.getRandom().nextFloat() < 1 - 0.0001 * distance * distance * distance
 				&& level.getRandom().nextFloat() < 0.9) {
 			    state.onBlockExploded(level, ppos, actual);
 			}
@@ -276,8 +277,8 @@ public class TileFissionReactorCore extends GenericTile {
 		    boolean isReactor2d = i - STEAM_GEN_DIAMETER / 2 == 0 && k - STEAM_GEN_DIAMETER / 2 == 0;
 		    if (isReactor2d && j == 0) {
 			if (!level.isClientSide()
-				&& level.getRandom().nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_CALC * 20.0
-					* STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
+				&& level.getRandom().nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_CALC
+					* 20.0 * STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
 			    if (level.getBlockState(worldPosition).hasProperty(BlockStateProperties.WATERLOGGED)) {
 				level.setBlockAndUpdate(worldPosition,
 					getBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
@@ -330,8 +331,8 @@ public class TileFissionReactorCore extends GenericTile {
 				cachedReceivers[i][j][k] = null;
 			    }
 			}
-		    } else if (level.isClientSide()
-			    && level.getRandom().nextFloat() < temperature.getValue() / (MELTDOWN_TEMPERATURE_ACTUAL * 3)) {
+		    } else if (level.isClientSide() && level.getRandom().nextFloat() < temperature.getValue()
+			    / (MELTDOWN_TEMPERATURE_ACTUAL * 3)) {
 			double offsetFX = offsetX
 				+ level.getRandom().nextDouble() / 2.0 * (level.getRandom().nextBoolean() ? -1 : 1);
 			double offsetFY = offsetY

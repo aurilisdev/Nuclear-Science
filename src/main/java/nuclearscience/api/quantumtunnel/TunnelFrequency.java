@@ -10,6 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
@@ -35,7 +36,8 @@ public class TunnelFrequency {
 
     ).apply(instance, TunnelFrequency::new));
 
-    public static final StreamCodec<ByteBuf, TunnelFrequency> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, TunnelFrequency> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC,
+	    NbtAccounter::defaultQuota);
 
     public static final TunnelFrequency NO_FREQUENCY = new TunnelFrequency(EMPTY_ID, EMPTY_ID, "", "", 0);
 

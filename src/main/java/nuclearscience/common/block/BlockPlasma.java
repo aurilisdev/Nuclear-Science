@@ -2,8 +2,6 @@ package nuclearscience.common.block;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -13,10 +11,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -28,10 +25,11 @@ import voltaic.prefab.block.GenericEntityBlock;
 public class BlockPlasma extends GenericEntityBlock {
 
     public BlockPlasma(Identifier id) {
-	// MC 1.21.9 removed Properties#noCollission(); the copied NETHER_PORTAL properties are
+	// MC 1.21.9 removed Properties#noCollission(); the copied NETHER_PORTAL
+	// properties are
 	// already non-colliding, so the block stays pass-through as before.
-	super(Properties.ofFullCopy(Blocks.NETHER_PORTAL).randomTicks().strength(-1.0F)
-		.sound(SoundType.GLASS).setId(ResourceKey.create(Registries.BLOCK, id)));
+	super(Properties.ofFullCopy(Blocks.NETHER_PORTAL).randomTicks().strength(-1.0F).sound(BlockSoundSets.GLASS)
+		.setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
     @Override

@@ -91,7 +91,7 @@ public class AtomicAssemblerBlacklistRegister extends SimplePreparableReloadList
     }
 
     @Override
-    protected void apply(JsonObject json, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(@SuppressWarnings("null")     JsonObject json, ResourceManager manager, ProfilerFiller profiler) {
 	blacklistedItems.clear();
 	tags.clear();
 	ArrayList<String> list = GSON.fromJson(json.get(KEY).getAsJsonArray(), ArrayList.class);
@@ -99,8 +99,7 @@ public class AtomicAssemblerBlacklistRegister extends SimplePreparableReloadList
 	    if (key.charAt(0) == '#') {
 		tags.add(ItemTags.create(Identifier.parse(key.substring(1))));
 	    } else {
-		BuiltInRegistries.ITEM.get(Identifier.parse(key))
-			.ifPresent(ref -> blacklistedItems.add(ref.value()));
+		BuiltInRegistries.ITEM.get(Identifier.parse(key)).ifPresent(ref -> blacklistedItems.add(ref.value()));
 	    }
 	});
 

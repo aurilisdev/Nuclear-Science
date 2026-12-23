@@ -17,7 +17,7 @@ public class UnifiedNuclearScienceRegister {
 	NuclearScienceTiles.BLOCK_ENTITY_TYPES.register(bus);
 	NuclearScienceMenuTypes.MENU_TYPES.register(bus);
 	NuclearScienceFluids.FLUIDS.register(bus);
-	NuclearScienceFluidTypes.FLUID_TYPES.register(bus);
+	// MC 26.4: FluidType registry removed; fluid properties now live on Fluid.
 	NuclearScienceEntities.ENTITIES.register(bus);
 	NuclearScienceSounds.SOUNDS.register(bus);
 	NuclearScienceGases.GASES.register(bus);

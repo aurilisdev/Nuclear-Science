@@ -33,8 +33,10 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
     private boolean needsUpdate = true;
 
     public ScreenTeleporter(ContainerTeleporter container, Inventory inv, Component title) {
-	// MC 26.1: imageWidth/imageHeight are final ctor parameters of AbstractContainerScreen;
-	// pass the enlarged panel (default 176x166 + 50) to super instead of assigning after.
+	// MC 26.1: imageWidth/imageHeight are final ctor parameters of
+	// AbstractContainerScreen;
+	// pass the enlarged panel (default 176x166 + 50) to super instead of assigning
+	// after.
 	super(container, inv, title, 176, 166 + 50);
 
 	addComponent(
@@ -163,9 +165,10 @@ public class ScreenTeleporter extends GenericScreen<ContainerTeleporter> {
 
     }
 
+    // MC 26.4: extractRenderState now takes only the graphics context.
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-	super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+	super.extractRenderState(graphics);
 	if (needsUpdate) {
 	    menu.getSafeHost().ifPresent(safeHost -> {
 		needsUpdate = false;

@@ -48,9 +48,10 @@ public class ScreenElectromagneticGateway extends GenericScreen<ContainerElectro
 
     }
 
+    // MC 26.4: extractRenderState now takes only the graphics context.
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-	super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+	super.extractRenderState(graphics);
 
 	if (needsUpdate) {
 	    getMenu().getSafeHost()

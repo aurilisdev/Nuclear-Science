@@ -26,8 +26,10 @@ public class ScreenFissionReactorCore extends GenericScreen<ContainerFissionReac
     public static final Identifier SCREEN_BACKGROUND = NuclearScience.rl("textures/gui/fissionreactor.png");
 
     public ScreenFissionReactorCore(ContainerFissionReactorCore container, Inventory playerInventory, Component title) {
-	// MC 26.1: imageWidth/imageHeight are final ctor parameters of AbstractContainerScreen;
-	// pass the enlarged panel (default 176x166 + 10) to super instead of assigning after.
+	// MC 26.1: imageWidth/imageHeight are final ctor parameters of
+	// AbstractContainerScreen;
+	// pass the enlarged panel (default 176x166 + 10) to super instead of assigning
+	// after.
 	super(container, playerInventory, title, 176, 166 + 10);
 
 	addComponent(new ScreenComponentGeneric(ScreenComponentProgress.ProgressTextures.ARROW_RIGHT_OFF, 77, 38));

@@ -69,11 +69,12 @@ public class TileMeltedReactor extends GenericTile {
 		    if (!level.getBlockState(pos.below()).isAir()) {
 			level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 		    }
-		} else if (state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(Tags.Blocks.ORES)) {
+		} else if (state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(Tags.BlockItems.ORES.block())) {
 		    if (temperature > 2100) {
 			level.setBlockAndUpdate(pos, Blocks.COBBLESTONE.defaultBlockState());
 		    }
-		} else if (state.is(Tags.Blocks.COBBLESTONES) || state.is(Tags.Blocks.GRAVELS)) {
+		} else if (state.is(Tags.BlockItems.COBBLESTONES.block())
+			|| state.is(Tags.BlockItems.GRAVELS.block())) {
 		    level.setBlockAndUpdate(pos, Blocks.LAVA.defaultBlockState());
 		} else if (level.getFluidState(pos).is(FluidTags.WATER)) {
 		    level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());

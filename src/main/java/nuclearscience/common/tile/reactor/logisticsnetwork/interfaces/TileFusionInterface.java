@@ -24,8 +24,8 @@ public class TileFusionInterface extends GenericTileInterface {
     @Override
     public void tickServer(Level level, ComponentTickable tickable) {
 	super.tickServer(level, tickable);
-	var networkOpt = getNetworkCable(TileReactorLogisticsCable.class)
-		.map(TileReactorLogisticsCable::getNetwork).filter(ReactorLogisticsNetwork::isControllerActive);
+	var networkOpt = getNetworkCable(TileReactorLogisticsCable.class).map(TileReactorLogisticsCable::getNetwork)
+		.filter(ReactorLogisticsNetwork::isControllerActive);
 	if (networkOpt.isEmpty())
 	    return;
 

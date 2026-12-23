@@ -2,8 +2,6 @@ package nuclearscience.common.block;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -13,12 +11,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -51,9 +48,9 @@ public class BlockTurbine extends GenericEntityBlockWaterloggable {
     public static final BooleanProperty RENDER = BooleanProperty.create("render");
 
     public BlockTurbine(Identifier id) {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(SoundType.METAL)
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5F).sound(BlockSoundSets.METAL)
 		.requiresCorrectToolForDrops().noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)));
-	registerDefaultState(stateDefinition.any().setValue(RENDER, true));
+	registerDefaultState(defaultBlockState().setValue(RENDER, true));
     }
 
     @Override

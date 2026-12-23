@@ -8,7 +8,6 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 public class ParticleSmoke extends SingleQuadParticle {
@@ -17,7 +16,8 @@ public class ParticleSmoke extends SingleQuadParticle {
     public ParticleSmoke(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
 	    ParticleOptionSmoke options, SpriteSet set) {
 	// MC 1.21.9: the sprite-particle base is SingleQuadParticle; its 8-arg super
-	// takes the starting sprite and initial velocities (first() consumes no randomness).
+	// takes the starting sprite and initial velocities (first() consumes no
+	// randomness).
 	super(level, x, y, z, xSpeed, ySpeed, zSpeed, set.first());
 	friction = 0.96F;
 	gravity = options.gravity;
@@ -43,7 +43,7 @@ public class ParticleSmoke extends SingleQuadParticle {
 
     @Override
     public float getQuadSize(float scaleFactor) {
-	return quadSize * Mth.clamp((age + scaleFactor) / lifetime * 32.0F, 0.0F, 1.0F);
+	return quadSize * Math.clamp((age + scaleFactor) / lifetime * 32.0F, 0.0F, 1.0F);
     }
 
     @Override
@@ -62,7 +62,7 @@ public class ParticleSmoke extends SingleQuadParticle {
 	}
 
 	@Override
-	public @Nullable Particle createParticle(ParticleOptionSmoke type, ClientLevel level, double x, double y,
+	public @Nullable Particle createParticle(@SuppressWarnings("null") ParticleOptionSmoke type, ClientLevel level, double x, double y,
 		double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
 	    return new ParticleSmoke(level, x, y, z, xSpeed, ySpeed, zSpeed, type, sprites);
 	}

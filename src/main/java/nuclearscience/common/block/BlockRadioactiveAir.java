@@ -22,8 +22,7 @@ public class BlockRadioactiveAir extends AirBlock {
     public BlockRadioactiveAir(Identifier id) {
 	// MC 1.21.9 removed Properties#noCollission(); this extends AirBlock and copies
 	// Blocks.AIR, so it is already non-colliding.
-	super(Properties.ofFullCopy(Blocks.AIR).air().randomTicks()
-		.setId(ResourceKey.create(Registries.BLOCK, id)));
+	super(Properties.ofFullCopy(Blocks.AIR).air().randomTicks().setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
     @Override

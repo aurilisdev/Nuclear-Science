@@ -5,8 +5,8 @@
     "tints": [
       {
         "type": "minecraft:grass",
-        "temperature": 0.5,
-        "downfall": 1.0
+        "downfall": 1.0,
+        "temperature": 0.5
       }
     ]
   }

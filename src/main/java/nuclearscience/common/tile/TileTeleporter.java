@@ -74,7 +74,8 @@ public class TileTeleporter extends GenericTile {
 
 	AABB entityCheckArea = AABB.encapsulatingFullBlocks(getBlockPos(), getBlockPos().offset(1, 2, 1));
 
-	// MC 26.2: EntityType.PLAYER is gone; the class-typed query is the surviving equivalent.
+	// MC 26.2: EntityType.PLAYER is gone; the class-typed query is the surviving
+	// equivalent.
 	List<Player> players = level.getEntitiesOfClass(Player.class, entityCheckArea, en -> true);
 
 	if (players.isEmpty()) {
@@ -113,8 +114,7 @@ public class TileTeleporter extends GenericTile {
 	var server = ServerLifecycleHooks.getCurrentServer();
 	if (server == null)
 	    return null;
-	ServerLevel level = server
-		.getLevel(ResourceKey.create(Registries.DIMENSION, dimension.getValue()));
+	ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dimension.getValue()));
 	if (level == null)
 	    return getLevel() instanceof ServerLevel current ? current : null;
 	return level;

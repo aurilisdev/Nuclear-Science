@@ -53,8 +53,8 @@ public class ButtonTunnelFrequency extends ScreenComponentButton<ButtonTunnelFre
 	if (parFrequency == null)
 	    return;
 
-	graphics.text(screen.getFontRenderer(), Component.literal(parFrequency.getName()),
-		guiWidth + xLocation + 5, guiHeight + yLocation + 5, Color.WHITE.color(), false);
+	graphics.text(screen.getFontRenderer(), Component.literal(parFrequency.getName()), guiWidth + xLocation + 5,
+		guiHeight + yLocation + 5, Color.WHITE.color(), false);
 
 	Player player = level.getPlayerByUUID(parFrequency.getCreatorId());
 

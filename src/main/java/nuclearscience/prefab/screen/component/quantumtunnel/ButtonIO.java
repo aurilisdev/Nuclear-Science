@@ -38,7 +38,7 @@ public class ButtonIO extends ScreenComponentButton<ButtonIO> {
 	    GenericScreen<?> screen = (GenericScreen<?>) requireScreen();
 
 	    if (!(screen.getMenu() instanceof ContainerQuantumTunnel container))
-	        return;
+		return;
 
 	    TileQuantumTunnel tile = container.getSafeHost().orElse(null);
 

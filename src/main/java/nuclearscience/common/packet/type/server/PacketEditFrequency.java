@@ -18,13 +18,13 @@ public class PacketEditFrequency implements CustomPacketPayload {
 
     public static final StreamCodec<ByteBuf, PacketEditFrequency> CODEC = new StreamCodec<>() {
 	@Override
-	public PacketEditFrequency decode(ByteBuf buf) {
+	public PacketEditFrequency decode(@SuppressWarnings("null") ByteBuf buf) {
 
 	    return new PacketEditFrequency(UUIDUtil.STREAM_CODEC.decode(buf), TunnelFrequency.STREAM_CODEC.decode(buf));
 	}
 
 	@Override
-	public void encode(ByteBuf buf, PacketEditFrequency packet) {
+	public void encode(@SuppressWarnings("null") ByteBuf buf, @SuppressWarnings("null") PacketEditFrequency packet) {
 
 	    UUIDUtil.STREAM_CODEC.encode(buf, packet.requester);
 	    TunnelFrequency.STREAM_CODEC.encode(buf, packet.frequency);

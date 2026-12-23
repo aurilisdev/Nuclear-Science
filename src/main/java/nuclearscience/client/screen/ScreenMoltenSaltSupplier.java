@@ -28,7 +28,8 @@ public class ScreenMoltenSaltSupplier extends GenericScreen<ContainerMoltenSaltS
 			.orElse(0.0),
 		77, 35) {
 	    @Override
-	    public void renderForeground(GuiGraphicsExtractor graphics, int xAxis, int yAxis, int guiWidth, int guiHeight) {
+	    public void renderForeground(GuiGraphicsExtractor graphics, int xAxis, int yAxis, int guiWidth,
+		    int guiHeight) {
 		if (!isHoveredOrFocused())
 		    return;
 		menu.getSafeHost()

@@ -8,16 +8,16 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.LocalPlayer;
-import nuclearscience.client.render.NSWorldText;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import nuclearscience.client.render.NSWorldText;
 import nuclearscience.common.tile.reactor.fusion.TileFusionReactorCore;
 import nuclearscience.prefab.utils.NuclearTextUtils;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.utilities.math.Color;
 
 public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReactorCore> {
@@ -63,10 +63,14 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 
 	matrixStackIn.scale(-0.025F, -0.025F, 0.025F);
 
-	// MC 1.21.11 removed Camera#getYRot/getXRot; the camera's rotation quaternion is the direct
-	// replacement for this hand-built billboard orientation (rotationYXZ(yaw, -pitch, 0)).
-	// TODO(1.21.11-open-question): confirm billboard facing parity in-game - camera.rotation() should be
-	// equivalent to the old manual construction, but its exact sign convention could not be verified
+	// MC 1.21.11 removed Camera#getYRot/getXRot; the camera's rotation quaternion
+	// is the direct
+	// replacement for this hand-built billboard orientation (rotationYXZ(yaw,
+	// -pitch, 0)).
+	// TODO(1.21.11-open-question): confirm billboard facing parity in-game -
+	// camera.rotation() should be
+	// equivalent to the old manual construction, but its exact sign convention
+	// could not be verified
 	// against a live gate-passed reference.
 	matrixStackIn.mulPose(new Matrix4f().set(camera.rotation()));
 
@@ -78,7 +82,8 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
 
 	float xOffset = -font.width(text) / 2f;
 
-	// MC 26.2: Font#drawInBatch is gone; see NSWorldText for the prepareText pipeline (the old
+	// MC 26.2: Font#drawInBatch is gone; see NSWorldText for the prepareText
+	// pipeline (the old
 	// backgroundColor argument maps onto prepareText's background colour).
 	NSWorldText.drawInBatch(font, text, xOffset, 0, color, matrix4f, bufferIn, backgroundColor, combinedLightIn);
 
@@ -86,7 +91,7 @@ public class RenderFusionReactorCore extends AbstractTileRenderer<TileFusionReac
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileFusionReactorCore blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileFusionReactorCore blockEntity) {
 	return super.getRenderBoundingBox(blockEntity);// AABB.encapsulatingFullBlocks(blockEntity.getBlockPos().above(),
 						       // blockEntity.getBlockPos().below());
     }

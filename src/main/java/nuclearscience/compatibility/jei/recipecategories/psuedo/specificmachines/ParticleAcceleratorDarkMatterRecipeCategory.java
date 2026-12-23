@@ -3,11 +3,12 @@ package nuclearscience.compatibility.jei.recipecategories.psuedo.specificmachine
 import java.util.Arrays;
 import java.util.List;
 
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+// MC 26.4: RenderPipeline moved from com.mojang.renderpearl.api.pipeline to
+// com.mojang.blaze3d.pipeline; the state types stayed with renderpearl.
 // MC 26.2: SourceFactor/DestFactor were consolidated into a single BlendFactor type.
 import com.mojang.renderpearl.api.pipeline.BlendFactor;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 
 import electrodynamics.compatibility.jei.recipecategories.utils.psuedorecipes.types.PsuedoItem2ItemRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -17,7 +18,9 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.block.subtype.SubtypeNuclearMachine;
@@ -44,16 +47,20 @@ public class ParticleAcceleratorDarkMatterRecipeCategory extends AbstractRecipeC
      * 1.21.5 dropped RenderSystem.blendFuncSeparate/disableBlend - the blend
      * function now belongs to the render pipeline. This is the same inverted colour
      * blend the old imperative calls set up, built on the GUI texturing snippet
-     * with the standard GUI texture state, so the
-     * icon still draws over the background instead of replacing it.
+     * with the standard GUI texture state, so the icon still draws over the
+     * background instead of replacing it.
      */
-    private static final RenderPipeline BLACK_HOLE_PIPELINE = RenderPipeline
-	    .builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
+    private static final GuiPipeline BLACK_HOLE_PIPELINE = GuiPipeline.of(() -> RenderPipelines
+	    // MC 26.4: GUI blits go through GuiPipeline; the textured GUI pipeline is built
+	    // from
+	    // the TEXTURED variant and re-targeted below.
+	    .gui(new RenderPipelines.GuiParameters(GuiRenderPipelineVariant.TEXTURED)).toBuilder()
 	    .withLocation(NuclearScience.rl("pipeline/jei_particle_accelerator_black_hole"))
-	    // MC 26.1: RenderPipeline.Builder lost withBlend; blending lives in ColorTargetState.
+	    // MC 26.1: RenderPipeline.Builder lost withBlend; blending lives in
+	    // ColorTargetState.
 	    .withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.ONE_MINUS_SRC_COLOR,
 		    BlendFactor.ONE_MINUS_SRC_ALPHA, BlendFactor.ONE, BlendFactor.ZERO)))
-	    .build();
+	    .build());
 
     public static final ScreenObject ATOM_TOP = new ScreenObject(NuclearJeiTextures.PARTICLEACCELERATOR_DMATOM, 60, 16);
     public static final ScreenObject ATOM_BOTTOM = new ScreenObject(NuclearJeiTextures.PARTICLEACCELERATOR_DMATOM, 55,

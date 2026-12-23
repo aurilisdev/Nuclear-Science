@@ -120,8 +120,9 @@ public class TileHeatExchanger extends GenericTile {
 							    / temperature.getValue()))),
 				    temperature.getValue().intValue());
 			}
-			if (level.getRandom().nextFloat() < temperature.getValue() / (TileMSReactorCore.MELTDOWN_TEMPERATURE
-				* 20.0 * STEAM_GEN_DIAMETER * STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
+			if (level.getRandom().nextFloat() < temperature.getValue()
+				/ (TileMSReactorCore.MELTDOWN_TEMPERATURE * 20.0 * STEAM_GEN_DIAMETER
+					* STEAM_GEN_DIAMETER * STEAM_GEN_HEIGHT)) {
 			    if (level.getBlockState(offpos).is(Blocks.WATER)) {
 				level.setBlockAndUpdate(offpos, Blocks.AIR.defaultBlockState());
 				continue;

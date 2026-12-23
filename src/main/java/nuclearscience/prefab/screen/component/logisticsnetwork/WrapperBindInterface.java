@@ -10,7 +10,6 @@ import electrodynamics.prefab.utilities.ElectroTextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import nuclearscience.api.network.reactorlogistics.Interface;
 import nuclearscience.client.screen.util.GenericInterfaceBoundScreen;
@@ -228,7 +227,7 @@ public class WrapperBindInterface {
 	    if (topRowIndex >= lastRowCount) {
 		topRowIndex = lastRowIndex - (BUTTON_COUNT - 1);
 	    }
-	    topRowIndex = Mth.clamp(topRowIndex += dir, 0, lastRowIndex - (BUTTON_COUNT - 1));
+	    topRowIndex = Math.clamp(topRowIndex += dir, 0, lastRowIndex - (BUTTON_COUNT - 1));
 	} else {
 	    topRowIndex = 0;
 	}

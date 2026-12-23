@@ -14,13 +14,12 @@ import nuclearscience.common.packet.NetworkHandler;
 
 public class PacketSetClientInterfaces implements CustomPacketPayload {
 
-    public static final Identifier PACKET_SETCLIENTINTERFACES_PACKETID = NetworkHandler
-	    .id("packetsetclientinterfaces");
+    public static final Identifier PACKET_SETCLIENTINTERFACES_PACKETID = NetworkHandler.id("packetsetclientinterfaces");
     public static final Type<PacketSetClientInterfaces> TYPE = new Type<>(PACKET_SETCLIENTINTERFACES_PACKETID);
 
     public static final StreamCodec<ByteBuf, PacketSetClientInterfaces> CODEC = new StreamCodec<>() {
 	@Override
-	public PacketSetClientInterfaces decode(ByteBuf buf) {
+	public PacketSetClientInterfaces decode(@SuppressWarnings("null") ByteBuf buf) {
 	    List<Interface> interfaces = new ArrayList<>();
 
 	    int size = buf.readInt();
@@ -34,7 +33,7 @@ public class PacketSetClientInterfaces implements CustomPacketPayload {
 	}
 
 	@Override
-	public void encode(ByteBuf buf, PacketSetClientInterfaces packet) {
+	public void encode(@SuppressWarnings("null") ByteBuf buf, @SuppressWarnings("null") PacketSetClientInterfaces packet) {
 	    buf.writeInt(packet.interfaces.size());
 	    for (Interface inter : packet.interfaces) {
 		Interface.STREAM_CODEC.encode(buf, inter);

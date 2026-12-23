@@ -1,7 +1,7 @@
 package nuclearscience.datagen.server.recipe.custom.fluiditem2gas;
 
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.recipe.categories.fluiditem2gas.NuclearBoilerRecipe;
 import nuclearscience.common.tags.NuclearScienceTags;

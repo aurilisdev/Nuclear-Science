@@ -4,18 +4,15 @@ import java.util.HashSet;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import nuclearscience.api.network.reactorlogistics.ILogisticsMember;
 import nuclearscience.common.block.subtype.SubtypeReactorLogisticsCable;
@@ -30,7 +27,7 @@ public class BlockReactorLogisticsCable extends AbstractRefreshingConnectBlock<T
     public final SubtypeReactorLogisticsCable cable;
 
     public BlockReactorLogisticsCable(SubtypeReactorLogisticsCable cable, Identifier id) {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(0.15f).dynamicShape()
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(BlockSoundSets.METAL).strength(0.15f).dynamicShape()
 		.setId(ResourceKey.create(Registries.BLOCK, id)), 5);
 	this.cable = cable;
 	PIPESET.add(this);

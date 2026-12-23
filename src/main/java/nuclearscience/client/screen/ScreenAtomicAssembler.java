@@ -13,8 +13,10 @@ import voltaic.prefab.screen.component.utils.AbstractScreenComponentInfo;
 public class ScreenAtomicAssembler extends GenericScreen<ContainerAtomicAssembler> {
 
     public ScreenAtomicAssembler(ContainerAtomicAssembler container, Inventory playerInventory, Component title) {
-	// MC 26.1: imageWidth/imageHeight are final ctor parameters of AbstractContainerScreen;
-	// pass the enlarged panel (default 176x166 + 64) to super instead of assigning after.
+	// MC 26.1: imageWidth/imageHeight are final ctor parameters of
+	// AbstractContainerScreen;
+	// pass the enlarged panel (default 176x166 + 64) to super instead of assigning
+	// after.
 	super(container, playerInventory, title, 176, 166 + 64);
 	addComponent(new ScreenComponentElectricInfo(-AbstractScreenComponentInfo.SIZE + 1, 2)
 		.wattage(NuclearConfig.getInstance().ATOMICASSEMBLER_USAGE_PER_TICK.get() * 20));

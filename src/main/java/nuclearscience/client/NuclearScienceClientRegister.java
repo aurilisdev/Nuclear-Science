@@ -12,18 +12,17 @@ import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent.RegisterStandalone;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import nuclearscience.NuclearScience;
 import nuclearscience.client.guidebook.ModuleNuclearScience;
 import nuclearscience.client.model.SimpleModelStandalone;
@@ -74,15 +73,12 @@ import nuclearscience.client.screen.ScreenTeleporter;
 import nuclearscience.client.screen.ScreenThermometerModule;
 import nuclearscience.common.item.ItemHazmatArmor;
 import nuclearscience.registers.NuclearScienceEntities;
-import nuclearscience.registers.NuclearScienceFluids;
 import nuclearscience.registers.NuclearScienceItems;
 import nuclearscience.registers.NuclearScienceMenuTypes;
 import nuclearscience.registers.NuclearScienceParticles;
 import nuclearscience.registers.NuclearScienceTiles;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.guidebook.ScreenGuidebook;
-import voltaic.client.misc.SWBFClientExtensions;
-import voltaic.common.fluid.SimpleWaterBasedFluidType;
 
 @EventBusSubscriber(modid = NuclearScience.ID, value = { Dist.CLIENT })
 public class NuclearScienceClientRegister {
@@ -116,6 +112,31 @@ public class NuclearScienceClientRegister {
     private static final HashMap<Identifier, TextureAtlasSprite> CACHED_TEXTUREATLASSPRITES = new HashMap<>();
     private static final List<Identifier> CUSTOM_TEXTURES = List.of(TEXTURE_FUELCELL, TEXTURE_GATEWAYLASER);
 
+    // MC 26.4: the registration events for menu screens, particle providers and
+    // entity/BER renderers were removed;
+    // these deferred registers replace them and are bound to the mod bus from the
+    // NuclearScience constructor.
+    private static final DependentDeferredRegister.MenuScreen MENUS = DependentDeferredRegister
+	    .createMenuScreens(NuclearScience.ID);
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS = DependentDeferredRegister
+	    .createEntityRenderers(NuclearScience.ID);
+    private static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister
+	    .createBlockEntityRenderers(NuclearScience.ID);
+    private static final DependentDeferredRegister.ParticleProviders PARTICLE_PROVIDERS = DependentDeferredRegister
+	    .createParticleProviders(NuclearScience.ID);
+
+    public static void registerClientRegistries(IEventBus bus) {
+	MENUS.register(bus);
+	ENTITY_RENDERERS.register(bus);
+	BLOCK_ENTITY_RENDERERS.register(bus);
+	PARTICLE_PROVIDERS.register(bus);
+
+	registerScreens();
+	registerEntityRenderers();
+	registerBlockEntityRenderers();
+	registerParticleProviders();
+    }
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
 	event.enqueueWork(NuclearScienceClientRegister::setup);
@@ -136,14 +157,12 @@ public class NuclearScienceClientRegister {
     public static void onModelEvent(RegisterStandalone event) {
 	event.register(MODEL_GASCENTRIFUGECENTER,
 		new SimpleModelStandalone(NuclearScience.rl("block/gascentrifugecenter")));
-	event.register(MODEL_TURBINECASING,
-		new SimpleModelStandalone(NuclearScience.rl("block/turbinecasing")));
+	event.register(MODEL_TURBINECASING, new SimpleModelStandalone(NuclearScience.rl("block/turbinecasing")));
 	event.register(MODEL_TURBINEROTORLAYER,
 		new SimpleModelStandalone(NuclearScience.rl("block/turbinerotorlayer")));
 	event.register(MODEL_FISSIONCONTROLROD_ROD,
 		new SimpleModelStandalone(NuclearScience.rl("block/fissioncontrolrodrod")));
-	event.register(MODEL_MSCONTROLROD_ROD,
-		new SimpleModelStandalone(NuclearScience.rl("block/mscontrolrodrod")));
+	event.register(MODEL_MSCONTROLROD_ROD, new SimpleModelStandalone(NuclearScience.rl("block/mscontrolrodrod")));
 	event.register(MODEL_FALLOUTSCRUBBER_FAN,
 		new SimpleModelStandalone(NuclearScience.rl("block/falloutscrubberfan")));
 	event.register(MODEL_CONTROLRODMODULE_ROD,
@@ -152,64 +171,63 @@ public class NuclearScienceClientRegister {
 		new SimpleModelStandalone(NuclearScience.rl("block/fissioninterfacerods")));
     }
 
-    @SubscribeEvent
-    public static void registerMenus(RegisterMenuScreensEvent event) {
-	event.register(NuclearScienceMenuTypes.CONTAINER_GASCENTRIFUGE.get(), ScreenGasCentrifuge::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_NUCLEARBOILER.get(), ScreenNuclearBoiler::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_CHEMICALEXTRACTOR.get(), ScreenChemicalExtractor::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_RADIOISOTOPEGENERATOR.get(), ScreenRadioisotopeGenerator::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_FREEZEPLUG.get(), ScreenFreezePlug::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_REACTORCORE.get(), ScreenFissionReactorCore::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_PARTICLEINJECTOR.get(), ScreenParticleInjector::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_QUANTUMTUNNEL.get(), ScreenQuantumTunnel::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_MSRFUELPREPROCESSOR.get(), ScreenMSRFuelPreProcessor::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_RADIOACTIVEPROCESSOR.get(), ScreenRadioactiveProcessor::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_MSRREACTORCORE.get(), ScreenMSReactorCore::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_MOLTENSALTSUPPLIER.get(), ScreenMoltenSaltSupplier::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_ATOMICASSEMBLER.get(), ScreenAtomicAssembler::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_TELEPORTER.get(), ScreenTeleporter::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_CLOUDCHAMBER.get(), ScreenCloudChamber::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_FALLOUTSCRUBBER.get(), ScreenFalloutScrubber::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_SUPPLYMODULE.get(), ScreenSupplyModule::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_CONTROLRODMODULE.get(), ScreenControlRodModule::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_MONITORMODULE.get(), ScreenMonitorModule::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_THERMOMETERMODULE.get(), ScreenThermometerModule::new);
-	event.register(NuclearScienceMenuTypes.CONTAINER_ELECTROMAGNETICGATEWAY.get(),
+    private static void registerScreens() {
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_GASCENTRIFUGE, ScreenGasCentrifuge::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_NUCLEARBOILER, ScreenNuclearBoiler::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_CHEMICALEXTRACTOR, ScreenChemicalExtractor::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_RADIOISOTOPEGENERATOR, ScreenRadioisotopeGenerator::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_FREEZEPLUG, ScreenFreezePlug::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_REACTORCORE, ScreenFissionReactorCore::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_PARTICLEINJECTOR, ScreenParticleInjector::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_QUANTUMTUNNEL, ScreenQuantumTunnel::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_MSRFUELPREPROCESSOR, ScreenMSRFuelPreProcessor::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_RADIOACTIVEPROCESSOR, ScreenRadioactiveProcessor::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_MSRREACTORCORE, ScreenMSReactorCore::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_MOLTENSALTSUPPLIER, ScreenMoltenSaltSupplier::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_ATOMICASSEMBLER, ScreenAtomicAssembler::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_TELEPORTER, ScreenTeleporter::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_CLOUDCHAMBER, ScreenCloudChamber::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_FALLOUTSCRUBBER, ScreenFalloutScrubber::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_SUPPLYMODULE, ScreenSupplyModule::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_CONTROLRODMODULE, ScreenControlRodModule::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_MONITORMODULE, ScreenMonitorModule::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_THERMOMETERMODULE, ScreenThermometerModule::new);
+	MENUS.registerScreen(NuclearScienceMenuTypes.CONTAINER_ELECTROMAGNETICGATEWAY,
 		ScreenElectromagneticGateway::new);
     }
 
-    @SubscribeEvent
-    public static void registerEntities(EntityRenderersEvent.RegisterRenderers event) {
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_GASCENTRIFUGE.get(), RenderGasCentrifuge::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_CHEMICALEXTRACTOR.get(),
+    private static void registerEntityRenderers() {
+	ENTITY_RENDERERS.registerRenderer(NuclearScienceEntities.ENTITY_PARTICLE, RenderParticle::new);
+    }
+
+    private static void registerBlockEntityRenderers() {
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_GASCENTRIFUGE, RenderGasCentrifuge::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_CHEMICALEXTRACTOR,
 		RenderChemicalExtractor::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_CHEMICALBOILER.get(), RenderNuclearBoiler::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_TURBINE.get(), RenderTurbine::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_REACTORCORE.get(), RenderFissionReactorCore::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_FUSIONREACTORCORE.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_CHEMICALBOILER, RenderNuclearBoiler::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_TURBINE, RenderTurbine::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_REACTORCORE, RenderFissionReactorCore::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_FUSIONREACTORCORE,
 		RenderFusionReactorCore::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_QUANTUMCAPACITOR.get(), RenderQuantumTunnel::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_TELEPORTER.get(), RenderTeleporter::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_FISSIONCONTROLROD.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_QUANTUMCAPACITOR, RenderQuantumTunnel::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_TELEPORTER, RenderTeleporter::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_FISSIONCONTROLROD,
 		RenderFissionControlRod::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_MSCONTROLROD.get(), RenderMSControlRod::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_ATOMICASSEMBLER.get(), RenderAtomicAssembler::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_RADIOACTIVEPROCESSOR.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_MSCONTROLROD, RenderMSControlRod::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_ATOMICASSEMBLER, RenderAtomicAssembler::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_RADIOACTIVEPROCESSOR,
 		RenderRadioactiveProcessor::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_CLOUDCHAMBER.get(), RenderCloudChamber::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_FALLOUTSCRUBBER.get(), RenderFalloutScrubber::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_CONTROLRODMODULE.get(), RenderControlRodModule::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_FISSIONINTERFACE.get(), RenderFissionInterface::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_MSINTERFACE.get(), RenderMSInterface::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_FUSIONINTERFACE.get(), RenderFusionInterface::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_THERMOMETERMODULE.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_CLOUDCHAMBER, RenderCloudChamber::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_FALLOUTSCRUBBER, RenderFalloutScrubber::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_CONTROLRODMODULE, RenderControlRodModule::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_FISSIONINTERFACE, RenderFissionInterface::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_MSINTERFACE, RenderMSInterface::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_FUSIONINTERFACE, RenderFusionInterface::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_THERMOMETERMODULE,
 		RenderThermometerModule::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_MONITORMODULE.get(), RenderMonitorModule::new);
-	event.registerBlockEntityRenderer(NuclearScienceTiles.TILE_ELECTROMAGNETICGATEWAY.get(),
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_MONITORMODULE, RenderMonitorModule::new);
+	BLOCK_ENTITY_RENDERERS.registerRenderer(NuclearScienceTiles.TILE_ELECTROMAGNETICGATEWAY,
 		RenderElectromagneticGateway::new);
-
-	event.registerEntityRenderer(NuclearScienceEntities.ENTITY_PARTICLE.get(), RenderParticle::new);
-
     }
 
     @SubscribeEvent
@@ -235,17 +253,11 @@ public class NuclearScienceClientRegister {
 	    }
 	}, NuclearScienceItems.ITEM_REINFORCEDHAZMATHELMET, NuclearScienceItems.ITEM_REINFORCEDHAZMATPLATE,
 		NuclearScienceItems.ITEM_REINFORCEDHAZMATLEGS, NuclearScienceItems.ITEM_REINFORCEDHAZMATBOOTS);
-
-	NuclearScienceFluids.FLUIDS.getEntries().forEach(fluid -> {
-	    event.registerFluidType(new SWBFClientExtensions((SimpleWaterBasedFluidType) fluid.get().getFluidType()),
-		    fluid.get().getFluidType());
-	});
-
     }
 
-    @SubscribeEvent
-    public static void registerParticles(RegisterParticleProvidersEvent event) {
-	event.registerSpriteSet(NuclearScienceParticles.PARTICLE_SMOKE.get(), ParticleSmoke.Factory::new);
+    private static void registerParticleProviders() {
+	PARTICLE_PROVIDERS.registerSpriteRegistration(NuclearScienceParticles.PARTICLE_SMOKE,
+		ParticleSmoke.Factory::new);
     }
 
     @SubscribeEvent

@@ -48,8 +48,11 @@ public class TileCloudChamber extends GenericTile {
 		.setInputDirections(BlockEntityUtils.MachineDirection.BOTTOM)
 		.voltage(VoltaicCapabilities.DEFAULT_VOLTAGE)
 		.maxJoules(NuclearConfig.getInstance().CLOUD_CHAMBER_ENERGY_USAGE_PER_TICK.get() * 20));
-	addComponent(new ComponentFluidHandlerSimple(100,
-		fluidStack -> fluidStack.getFluid().is(NuclearScienceTags.Fluids.METHANOL), this, "methanolstorage")
+	// MC 26.4: Fluid lost its TagKey is(...) helper; tag membership goes through
+	// the
+	// component's registry-resolved validator instead.
+	addComponent(new ComponentFluidHandlerSimple(100, this, "methanolstorage")
+		.setValidFluidTags(NuclearScienceTags.Fluids.METHANOL)
 		.setInputDirections(BlockEntityUtils.MachineDirection.BACK));
 	addComponent(new ComponentContainerProvider("cloudchamber", this).createMenu(
 		(id, player) -> new ContainerCloudChamber(id, player, new SimpleContainer(), getCoordsArray())));

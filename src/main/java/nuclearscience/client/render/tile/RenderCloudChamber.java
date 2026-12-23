@@ -3,7 +3,6 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.multiplayer.ClientLevel;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -11,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 import nuclearscience.common.tile.TileCloudChamber;
 import voltaic.Voltaic;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 
 public class RenderCloudChamber extends AbstractTileRenderer<TileCloudChamber> {
 

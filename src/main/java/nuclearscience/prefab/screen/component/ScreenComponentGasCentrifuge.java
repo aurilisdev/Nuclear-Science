@@ -3,7 +3,7 @@ package nuclearscience.prefab.screen.component;
 import java.util.function.DoubleSupplier;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import nuclearscience.NuclearScience;
 import voltaic.api.screen.ITexture;
@@ -11,8 +11,7 @@ import voltaic.prefab.screen.component.ScreenComponentGeneric;
 
 public class ScreenComponentGasCentrifuge extends ScreenComponentGeneric {
 
-    private static final Identifier TEXTURE = NuclearScience
-	    .rl("textures/screen/component/nsprocessingarrows.png");
+    private static final Identifier TEXTURE = NuclearScience.rl("textures/screen/component/nsprocessingarrows.png");
 
     private final DoubleSupplier progressInfoHandlerBulbs;
     private final DoubleSupplier progressInfoHandlerProgressTop;
@@ -36,22 +35,22 @@ public class ScreenComponentGasCentrifuge extends ScreenComponentGeneric {
 
 	ITexture texture = GasCentrifugeTextures.BULB;
 	int progressBulbs = (int) (progressInfoHandlerBulbs.getAsDouble() * texture.textureWidth());
-	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation,
-		guiHeight + yLocation + 3, texture.textureU(), texture.textureV(), progressBulbs,
-		texture.textureHeight(), texture.imageWidth(), texture.imageHeight());
+	graphics.blit(GuiPipeline.TEXTURED, texture.getLocation(), guiWidth + xLocation, guiHeight + yLocation + 3,
+		texture.textureU(), texture.textureV(), progressBulbs, texture.textureHeight(), texture.imageWidth(),
+		texture.imageHeight());
 
 	texture = GasCentrifugeTextures.ARROW;
 	int topProgress = (int) (progressInfoHandlerProgressTop.getAsDouble() * texture.textureWidth());
 	int middleProgress = (int) (progressInfoHandlerProgressMiddle.getAsDouble() * texture.textureWidth());
 	int bottomProgress = (int) (progressInfoHandlerProgressBottom.getAsDouble() * texture.textureWidth());
 
-	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation + 72,
-		guiHeight + yLocation, texture.textureU(), texture.textureV(), topProgress, texture.textureHeight(),
-		texture.imageWidth(), texture.imageHeight());
-	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation + 72,
+	graphics.blit(GuiPipeline.TEXTURED, texture.getLocation(), guiWidth + xLocation + 72, guiHeight + yLocation,
+		texture.textureU(), texture.textureV(), topProgress, texture.textureHeight(), texture.imageWidth(),
+		texture.imageHeight());
+	graphics.blit(GuiPipeline.TEXTURED, texture.getLocation(), guiWidth + xLocation + 72,
 		guiHeight + yLocation + 20, texture.textureU(), texture.textureV(), middleProgress,
 		texture.textureHeight(), texture.imageWidth(), texture.imageHeight());
-	graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getLocation(), guiWidth + xLocation + 72,
+	graphics.blit(GuiPipeline.TEXTURED, texture.getLocation(), guiWidth + xLocation + 72,
 		guiHeight + yLocation + 41, texture.textureU(), texture.textureV(), bottomProgress,
 		texture.textureHeight(), texture.imageWidth(), texture.imageHeight());
 

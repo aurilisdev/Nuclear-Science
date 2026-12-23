@@ -37,15 +37,19 @@ public class HandlerCloudChamber extends AbstractLevelStageHandler {
 	return true;
     }
 
-    // MC 26.2: LevelRenderer no longer hands out a raw line buffer at level stages and the old
-    // ShapeRenderer.renderLineBox path is gone, so each chamber's source outlines are drawn through
-    // the per-frame gizmo pipeline instead (world-space cuboid strokes). Gizmos drop the camera
-    // translation because they are already world-space; the white 1 px stroke matches the previous
+    // MC 26.2: LevelRenderer no longer hands out a raw line buffer at level stages
+    // and the old
+    // ShapeRenderer.renderLineBox path is gone, so each chamber's source outlines
+    // are drawn through
+    // the per-frame gizmo pipeline instead (world-space cuboid strokes). Gizmos
+    // drop the camera
+    // translation because they are already world-space; the white 1 px stroke
+    // matches the previous
     // ARGB white box. Per-source frustum culling is kept.
     @Override
     public void render(Camera camera, Frustum frustum, LevelRenderer levelRenderer, PoseStack poseStack,
 	    Matrix4f matrix4f, Minecraft minecraft, int renderTick, DeltaTracker deltaTracker) {
-	try (var ignored = levelRenderer.collectPerFrameRenderThreadGizmos()) {
+	try (var _ = levelRenderer.collectPerFrameRenderThreadGizmos()) {
 	    Iterator<TileCloudChamber> it = locations.iterator();
 	    while (it.hasNext()) {
 		TileCloudChamber chamber = it.next();

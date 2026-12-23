@@ -35,7 +35,7 @@ public class NuclearScienceAttachmentTypes {
     private static final String VALUE = "value";
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister
-	    .create(NeoForgeRegistries.ATTACHMENT_TYPES, NuclearScience.ID);
+	    .create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, NuclearScience.ID);
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<HashMap<UUID, HashSet<TunnelFrequency>>>> CHANNEL_MAP = ATTACHMENT_TYPES
 	    .register("channelmap",
@@ -67,7 +67,7 @@ public class NuclearScienceAttachmentTypes {
 				}
 
 				@Override
-				public boolean write(HashMap<UUID, HashSet<TunnelFrequency>> attachment,
+				public boolean write(@SuppressWarnings("null") HashMap<UUID, HashSet<TunnelFrequency>> attachment,
 					ValueOutput output) {
 				    CompoundTag data = new CompoundTag();
 				    data.putInt(SIZE, attachment.size());
@@ -115,7 +115,7 @@ public class NuclearScienceAttachmentTypes {
 			}
 
 			@Override
-			public boolean write(HashMap<TunnelFrequency, TunnelFrequencyBuffer> attachment,
+			public boolean write(@SuppressWarnings("null") HashMap<TunnelFrequency, TunnelFrequencyBuffer> attachment,
 				ValueOutput output) {
 			    CompoundTag data = new CompoundTag();
 			    data.putInt(SIZE, attachment.size());
@@ -154,7 +154,7 @@ public class NuclearScienceAttachmentTypes {
 	    }
 
 	    @Override
-	    public boolean write(Integer attachment, ValueOutput output) {
+	    public boolean write(@SuppressWarnings("null")     Integer attachment, ValueOutput output) {
 		output.putInt(VALUE, attachment);
 		return true;
 	    }

@@ -20,7 +20,7 @@ public class PacketSetClientAtomicAssemblerWhitelistVals implements CustomPacket
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketSetClientAtomicAssemblerWhitelistVals> CODEC = new StreamCodec<>() {
 	@Override
-	public PacketSetClientAtomicAssemblerWhitelistVals decode(RegistryFriendlyByteBuf buf) {
+	public PacketSetClientAtomicAssemblerWhitelistVals decode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf) {
 	    int count = buf.readInt();
 	    HashSet<Item> items = new HashSet<>();
 	    for (int i = 0; i < count; i++) {
@@ -30,7 +30,7 @@ public class PacketSetClientAtomicAssemblerWhitelistVals implements CustomPacket
 	}
 
 	@Override
-	public void encode(RegistryFriendlyByteBuf buf, PacketSetClientAtomicAssemblerWhitelistVals packet) {
+	public void encode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf, @SuppressWarnings("null") PacketSetClientAtomicAssemblerWhitelistVals packet) {
 	    buf.writeInt(packet.items.size());
 	    packet.items.forEach(item -> { ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, new ItemStack(item)); });
 

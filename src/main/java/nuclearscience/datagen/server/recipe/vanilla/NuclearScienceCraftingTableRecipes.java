@@ -5,8 +5,8 @@ import electrodynamics.common.block.subtype.SubtypeMachine;
 import electrodynamics.common.block.subtype.SubtypeWire;
 import electrodynamics.common.item.subtype.SubtypeCeramic;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
@@ -94,7 +94,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addKey('B', NuclearScienceItems.ITEMS_RADIATION_SHIELDING.getValue(SubtypeRadiationShielding.base))
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.complete(NuclearScience.ID, "leadlined_glass", output);
 
@@ -150,7 +150,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addPattern("GTG")
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addKey('T', VoltaicTags.Items.INGOT_TIN)
 		//
@@ -229,7 +229,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addIngredient(NuclearScienceItems.ITEMS_ELECTROMAGNET.getValue(SubtypeElectromagent.electromagnet))
 		//
-		.addIngredient(Tags.Items.GLASS_BLOCKS)
+		.addIngredient(Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.complete(NuclearScience.ID, "electromagneticglass", output);
 
@@ -297,7 +297,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addPattern("GLG")
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addKey('L', NuclearScienceTags.Items.PELLET_URANIUM238)
 		//
@@ -313,7 +313,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addPattern("GLG")
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addKey('L', NuclearScienceTags.Items.PELLET_URANIUM238)
 		//
@@ -327,7 +327,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addPattern("GLG")
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addKey('L', NuclearScienceTags.Items.PELLET_URANIUM238)
 		//
@@ -711,7 +711,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addKey('S', VoltaicTags.Items.PLATE_STAINLESSSTEEL)
 		//
-		.addKey('C', Tags.Items.STORAGE_BLOCKS_COPPER)
+		.addKey('C', Tags.BlockItems.STORAGE_BLOCKS_COPPER.item())
 		//
 		.addKey('B', VoltaicTags.Items.STORAGE_BLOCK_VANADIUMSTEEL)
 		//
@@ -811,7 +811,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addKey('S', VoltaicTags.Items.INGOT_SILVER)
 		//
-		.addKey('C', Tags.Items.STORAGE_BLOCKS_COPPER)
+		.addKey('C', Tags.BlockItems.STORAGE_BLOCKS_COPPER.item())
 		//
 		.complete(NuclearScience.ID, "machine_heatexchanger", output);
 
@@ -1179,7 +1179,7 @@ public class NuclearScienceCraftingTableRecipes extends AbstractRecipeGenerator 
 		//
 		.addKey('C', VoltaicTags.Items.CIRCUITS_ULTIMATE)
 		//
-		.addKey('H', Tags.Items.CHESTS)
+		.addKey('H', Tags.BlockItems.CHESTS.item())
 		//
 		.addKey('L',
 			NuclearScienceItems.ITEMS_REACTORLOGISTICSCABLE.getValue(SubtypeReactorLogisticsCable.base))

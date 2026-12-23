@@ -18,14 +18,14 @@ public class PacketDeleteFrequency implements CustomPacketPayload {
 
     public static final StreamCodec<ByteBuf, PacketDeleteFrequency> CODEC = new StreamCodec<>() {
 	@Override
-	public PacketDeleteFrequency decode(ByteBuf buf) {
+	public PacketDeleteFrequency decode(@SuppressWarnings("null") ByteBuf buf) {
 
 	    return new PacketDeleteFrequency(UUIDUtil.STREAM_CODEC.decode(buf),
 		    TunnelFrequency.STREAM_CODEC.decode(buf));
 	}
 
 	@Override
-	public void encode(ByteBuf buf, PacketDeleteFrequency packet) {
+	public void encode(@SuppressWarnings("null") ByteBuf buf, @SuppressWarnings("null") PacketDeleteFrequency packet) {
 
 	    UUIDUtil.STREAM_CODEC.encode(buf, packet.requester);
 	    TunnelFrequency.STREAM_CODEC.encode(buf, packet.frequency);

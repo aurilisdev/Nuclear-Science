@@ -34,9 +34,12 @@ public class ItemCanisterLead extends ItemCanister {
 	    if (ItemUtils.testItems(stack.getItem(), NuclearScienceItems.ITEM_CANISTERLEAD.get()))
 		return;
 
-	    // MC 1.21.9+: the item fluid capability is a ResourceHandler<FluidResource> reached through
-	    // ItemAccess.forStack; ItemStack#getCapability no longer infers it, and forStack throws on an
-	    // empty stack, so guard with the ternary (the existing null check tolerates empty as before)
+	    // MC 1.21.9+: the item fluid capability is a ResourceHandler<FluidResource>
+	    // reached through
+	    // ItemAccess.forStack; ItemStack#getCapability no longer infers it, and
+	    // forStack throws on an
+	    // empty stack, so guard with the ternary (the existing null check tolerates
+	    // empty as before)
 	    ResourceHandler<FluidResource> cap = stack.isEmpty() ? null
 		    : ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 

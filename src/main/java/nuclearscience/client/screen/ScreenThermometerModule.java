@@ -123,14 +123,13 @@ public class ScreenThermometerModule extends GenericInterfaceBoundScreen<Contain
 		width = font.width(text);
 		offset = (maxWidth - width) / 2;
 
-		graphics.text(font, text, guiWidth + 20 + offset + maxWidth, guiHeight + 60,
+		graphics.text(font, text, guiWidth + 20 + offset + maxWidth, guiHeight + 60, Color.TEXT_GRAY.color(),
+			false);
+
+		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.targettemp"), guiWidth + 20, guiHeight + 100,
 			Color.TEXT_GRAY.color(), false);
 
-		graphics.text(font, NuclearTextUtils.gui("logisticsnetwork.targettemp"), guiWidth + 20,
-			guiHeight + 100, Color.TEXT_GRAY.color(), false);
-
-		graphics.text(font,
-			DisplayUnits.TEMPERATURE_CELCIUS.getSymbol().copy().withStyle(ChatFormatting.WHITE),
+		graphics.text(font, DisplayUnits.TEMPERATURE_CELCIUS.getSymbol().copy().withStyle(ChatFormatting.WHITE),
 			guiWidth + 20 + 120 + 2, guiHeight + 113, Color.TEXT_GRAY.color(), false);
 
 		graphics.text(font,
@@ -184,9 +183,10 @@ public class ScreenThermometerModule extends GenericInterfaceBoundScreen<Contain
 	targetTempBox.setVisible(visible);
     }
 
+    // MC 26.4: extractRenderState now takes only the graphics context.
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-	super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+	super.extractRenderState(graphics);
 
 	if (needsUpdate) {
 	    getMenu().getSafeHost().ifPresent(module -> {

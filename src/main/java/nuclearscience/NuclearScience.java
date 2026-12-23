@@ -13,6 +13,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.block.states.NuclearScienceBlockStates;
 import nuclearscience.common.block.voxelshapes.NuclearScienceVoxelShapes;
 import nuclearscience.common.reloadlistener.AtomicAssemblerBlacklistRegister;
@@ -30,7 +31,8 @@ public final class NuclearScience {
     public static final String NAME = "Nuclear Science";
 
     public NuclearScience(IEventBus bus, ModContainer container) {
-	// 26.3: COMMON removed; LOCAL keeps both-sides loading without sync. Historical filename preserved on purpose.
+	// 26.3: COMMON removed; LOCAL keeps both-sides loading without sync. Historical
+	// filename preserved on purpose.
 	container.registerConfig(ModConfig.Type.LOCAL, NuclearConfig.getInstance().SPEC, "nuclearscience-local.toml");
 	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
@@ -38,6 +40,11 @@ public final class NuclearScience {
 	NuclearScienceBlockStates.init();
 	NuclearScienceVoxelShapes.init();
 	UnifiedNuclearScienceRegister.register(bus);
+	// MC 26.4: menu screens, particle providers and entity/BER renderers are
+	// deferred registers that must bind while mod construction runs.
+	if (FMLEnvironment.getDist() == Dist.CLIENT) {
+	    NuclearScienceClientRegister.registerClientRegistries(bus);
+	}
     }
 
     @SubscribeEvent

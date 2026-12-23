@@ -3,8 +3,8 @@ package nuclearscience.datagen.server.recipe.custom.fluiditem2fluid;
 import electrodynamics.common.fluid.subtype.SubtypeSulfateFluid;
 import electrodynamics.datagen.server.recipe.types.custom.fluiditem2fluid.ElectrodynamicsChemicalMixerRecipes;
 import electrodynamics.registers.ElectrodynamicsFluids;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 import nuclearscience.NuclearScience;
@@ -26,7 +26,7 @@ public class NuclearScienceChemicalMixerRecipes extends ElectrodynamicsChemicalM
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.SULFURIC_ACID, 1000)
 		//
-		.addItemTagInput(Tags.Items.STORAGE_BLOCKS_RAW_IRON, 1)
+		.addItemTagInput(Tags.BlockItems.STORAGE_BLOCKS_RAW_IRON.item(), 1)
 		//
 		.save(output);
 
@@ -44,7 +44,7 @@ public class NuclearScienceChemicalMixerRecipes extends ElectrodynamicsChemicalM
 		//
 		.addFluidTagInput(VoltaicTags.Fluids.SULFURIC_ACID, 200)
 		//
-		.addItemTagInput(Tags.Items.STORAGE_BLOCKS_DRIED_KELP, 1)
+		.addItemTagInput(Tags.BlockItems.STORAGE_BLOCKS_DRIED_KELP.item(), 1)
 		//
 		.save(output);
 

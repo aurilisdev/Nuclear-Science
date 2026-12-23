@@ -568,8 +568,8 @@ public class EntityParticle extends Entity {
 	 * 
 	 * 
 	 * 
-	 * BlockEntity tile = level().getBlockEntity(source); if (!level().isClientSide())
-	 * { if (!(tile instanceof TileParticleInjector)) {
+	 * BlockEntity tile = level().getBlockEntity(source); if
+	 * (!level().isClientSide()) { if (!(tile instanceof TileParticleInjector)) {
 	 * remove(RemovalReason.DISCARDED); return; } ((TileParticleInjector)
 	 * tile).addParticle(this); if (direction == null) { direction = Direction.UP; }
 	 * entityData.set(DIRECTION, direction); entityData.set(SPEED, speed); } else {

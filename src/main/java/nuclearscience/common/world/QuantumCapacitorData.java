@@ -34,7 +34,8 @@ public class QuantumCapacitorData extends SavedData {
 	    .apply(instance, QuantumCapacitorData::readEntries));
 
     // MC 26.1: SavedDataType is a record keyed by an Identifier (the String-taking
-    // overloads are gone). Namespaced with the mod id; no released 26.1 worlds exist,
+    // overloads are gone). Namespaced with the mod id; no released 26.1 worlds
+    // exist,
     // so there is no legacy save-file name to preserve.
     public static final SavedDataType<QuantumCapacitorData> TYPE = new SavedDataType<QuantumCapacitorData>(
 	    net.minecraft.resources.Identifier.fromNamespaceAndPath(nuclearscience.NuclearScience.ID, DATANAME),

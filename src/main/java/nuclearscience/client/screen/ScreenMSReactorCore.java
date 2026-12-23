@@ -63,8 +63,8 @@ public class ScreenMSReactorCore extends GenericScreen<ContainerMSReactorCore> {
 			titleLabelX + 5, titleLabelY + 24, Color.WHITE.color(), false);
 	    }
 
-	    graphics.text(font, NuclearTextUtils.gui("msreactor.warning"), titleLabelX, titleLabelY + 38,
-		    0xFF000000, false);
+	    graphics.text(font, NuclearTextUtils.gui("msreactor.warning"), titleLabelX, titleLabelY + 38, 0xFF000000,
+		    false);
 
 	    if (temperature > TileMSReactorCore.MELTDOWN_TEMPERATURE) {
 		int colour = System.currentTimeMillis() % 1000 < 500 ? WARNING_COLOR.color() : Color.TEXT_GRAY.color();
@@ -76,9 +76,8 @@ public class ScreenMSReactorCore extends GenericScreen<ContainerMSReactorCore> {
 			NuclearTextUtils.gui("msreactor.warning.freezeoff").withStyle(ChatFormatting.YELLOW),
 			titleLabelX + 5, titleLabelY + 48, Color.WHITE.color(), false);
 	    } else {
-		graphics.text(font,
-			NuclearTextUtils.gui("msreactor.warning.none").withStyle(ChatFormatting.GREEN), titleLabelX + 5,
-			titleLabelY + 48, Color.WHITE.color(), false);
+		graphics.text(font, NuclearTextUtils.gui("msreactor.warning.none").withStyle(ChatFormatting.GREEN),
+			titleLabelX + 5, titleLabelY + 48, Color.WHITE.color(), false);
 	    }
 	})));
 

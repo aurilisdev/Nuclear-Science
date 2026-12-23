@@ -8,7 +8,6 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import nuclearscience.api.quantumtunnel.TunnelFrequency;
@@ -267,7 +266,7 @@ public class WrapperQuantumTunnelFrequencies {
 	    if (topRowIndex >= lastRowCount) {
 		topRowIndex = lastRowIndex - (BUTTON_COUNT - 1);
 	    }
-	    topRowIndex = Mth.clamp(topRowIndex += dir, 0, lastRowIndex - (BUTTON_COUNT - 1));
+	    topRowIndex = Math.clamp(topRowIndex += dir, 0, lastRowIndex - (BUTTON_COUNT - 1));
 	} else {
 	    topRowIndex = 0;
 	}

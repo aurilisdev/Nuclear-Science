@@ -2,8 +2,8 @@ package nuclearscience.datagen.server.recipe.custom.fluiditem2item;
 
 import electrodynamics.common.item.subtype.SubtypeCrystal;
 import electrodynamics.registers.ElectrodynamicsItems;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.ItemStack;
 import nuclearscience.NuclearScience;
 import nuclearscience.common.recipe.categories.fluiditem2item.MSRFuelPreProcessorRecipe;

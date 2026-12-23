@@ -57,8 +57,7 @@ public class FrequencyConnectionManager {
 		.getOrDefault(frequency, new TunnelFrequencyBuffer()).getBufferedFluid();
     }
 
-    public static FluidStack recieveFluid(TunnelFrequency frequency, FluidStack recieve,
-	    boolean execute) {
+    public static FluidStack recieveFluid(TunnelFrequency frequency, FluidStack recieve, boolean execute) {
 	ServerLevel level = getOverworld();
 	if (level == null)
 	    return FluidStack.EMPTY;
@@ -71,8 +70,7 @@ public class FrequencyConnectionManager {
 	return accepted;
     }
 
-    public static FluidStack extractFluid(TunnelFrequency frequency, FluidStack extract,
-	    boolean execute) {
+    public static FluidStack extractFluid(TunnelFrequency frequency, FluidStack extract, boolean execute) {
 	ServerLevel level = getOverworld();
 	if (level == null)
 	    return FluidStack.EMPTY;

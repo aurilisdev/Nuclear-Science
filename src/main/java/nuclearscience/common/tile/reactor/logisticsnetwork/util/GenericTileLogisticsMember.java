@@ -28,7 +28,8 @@ public abstract class GenericTileLogisticsMember extends GenericTile implements 
 	}
 	BlockPos cableLocation = getBlockPos().relative(getCableLocation());
 
-	return Optional.<BlockEntity>ofNullable(level.getBlockEntity(cableLocation)).filter(cable -> !cable.isRemoved());
+	return Optional.<BlockEntity>ofNullable(level.getBlockEntity(cableLocation))
+		.filter(cable -> !cable.isRemoved());
     }
 
     public <T extends BlockEntity> Optional<T> getNetworkCable(Class<T> cableClass) {

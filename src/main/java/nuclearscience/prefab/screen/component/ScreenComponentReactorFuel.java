@@ -23,9 +23,12 @@ public class ScreenComponentReactorFuel extends AbstractScreenComponentGauge {
 
     @Override
     protected Color applyColor() {
-	// MC 26.1 removed IClientFluidTypeExtensions#getTintColor/getStillTexture. NeoForge's own
-	// 1.21.11 lava client-extension registered no tint override (default 0xFFFFFFFF), so the
-	// gauge stayed an untinted multiply over the lava still texture - preserved here.
+	// MC 26.1 removed IClientFluidTypeExtensions#getTintColor/getStillTexture.
+	// NeoForge's own
+	// 1.21.11 lava client-extension registered no tint override (default
+	// 0xFFFFFFFF), so the
+	// gauge stayed an untinted multiply over the lava still texture - preserved
+	// here.
 	return new Color(0xFFFFFFFF);
     }
 
@@ -39,7 +42,8 @@ public class ScreenComponentReactorFuel extends AbstractScreenComponentGauge {
 
     @Override
     protected Identifier getTexture() {
-	// Same literal NeoForge's 1.21.11 lava client-extension used for the still texture.
+	// Same literal NeoForge's 1.21.11 lava client-extension used for the still
+	// texture.
 	return Identifier.withDefaultNamespace("block/lava_still");
     }
 

@@ -19,8 +19,10 @@ import voltaic.datagen.utils.server.loottable.BaseLootTablesProvider;
 
 public class NuclearScienceLootTablesProvider extends BaseLootTablesProvider {
 
-    // MC 26.3: the loot sub provider receives the LootTableSubProvider.Context directly
-    // (wired via GatherDataRegistryEntriesEvent.lootTable(...) in DataGenerators); Volt's
+    // MC 26.3: the loot sub provider receives the LootTableSubProvider.Context
+    // directly
+    // (wired via GatherDataRegistryEntriesEvent.lootTable(...) in DataGenerators);
+    // Volt's
     // BaseLootTablesProvider keeps the (modID, context) external contract.
     public NuclearScienceLootTablesProvider(LootTableSubProvider.Context context) {
 	super(NuclearScience.ID, context);

@@ -58,7 +58,7 @@ public class ItemGeigerCounter extends ItemElectric {
 	    if (slot == EquipmentSlot.MAINHAND
 		    || player.getItemBySlot(EquipmentSlot.OFFHAND).getItem() instanceof ItemGeigerCounter) {
 		if (noPower) {
-		    // MC 26.3: show radiation readouts as overlays instead of chat.
+		    // MC 26.4: show radiation readouts as overlays instead of chat.
 		    player.sendOverlayMessage(NuclearTextUtils.chatMessage("geigercounter.nopower"));
 		} else {
 		    player.sendOverlayMessage(

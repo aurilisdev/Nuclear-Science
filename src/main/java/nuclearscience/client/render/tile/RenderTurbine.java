@@ -1,10 +1,10 @@
 package nuclearscience.client.render.tile;
 
 import org.joml.Matrix4f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
@@ -14,6 +14,7 @@ import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.block.BlockTurbine;
 import nuclearscience.common.tile.TileTurbine;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.utilities.RenderingUtils;
 import voltaic.prefab.utilities.math.MathUtils;
 
@@ -41,7 +42,8 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
 	    matrixStackIn.popPose();
 	    matrixStackIn.pushPose();
 	    matrixStackIn.translate(8 / 16.0, 7.75 / 16.0, 8 / 16.0);
-	    matrixStackIn.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 22.5f), 0)));
+	    matrixStackIn.mulPose(
+		    new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 22.5f), 0)));
 	    // matrixStackIn.mulPose(new Quaternion(0, (float) (daytime * 20 % 360 + 22.5f),
 	    // 0, true));
 	    RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
@@ -49,7 +51,8 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
 	    matrixStackIn.popPose();
 	    matrixStackIn.pushPose();
 	    matrixStackIn.translate(8 / 16.0, 10.75 / 16.0, 8 / 16.0);
-	    matrixStackIn.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 45.0f), 0)));
+	    matrixStackIn.mulPose(
+		    new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 45.0f), 0)));
 	    // matrixStackIn.mulPose(new Quaternion(0, (float) (daytime * 20 % 360 + 45.0f),
 	    // 0, true));
 	    RenderingUtils.renderModel(ibakedmodel, ChunkSectionLayer.SOLID, matrixStackIn, bufferIn, combinedLightIn,
@@ -68,7 +71,8 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
 	    matrixStackIn.popPose();
 	    matrixStackIn.pushPose();
 	    matrixStackIn.translate(8 / 16.0, 7.75 / 16.0, 8 / 16.0);
-	    matrixStackIn.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 22.5f), 0)));
+	    matrixStackIn.mulPose(
+		    new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 22.5f), 0)));
 	    // matrixStackIn.mulPose(new Quaternion(0, (float) (daytime * 20 % 360 + 22.5f),
 	    // 0, true));
 	    matrixStackIn.scale(size, 1, size);
@@ -77,7 +81,8 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
 	    matrixStackIn.popPose();
 	    matrixStackIn.pushPose();
 	    matrixStackIn.translate(8 / 16.0, 10.75 / 16.0, 8 / 16.0);
-	    matrixStackIn.mulPose(new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 45.0f), 0)));
+	    matrixStackIn.mulPose(
+		    new Matrix4f().set(MathUtils.rotQuaternionDeg(0, (float) (daytime * 20 % 360 + 45.0f), 0)));
 	    // matrixStackIn.mulPose(new Quaternion(0, (float) (daytime * 20 % 360 + 45.0f),
 	    // 0, true));
 	    matrixStackIn.scale(size, 1, size);
@@ -96,7 +101,7 @@ public class RenderTurbine extends AbstractTileRenderer<TileTurbine> {
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileTurbine blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileTurbine blockEntity) {
 	return blockEntity.isCore.getValue() ? super.getRenderBoundingBox(blockEntity).inflate(1, 0, 1)
 		: super.getRenderBoundingBox(blockEntity);
     }

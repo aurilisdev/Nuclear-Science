@@ -68,8 +68,8 @@ public class TileFuelReprocessor extends GenericTile implements ITickableSound {
 	if (this.<ComponentProcessor>requireComponent(IComponentType.Processor).isActive(0)
 		&& level.getRandom().nextFloat() < 0.3) {
 	    level.addParticle(ParticleTypes.SMOKE, worldPosition.getX() + level.getRandom().nextFloat(),
-		    worldPosition.getY() + level.getRandom().nextFloat(), worldPosition.getZ() + level.getRandom().nextFloat(),
-		    0.0, 0.0, 0.0);
+		    worldPosition.getY() + level.getRandom().nextFloat(),
+		    worldPosition.getZ() + level.getRandom().nextFloat(), 0.0, 0.0, 0.0);
 	}
     }
 

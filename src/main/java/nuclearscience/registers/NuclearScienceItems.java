@@ -112,8 +112,8 @@ public class NuclearScienceItems {
      * 1.21.4: Item.<init> consumes the registry key from Properties
      * (effectiveDescriptionId / effectiveModel), so every item needs an id or
      * construction throws "Item id not set". DeferredRegister's
-     * Function<Identifier, ...> overloads inject the namespace-prefixed id,
-     * and these helpers put it on the properties. Block items are exempt: Volt's
+     * Function<Identifier, ...> overloads inject the namespace-prefixed id, and
+     * these helpers put it on the properties. Block items are exempt: Volt's
      * BlockItemVoltaic derives the item id from the block key itself.
      */
     private static Item.Properties itemProps(Identifier id) {

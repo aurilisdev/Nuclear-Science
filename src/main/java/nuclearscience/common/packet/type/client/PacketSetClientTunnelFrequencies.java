@@ -25,7 +25,7 @@ public class PacketSetClientTunnelFrequencies implements CustomPacketPayload {
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketSetClientTunnelFrequencies> CODEC = new StreamCodec<>() {
 	@Override
-	public PacketSetClientTunnelFrequencies decode(RegistryFriendlyByteBuf buf) {
+	public PacketSetClientTunnelFrequencies decode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf) {
 	    HashMap<UUID, HashSet<TunnelFrequency>> data = new HashMap<>();
 
 	    int size = buf.readInt();
@@ -48,7 +48,7 @@ public class PacketSetClientTunnelFrequencies implements CustomPacketPayload {
 	}
 
 	@Override
-	public void encode(RegistryFriendlyByteBuf buf, PacketSetClientTunnelFrequencies packet) {
+	public void encode(@SuppressWarnings("null") RegistryFriendlyByteBuf buf, @SuppressWarnings("null") PacketSetClientTunnelFrequencies packet) {
 	    buf.writeInt(packet.frequencies.size());
 	    for (Map.Entry<UUID, HashSet<TunnelFrequency>> entry : packet.frequencies.entrySet()) {
 		UUIDUtil.STREAM_CODEC.encode(buf, entry.getKey());

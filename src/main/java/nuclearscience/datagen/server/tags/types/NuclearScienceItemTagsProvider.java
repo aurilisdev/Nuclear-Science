@@ -12,7 +12,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
-import nuclearscience.NuclearScience;
 import nuclearscience.common.tags.NuclearScienceTags;
 import nuclearscience.datagen.server.tags.ValueTagAppender;
 import nuclearscience.registers.NuclearScienceItems;
@@ -20,11 +19,13 @@ import nuclearscience.registers.NuclearScienceItems;
 public class NuclearScienceItemTagsProvider extends ItemTagsProvider {
 
     public NuclearScienceItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	super(output, lookupProvider, NuclearScience.ID);
+	super(output, lookupProvider);
     }
 
-    // MC 26.2: tag datagen adds ResourceKeys, not runtime values. The covariant appender keeps the
-    // value-based add(...) call sites below unchanged (same pattern as Electrodynamics).
+    // MC 26.2: tag datagen adds ResourceKeys, not runtime values. The covariant
+    // appender keeps the
+    // value-based add(...) call sites below unchanged (same pattern as
+    // Electrodynamics).
     @Override
     protected ValueTagAppender<Item> tag(TagKey<Item> tag) {
 	return new ValueTagAppender<>(super.tag(tag),

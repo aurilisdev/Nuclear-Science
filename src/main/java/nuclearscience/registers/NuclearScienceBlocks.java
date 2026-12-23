@@ -159,9 +159,11 @@ public class NuclearScienceBlocks {
 	private static final Color INPUT = new Color(167, 223, 248, 255);
 	private static final Color OUTPUT = new Color(255, 120, 46, 255);
 
-	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource now;
+	// MC 26.1: block color handlers are per-block layer lists of BlockTintSource
+	// now;
 	// the model's tint indices 0-6 map to list order, so layer 0 stays white and
-	// layers 1-6 keep their per-direction input/output colours (quantumcapacitor.json).
+	// layers 1-6 keep their per-direction input/output colours
+	// (quantumcapacitor.json).
 	@SubscribeEvent
 	public static void registerColoredBlocks(RegisterColorHandlersEvent.BlockTintSources event) {
 	    Block block = BLOCKS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.quantumcapacitor);

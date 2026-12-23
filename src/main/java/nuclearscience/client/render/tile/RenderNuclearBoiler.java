@@ -3,7 +3,6 @@ package nuclearscience.client.render.tile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -18,6 +17,7 @@ import voltaic.api.gas.GasStack;
 import voltaic.api.gas.GasTank;
 import voltaic.client.VoltaicClientRegister;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentFluidHandlerMulti;
 import voltaic.prefab.tile.components.type.ComponentGasHandlerMulti;
@@ -135,7 +135,7 @@ public class RenderNuclearBoiler extends AbstractTileRenderer<TileNuclearBoiler>
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileNuclearBoiler blockEntity) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileNuclearBoiler blockEntity) {
 	return super.getRenderBoundingBox(blockEntity).inflate(1);
     }
 }

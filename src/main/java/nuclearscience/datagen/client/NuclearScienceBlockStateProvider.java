@@ -318,8 +318,9 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
      * {@code models().cube(name, down, up, north, south, east, west)}; Volt has no
      * equivalent, so Electrodynamics and Nuclear Science each keep a private copy.
      */
-    private ModelFile cube(String name, Identifier down, Identifier up, Identifier north,
-	    Identifier south, Identifier east, Identifier west) {
+    @SuppressWarnings("unused")
+    private ModelFile cube(String name, Identifier down, Identifier up, Identifier north, Identifier south,
+	    Identifier east, Identifier west) {
 	return models.withExistingParent(name, models.mcLoc("block/cube"))//
 		.texture("down", down)//
 		.texture("up", up)//
@@ -378,7 +379,10 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		.property("elements", elements);
     }
 
-    /** A single full-face cube side: uv covering the whole texture, that face culled. */
+    /**
+     * A single full-face cube side: uv covering the whole texture, that face
+     * culled.
+     */
     private static JsonObject cubeFace(String face, String slot) {
 	JsonArray uv = new JsonArray();
 	uv.add(0);
@@ -399,8 +403,7 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
      * {@code <base>_{bottom,top}_{left,right}{,_open}} plus one variant per state
      * with {@code POWERED} excluded.
      */
-    private void doorBlockWithRenderType(DoorBlock block, Identifier bottom, Identifier top,
-	    Identifier renderType) {
+    private void doorBlockWithRenderType(DoorBlock block, Identifier bottom, Identifier top, Identifier renderType) {
 	String base = key(block).toString();
 
 	ModelFile bottomLeft = doorModel(base + "_bottom_left", "door_bottom_left", bottom, top, renderType);
@@ -443,8 +446,7 @@ public class NuclearScienceBlockStateProvider extends BaseBlockstateProvider {
 		    }
     }
 
-    private ModelFile doorModel(String name, String parent, Identifier bottom, Identifier top,
-	    Identifier renderType) {
+    private ModelFile doorModel(String name, String parent, Identifier bottom, Identifier top, Identifier renderType) {
 	return models.withExistingParent(name, models.mcLoc("block/" + parent))//
 		.texture("bottom", bottom)//
 		.texture("top", top)//

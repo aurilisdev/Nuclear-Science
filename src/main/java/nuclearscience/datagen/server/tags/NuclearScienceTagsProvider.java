@@ -3,7 +3,6 @@ package nuclearscience.datagen.server.tags;
 import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import nuclearscience.datagen.server.tags.types.NuclearScienceBlockTagsProvider;
 import nuclearscience.datagen.server.tags.types.NuclearScienceDamageTagsProvider;
@@ -13,18 +12,16 @@ import nuclearscience.datagen.server.tags.types.NuclearScienceItemTagsProvider;
 
 public class NuclearScienceTagsProvider {
 
-    // 1.21.4: must go through the event's addProvider(T). DataGenerator.addProvider
-    // still requires the leading boolean and is not what GatherDataEvent exposes.
-    // The
-    // ExistingFileHelper parameter is gone along with the helper itself.
-    public static void addTagProviders(GatherDataEvent.Client event, PackOutput output,
+    // MC 26.4: addProvider takes a Factory lambda that receives the mod-bound
+    // PackOutput,
+    // so no shared output is held here and the ExistingFileHelper era stays gone.
+    public static void addTagProviders(GatherDataEvent.Client event,
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	NuclearScienceBlockTagsProvider blockProvider = new NuclearScienceBlockTagsProvider(output, lookupProvider);
-	event.addProvider(blockProvider);
-	event.addProvider(new NuclearScienceItemTagsProvider(output, lookupProvider));
-	event.addProvider(new NuclearScienceFluidTagsProvider(output, lookupProvider));
-	event.addProvider(new NuclearScienceGasTagsProvider(output, lookupProvider));
-	event.addProvider(new NuclearScienceDamageTagsProvider(output, lookupProvider));
+	event.addProvider(tagOutput -> new NuclearScienceBlockTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new NuclearScienceItemTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new NuclearScienceFluidTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new NuclearScienceGasTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new NuclearScienceDamageTagsProvider(tagOutput, lookupProvider));
     }
 
 }

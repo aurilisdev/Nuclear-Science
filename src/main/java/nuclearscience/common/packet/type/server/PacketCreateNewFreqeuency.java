@@ -14,20 +14,19 @@ import nuclearscience.common.packet.NetworkHandler;
 
 public class PacketCreateNewFreqeuency implements CustomPacketPayload {
 
-    public static final Identifier PACKET_CREATENEWFREQUENCY_PACKETID = NetworkHandler
-	    .id("packetcreatenewfrequency");
+    public static final Identifier PACKET_CREATENEWFREQUENCY_PACKETID = NetworkHandler.id("packetcreatenewfrequency");
     public static final Type<PacketCreateNewFreqeuency> TYPE = new Type<>(PACKET_CREATENEWFREQUENCY_PACKETID);
 
     public static final StreamCodec<ByteBuf, PacketCreateNewFreqeuency> CODEC = new StreamCodec<>() {
 	@Override
-	public PacketCreateNewFreqeuency decode(ByteBuf buf) {
+	public PacketCreateNewFreqeuency decode(@SuppressWarnings("null") ByteBuf buf) {
 
 	    return new PacketCreateNewFreqeuency(UUIDUtil.STREAM_CODEC.decode(buf),
 		    ByteBufCodecs.STRING_UTF8.decode(buf), FrequencyType.values()[ByteBufCodecs.INT.decode(buf)]);
 	}
 
 	@Override
-	public void encode(ByteBuf buf, PacketCreateNewFreqeuency packet) {
+	public void encode(@SuppressWarnings("null") ByteBuf buf, @SuppressWarnings("null") PacketCreateNewFreqeuency packet) {
 
 	    UUIDUtil.STREAM_CODEC.encode(buf, packet.creator);
 	    ByteBufCodecs.STRING_UTF8.encode(buf, packet.name);

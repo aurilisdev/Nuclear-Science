@@ -46,7 +46,7 @@ public class AtomicAssemblerBlacklistProvider implements DataProvider {
 
 	addItem(Items.AIR, json);
 	addTag(ItemTags.create(Identifier.fromNamespaceAndPath("c", "air")), json); // dummy tag for demonstration
-											  // purposes
+										    // purposes
 
 	addItem(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.teleporter), json);
 	addItem(NuclearScienceItems.ITEMS_NUCLEARMACHINE.getValue(SubtypeNuclearMachine.quantumcapacitor), json);

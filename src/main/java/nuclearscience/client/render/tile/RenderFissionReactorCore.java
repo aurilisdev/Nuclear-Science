@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import voltaic.client.render.GeometryBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -17,6 +16,7 @@ import nuclearscience.client.NuclearScienceClientRegister;
 import nuclearscience.common.tags.NuclearScienceTags;
 import nuclearscience.common.tile.reactor.fission.TileFissionReactorCore;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 import voltaic.prefab.tile.components.IComponentType;
 import voltaic.prefab.tile.components.type.ComponentInventory;
 import voltaic.prefab.utilities.RenderingUtils;
@@ -87,7 +87,7 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
     }
 
     @Override
-    public AABB getRenderBoundingBox(TileFissionReactorCore tile) {
+    public AABB getRenderBoundingBox(@SuppressWarnings("null")     TileFissionReactorCore tile) {
 	return new AABB(tile.getBlockPos()).inflate(CherenkovCoolant.RADIUS - 0.5F);
     }
 
@@ -97,9 +97,10 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 
 	TextureAtlasSprite texture = NuclearScienceClientRegister
 		.getSprite(NuclearScienceClientRegister.TEXTURE_FUELCELL);
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), TRITIUM_CELL,
-		color.rFloat(), color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(),
-		texture.getU1(), texture.getV1(), combinedLightIn, FACES);
+	RenderingUtils.renderFilledBoxNoOverlay(matrix,
+		bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), TRITIUM_CELL, color.rFloat(),
+		color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(),
+		texture.getV1(), combinedLightIn, FACES);
 
 	matrix.popPose();
     }
@@ -127,7 +128,8 @@ public class RenderFissionReactorCore extends AbstractTileRenderer<TileFissionRe
 	default:
 	    break;
 	}
-	RenderingUtils.renderFilledBoxNoOverlay(matrix, bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), box, color.rFloat(),
+	RenderingUtils.renderFilledBoxNoOverlay(matrix,
+		bufferIn.getBuffer(RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS)), box, color.rFloat(),
 		color.gFloat(), color.bFloat(), color.aFloat(), texture.getU0(), texture.getV0(), texture.getU1(),
 		texture.getV1(), combinedLightIn, FACES);
 

@@ -1,5 +1,82 @@
 {
   "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
   "textures": {
     "down": "nuclearscience:block/irradiatedblocksoil",
     "east": "nuclearscience:block/irradiatedblockgrassside",
@@ -8,44 +85,5 @@
     "south": "nuclearscience:block/irradiatedblockgrassside",
     "up": "nuclearscience:block/irradiatedblockgrass",
     "west": "nuclearscience:block/irradiatedblockgrassside"
-  },
-  "elements": [
-    {
-      "faces": {
-        "down": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#down",
-          "cullface": "down"
-        },
-        "east": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#east",
-          "cullface": "east"
-        },
-        "north": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#north",
-          "cullface": "north"
-        },
-        "south": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#south",
-          "cullface": "south"
-        },
-        "up": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#up",
-          "cullface": "up",
-          "tintindex": 0
-        },
-        "west": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#west",
-          "cullface": "west"
-        }
-      },
-      "from": [0, 0, 0],
-      "to": [16, 16, 16]
-    }
-  ]
+  }
 }

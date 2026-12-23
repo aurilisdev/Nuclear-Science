@@ -42,23 +42,31 @@ public class NuclearScienceClientEvents {
      * PORTING_NOTES_1.21.8.md.
      */
     @SubscribeEvent
-    // MC 26.1: the AFTER_TRIPWIRE_BLOCKS stage was dropped; AfterTranslucentParticles is
-    // the next stage after translucent blocks (same substitution as Electrodynamics).
+    // MC 26.1: the AFTER_TRIPWIRE_BLOCKS stage was dropped;
+    // AfterTranslucentParticles is
+    // the next stage after translucent blocks (same substitution as
+    // Electrodynamics).
     public static void handleRenderAfterTripwireBlocks(RenderLevelStageEvent.AfterTranslucentParticles event) {
-	// MC 1.21.11 removed the camera, culling frustum, render tick and delta tracker from
-	// RenderLevelStageEvent. The camera comes from the game renderer; the culling frustum is
-	// rebuilt with vanilla's view-rotation and projection matrices, widened to the options
-	// FOV * 1.5 (the max fov-modifier clamp) so it can never be narrower than the render
-	// frustum. The render tick passes world game time; no current handler reads the tick or
+	// MC 1.21.11 removed the camera, culling frustum, render tick and delta tracker
+	// from
+	// RenderLevelStageEvent. The camera comes from the game renderer; the culling
+	// frustum is
+	// rebuilt with vanilla's view-rotation and projection matrices, widened to the
+	// options
+	// FOV * 1.5 (the max fov-modifier clamp) so it can never be narrower than the
+	// render
+	// frustum. The render tick passes world game time; no current handler reads the
+	// tick or
 	// delta tracker. Same pattern as ElectrodynamicsClientEvents.
 	PoseStack poseStack = event.getPoseStack();
 	Minecraft minecraft = Minecraft.getInstance();
 	Camera camera = minecraft.gameRenderer.mainCamera();
-	// MC 26.1: GameRenderer#getProjectionMatrix is gone, but the render state carries the
+	// MC 26.1: GameRenderer#getProjectionMatrix is gone, but the render state
+	// carries the
 	// frame's actual projection matrix, which is exactly what the frustum needs (no
 	// options-FOV widening required - same substitution as Electrodynamics).
 	Frustum frustum = new Frustum(new Matrix4f().rotation(camera.rotation().conjugate(new Quaternionf())),
-			new Matrix4f(event.getLevelRenderState().cameraRenderState.projectionMatrix));
+		new Matrix4f(event.getLevelRenderState().cameraRenderState.projectionMatrix));
 	Vec3 cameraPosition = camera.position();
 	frustum.prepare(cameraPosition.x, cameraPosition.y, cameraPosition.z);
 	LEVEL_STAGE_RENDER_HANDLERS.forEach(handler -> {
@@ -75,8 +83,8 @@ public class NuclearScienceClientEvents {
 		// contract takes a mutable Matrix4f, so copy the snapshot (same as
 		// ElectrodynamicsClientEvents#renderLevelStage).
 		handler.render(camera, frustum, event.getLevelRenderer(), poseStack,
-			new Matrix4f(event.getModelViewMatrix()), minecraft,
-			(int) event.getLevelRenderState().gameTime, minecraft.getDeltaTracker());
+			new Matrix4f(event.getModelViewMatrix()), minecraft, (int) event.getLevelRenderState().gameTime,
+			minecraft.getDeltaTracker());
 	    }
 	});
     }

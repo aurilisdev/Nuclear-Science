@@ -60,7 +60,8 @@ public abstract class GenericTileInterface extends GenericTileLogisticsMember {
 
 	BlockPos reactorPos = getBlockPos().relative(getReactorDirection());
 
-	return Optional.<BlockEntity>ofNullable(level.getBlockEntity(reactorPos)).filter(reactor -> !reactor.isRemoved());
+	return Optional.<BlockEntity>ofNullable(level.getBlockEntity(reactorPos))
+		.filter(reactor -> !reactor.isRemoved());
     }
 
     public <T extends BlockEntity> Optional<T> getReactor(Class<T> reactorClass) {

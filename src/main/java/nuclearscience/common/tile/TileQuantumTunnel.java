@@ -137,8 +137,10 @@ public class TileQuantumTunnel extends GenericTile {
 		ItemStack formerBufferedItem = bufferedItem.copy();
 
 		if (!bufferedItem.isEmpty()) {
-		    // MC 1.21.9+: the block item capability is a ResourceHandler<ItemResource>; insert runs in
-		    // a committed root transaction and reports how much was taken, so the leftover is shrunk
+		    // MC 1.21.9+: the block item capability is a ResourceHandler<ItemResource>;
+		    // insert runs in
+		    // a committed root transaction and reports how much was taken, so the leftover
+		    // is shrunk
 		    // off the local stack as it moves across slots
 		    ItemResource resource = ItemResource.of(bufferedItem);
 		    for (int i = 0; i < itemCap.size(); i++) {
@@ -169,7 +171,8 @@ public class TileQuantumTunnel extends GenericTile {
 		FluidStack bufferedFluid = FrequencyConnectionManager.getBufferedFluid(frequency.getValue()).copy();
 
 		if (!bufferedFluid.isEmpty()) {
-		    // MC 1.21.9+: the block fluid capability is a ResourceHandler<FluidResource>; fill runs in a
+		    // MC 1.21.9+: the block fluid capability is a ResourceHandler<FluidResource>;
+		    // fill runs in a
 		    // committed root transaction and reports how much was accepted
 		    FluidResource resource = FluidResource.of(bufferedFluid);
 		    int taken;
@@ -213,8 +216,10 @@ public class TileQuantumTunnel extends GenericTile {
 		}
 	    }
 
-	    // MC 1.21.9+: the energy capability is now Capabilities.Energy.BLOCK returning an EnergyHandler;
-	    // there is no canReceive probe, so a committed insert reports what was actually accepted
+	    // MC 1.21.9+: the energy capability is now Capabilities.Energy.BLOCK returning
+	    // an EnergyHandler;
+	    // there is no canReceive probe, so a committed insert reports what was actually
+	    // accepted
 	    EnergyHandler feCap = level.getCapability(Capabilities.Energy.BLOCK, tile.getBlockPos(),
 		    tile.getBlockState(), tile, relative.getOpposite());
 
@@ -385,9 +390,12 @@ public class TileQuantumTunnel extends GenericTile {
 	};
     }
 
-    // MC 1.21.9+: the block item capability is a ResourceHandler<ItemResource>; the legacy IItemHandler
-    // surface (getSlots/insertItem/extractItem with an explicit simulate flag) no longer exists. This
-    // single-index proxy routes to the per-frequency buffer exactly as before: receiver sides accept
+    // MC 1.21.9+: the block item capability is a ResourceHandler<ItemResource>; the
+    // legacy IItemHandler
+    // surface (getSlots/insertItem/extractItem with an explicit simulate flag) no
+    // longer exists. This
+    // single-index proxy routes to the per-frequency buffer exactly as before:
+    // receiver sides accept
     // items, output sides hand out the buffered stack.
     private class ItemHandler implements ResourceHandler<ItemResource> {
 
@@ -413,17 +421,17 @@ public class TileQuantumTunnel extends GenericTile {
 	}
 
 	@Override
-	public long getCapacityAsLong(int index, ItemResource resource) {
+	public long getCapacityAsLong(int index, @SuppressWarnings("null") ItemResource resource) {
 	    return TunnelFrequencyBuffer.MAX_ITEM_STACK_SIZE;
 	}
 
 	@Override
-	public boolean isValid(int index, ItemResource resource) {
+	public boolean isValid(int index, @SuppressWarnings("null") ItemResource resource) {
 	    return true;
 	}
 
 	@Override
-	public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
+	public int insert(int index, @SuppressWarnings("null") ItemResource resource, int amount, TransactionContext transaction) {
 	    if (!isReciever || amount <= 0)
 		return 0;
 
@@ -431,13 +439,14 @@ public class TileQuantumTunnel extends GenericTile {
 	    if (incoming.isEmpty())
 		return 0;
 
-	    // MC 1.21.9+: recieveItem returns the unaccepted remainder, so report how much was taken
+	    // MC 1.21.9+: recieveItem returns the unaccepted remainder, so report how much
+	    // was taken
 	    ItemStack remainder = FrequencyConnectionManager.recieveItem(frequency.getValue(), incoming, false);
 	    return amount - remainder.getCount();
 	}
 
 	@Override
-	public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+	public int extract(int index, @SuppressWarnings("null") ItemResource resource, int amount, TransactionContext transaction) {
 	    if (isReciever || amount <= 0)
 		return 0;
 
@@ -453,8 +462,10 @@ public class TileQuantumTunnel extends GenericTile {
 	}
     }
 
-    // MC 1.21.9+: the block fluid capability is a ResourceHandler<FluidResource>; the legacy IFluidHandler
-    // surface (getTanks/fill/drain) no longer exists. This single-index proxy routes to the per-frequency
+    // MC 1.21.9+: the block fluid capability is a ResourceHandler<FluidResource>;
+    // the legacy IFluidHandler
+    // surface (getTanks/fill/drain) no longer exists. This single-index proxy
+    // routes to the per-frequency
     // buffer: receiver sides accept fluid, output sides hand it out.
     private class FluidHandler implements ResourceHandler<FluidResource> {
 
@@ -480,17 +491,17 @@ public class TileQuantumTunnel extends GenericTile {
 	}
 
 	@Override
-	public long getCapacityAsLong(int index, FluidResource resource) {
+	public long getCapacityAsLong(int index, @SuppressWarnings("null") FluidResource resource) {
 	    return TunnelFrequencyBuffer.MAX_FLUID_CAP;
 	}
 
 	@Override
-	public boolean isValid(int index, FluidResource resource) {
+	public boolean isValid(int index, @SuppressWarnings("null") FluidResource resource) {
 	    return true;
 	}
 
 	@Override
-	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	public int insert(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext transaction) {
 	    if (!isReciever || amount <= 0)
 		return 0;
 
@@ -502,7 +513,7 @@ public class TileQuantumTunnel extends GenericTile {
 	}
 
 	@Override
-	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
+	public int extract(int index, @SuppressWarnings("null") FluidResource resource, int amount, TransactionContext transaction) {
 	    if (isReciever || amount <= 0)
 		return 0;
 
@@ -669,9 +680,12 @@ public class TileQuantumTunnel extends GenericTile {
 	}
     }
 
-    // MC 1.21.9+ removed IEnergyStorage in favour of the transfer-API EnergyHandler; this handler is not
-    // registered as a block capability (the quantum capacitor routes energy through the electrodynamic
-    // capability), but it is migrated one-for-one so the legacy receive/extract logic is preserved.
+    // MC 1.21.9+ removed IEnergyStorage in favour of the transfer-API
+    // EnergyHandler; this handler is not
+    // registered as a block capability (the quantum capacitor routes energy through
+    // the electrodynamic
+    // capability), but it is migrated one-for-one so the legacy receive/extract
+    // logic is preserved.
     private class FEHandler implements EnergyHandler {
 
 	private final boolean isReciever;
